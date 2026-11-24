@@ -37,6 +37,7 @@
         ::-webkit-scrollbar-thumb:hover { background: #334155; }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+            details > summary::-webkit-details-marker { display: none; }
     </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-rose-600 selection:text-white relative overflow-x-hidden">
@@ -419,7 +420,7 @@
             {"catId": "cat5", "category": "五、流程推進、投票機制與技能結算", "sub": "投票放逐機制", "items": [["歸票", "號召大家在放逐投票環節投票給某個玩家。"], ["號票", "號召大家一起投票某位玩家。"], ["衝票", "放逐投票時，多名狼人共同將票投給某位玩家的行為。"], ["分票", "指有些玩家沒有按照歸票來投票，或者各玩家意見不一，也可以指某位玩家歸票了多名玩家，或在某人歸票後又提出了新的歸票目標。"], ["壓手 / 棄票", "放逐投票階段選擇不投票。"], ["平票 PK", "在警長競選、放逐投票環節，獲得相同票數的兩個及以上玩家，將額外進行一輪對決發言。"], ["PK 台", "指平票對決發言的玩家。"], ["拉 PK", "號召大家在放逐投票環節在某些玩家中投票。"], ["票型", "投票的情況。"], ["票出", "指透過白天投票環節，將票數最多的玩家放逐出局。"], ["順抬 / 順推", "按順序將玩家投出局。"], ["外飛", "指在被查驗、在警徽流之外的玩家裡，投票某個玩家，讓其出局。"], ["扛推", "放逐投票階段放逐好人。"], ["扛出", "指在場面上沒有明確狼人時，放逐某個未確定是狼但出局後不影響輪次的玩家。"], ["驗一砸一", "通常指預言家在兩個可疑程度、身份範圍類似的玩家中，查驗一個放逐一個。"]]},
             {"catId": "cat5", "category": "五、流程推進、投票機制與技能結算", "sub": "技能發動與夜間結算 · 通用與結算狀態", "items": [["帶走", "有身份的牌發動技能使其他玩家出局。"], ["刀口", "被狼人擊殺的玩家。"], ["倒牌", "出局。"], ["平安夜", "前一晚無人出局。"], ["平安日", "白天無人被放逐出局。"]]},
             {"catId": "cat5", "category": "五、流程推進、投票機制與技能結算", "sub": "技能發動與夜間結算 · 好人技能", "items": [["空守", "守衛選擇不守護。"], ["自守", "守衛選擇守護自己。"], ["奶穿 / 同守同救", "同個夜晚，守衛守護被女巫解救的目標，造成該目標出局。"], ["斷劍", "騎士決鬥好人，造成騎士自己出局。"], ["撒毒 / 潑", "女巫使用毒藥。"], ["撈", "可指女巫使用解藥。"], ["盲毒 / 天毒", "指女巫在首夜不知道任何資訊的情況下，使用毒藥的行為。天毒通常指女巫未吃首刀時使用毒藥。"], ["彈死", "商人選擇狼人為幸運兒後，自己出局。"], ["自證", "指玩家能夠自己證明自己的身份。"]]},
-            {"catId": "cat5", "category": "五、流程推進、投票機制與技能結算", "sub": "技能發動與夜間結算 · 狼人與特殊技能", "items": [["空刀", "狼隊夜晚選擇不擊殺玩家。"], ["首刀", "狼隊在全局第一個擊殺的目標。"], ["自刀", "狼人在夜晚選擇擊殺自己。"], ["覺醒刀", "特殊狼人在特定狀況下能進行的額外擊殺。"], ["無敵刀", "無視任何保護類技能（如解藥、守護等）的擊殺技能。"], ["自爆", "白天發言階段時，狼人玩家可隨時選擇自爆，結束發言階段並直接進入天黑，部分大狼或在特殊狀況下無法自爆。"], ["入狼隊", "夜間參與狼人的討論和行動。"], ["不入狼隊", "夜間不參與狼人的討論和行動。"], ["反彈 / 反傷", "被好人陣營角色選為技能目標時，對方會出局。"], ["連", "丘比特選擇玩家成為情侶的行為。"], ["埋", "被盜賊捨棄的底牌。"]]},
+            {"catId": "cat5", "category": "五、流程推進、投票機制與技能結算", "sub": "技能發動與夜間結算 · 狼人與特殊技能", "items": [["空刀", "狼隊夜晚選擇不擊殺玩家。"], ["首刀", "狼隊在全局第一個擊殺的目標。"], ["自刀", "狼人在夜晚選擇擊殺自己。"], ["覺醒刀", "特殊狼人在特定狀況下能進行的額外擊殺。"], ["無敵刀", "無視任何保護類技能（如解藥、守護等）的擊殺技能。"], ["卡刀", "夜晚無狼人可進行擊殺，導致平安夜，此現象僅會出現在特殊版型中。"], ["自爆", "白天發言階段時，狼人玩家可隨時選擇自爆，結束發言階段並直接進入天黑，部分大狼或在特殊狀況下無法自爆。"], ["入狼隊", "夜間參與狼人的討論和行動。"], ["不入狼隊", "夜間不參與狼人的討論和行動。"], ["反彈 / 反傷", "被好人陣營角色選為技能目標時，對方會出局。"], ["連", "丘比特選擇玩家成為情侶的行為。"], ["埋", "被盜賊捨棄的底牌。"]]},
             {"catId": "cat5", "category": "五、流程推進、投票機制與技能結算", "sub": "輪次與勝負判定", "items": [["輪次", "可指輪到某些玩家的次序，也可指後續進行狼刀或放逐投票順序。"], ["狼刀領先", "指狼人可以在好人放逐所有狼人前完成屠邊。"], ["警推領先", "指好人可以在狼人完成屠邊前放逐所有狼人。"], ["狼刀在先", "狼人的刀優先於其它讓狼人出局的技能，若狼人擊殺一名玩家後即達成勝利條件，則無須進行後續流程與結算。"], ["綁票", "指狼人陣營或第三方陣營的玩家票數已大於等於其他陣營，勝負已分。"], ["屠神", "讓所有神職出局。"], ["屠民", "讓所有平民出局。"], ["屠邊", "狼人讓村民、神職某一邊全部出局即獲勝。"], ["屠城", "狼人讓所有好人出局即獲勝。"], ["交牌", "指某一方陣營放棄遊戲，即認輸，通常為狼人選擇交牌。"]]},
             {"catId": "cat6", "category": "六、板子局況與遊戲規範", "sub": "局況模式", "items": [["慫狼局", "沒有狼人悍跳預言家的對局。"], ["單邊預", "指對局中只有一個玩家聲稱自己是預言家。"], ["生推局", "指場上沒資訊或資訊過少的對局。"], ["團隊", "用來代指某一個具有相同目的或認知的多名玩家，可以指好人、狼人團隊，也可以代指場上有多個預言家時，各預言家的支持者群體。"]]},
             {"catId": "cat6", "category": "六、板子局況與遊戲規範", "sub": "競技邊界與規則", "items": [["場外", "非遊戲進行中的資訊與內容。"], ["貼臉", "情緒化發言的行為，通常是賭咒發誓。"]]}
@@ -593,7 +594,7 @@
            - 角色介紹由各版型「技能說明」自動提取，陣營由「配置」推導
            - 版型分類：基礎 / 進階 / 娛樂 / 三方 / 其他
            ========================================================= */
-        var BOARD_CATEGORIES = ['全部', '基礎', '進階', '娛樂', '三方', '其他'];
+        var BOARD_CATEGORIES = ['全部', '新手', '基礎', '進階', '特殊', '娛樂', '三方', '其他'];
 
         var boardsData = [
             {
@@ -753,8 +754,8 @@
                 name: '迷霧鴉影', category: '進階', notices: [],
                 config: { wolf: [['狼鴉之爪', 1], ['狼人', 3]], god: [['預言家', 1], ['白痴', 1], ['攝夢人', 1], ['煉金魔女', 1]], villager: [['平民', 4]] },
                 night: [
-                    { label: '首夜', steps: ['煉金魔女未明之霧', '攝夢人', '狼鴉之爪帶刀狀態', '狼人', '狼鴉之爪無敵刀', '煉金魔女刀口', '預言家', '白痴'] },
-                    { label: '次夜', steps: ['煉金魔女未明之霧', '攝夢人', '狼鴉之爪帶刀狀態', '狼人', '狼鴉之爪無敵刀', '煉金魔女刀口', '預言家'] }
+                    { label: '首夜', steps: ['煉金魔女（未明之霧）', '攝夢人', '狼鴉之爪', '狼人', '煉金魔女（刀口）', '預言家', '白痴'] },
+                    { label: '次夜', steps: ['煉金魔女（未明之霧）', '攝夢人', '狼鴉之爪（帶刀狀態）', '狼人', '狼鴉之爪（覺醒刀）', '煉金魔女（刀口）', '預言家'] }
                 ],
                 skills: [
                     { role: '煉金魔女', text: '擁有一團未明之霧和一條法老之蛇，各可使用一次。【主動：未明之霧】在夜間，煉金魔女可使用未明之霧，選擇場上三個不同的玩家，當晚狼人陣營必須從這三個玩家中選擇擊殺目標。【主動：法老之蛇】煉金魔女擁有法老之蛇時，能在夜晚得知當晚的狼人擊殺目標，並在隔日公布死訊前使用法老之蛇救活該玩家，第一天可自救。【被動：延遲死訊】當煉金魔女存活且未使用過法老之蛇時，白天的遊戲流程變為先進行發言，後公布死訊。', notes: [
@@ -964,6 +965,99 @@
                     { role: '蜂之狂獵', text: '【主動：蜂刺】第二晚開始，每晚可選擇除自己外的兩名玩家進行蜂刺，若被蜂刺的對象為兩個狼人，則該兩名玩家同時出局；若被蜂刺的對象為兩個好人，則蜂之狂獵失去技能；若非以上兩種，則無事發生。' },
                     { role: '猩紅狼王', text: '不能自爆，不與狼人見面，狼人也看不到猩紅狼王，當其他狼人死亡後會繼承刀權。【主動：猩紅之子】整場遊戲最多三次，夜晚可選擇一名玩家附著猩紅之子，被附著的玩家將在天亮時公布，已被附著的玩家成為神職的技能目標時，該目標將在夜晚出局。當猩紅狼王出局時，所有被附著的玩家會一同出局，即使猩紅狼王為場上最後一名狼人。' }
                 ]
+            },
+            {
+                name: '覺醒孤獨少女', category: ['進階'], notices: [],
+                config: { wolf: [['狼人', 4]], god: [['預言家', 1], ['女巫', 1], ['獵人', 1], ['攝夢人', 1]], villager: [['平民', 3]], variable: [['覺醒孤獨少女', 1]] },
+                night: [ { label: '', steps: ['覺醒孤獨少女', '攝夢人', '狼人', '女巫', '預言家', '獵人'] } ],
+                skills: [
+                    { role: '覺醒孤獨少女', text: '【主動：追崇】首夜必須選擇追崇一名玩家成為自己的偶像，【被動：轉變與繼承】若偶像被放逐出局，則覺醒孤獨少女轉變為狼人陣營，並且加入狼隊參與擊殺；若偶像死於放逐以外的原因，則覺醒孤獨少女會學習偶像的技能，並繼承偶像的身分，勝利條件與繼承的身分相同。', notes: [
+                        '覺醒孤獨少女的繼承效果與陣營轉變優先於遊戲結算，除非偶像與覺醒孤獨少女同時出局。',
+                        '覺醒孤獨少女在繼承身分與轉變陣營前占民坑，繼承身分或轉變陣營後則視自身身分而定。',
+                        '覺醒孤獨少女在繼承身分與轉變陣營前被預言家查驗顯示為好人，繼承身分或轉變陣營後則視自身身分而定。',
+                        '繼承女巫的覺醒孤獨少女會獲得兩瓶藥劑；繼承攝夢人的覺醒孤獨少女可以攝夢上一晚的夢遊者，造成該玩家被夢遊出局。'
+                    ] }
+                ]
+            },
+            {
+                name: '動物夢境', category: ['進階'],
+                notices: ['狼人首夜無刀。', '狼美人首夜無法魅惑。'],
+                config: { wolf: [['狼美人', 1], ['狼人', 3]], god: [['熊', 1], ['白貓', 1], ['子狐', 1], ['河豚', 1]], villager: [['羊駝', 4]] },
+                night: [ { label: '', steps: ['子狐', '狼人', '狼美人', '熊', '河豚', '白貓'] } ],
+                skills: [
+                    { role: '熊', text: '【被動：咆嘯】天亮後，如果熊存活且與熊相鄰的兩名存活玩家中存在狼人，則會宣布「熊咆嘯了」，反之則宣布「熊沒有咆嘯」。', notes: ['會先公布熊是否咆嘯，再決定是否上警、退水與宣布死訊。'] },
+                    { role: '白貓', text: '【被動：九命】因任何原因出局時，都會翻牌額外存活至下次放逐投票結束，此時白貓無法被選中，包含狼人擊殺與放逐投票等。' },
+                    { role: '子狐', text: '【主動：迷惑】第二晚開始，整場遊戲一次機會，可以選擇迷惑一名玩家，如果迷惑到狼人陣營，當晚狼人無法殺人；如果迷惑到狼美人，狼美人當晚無法魅惑。' },
+                    { role: '河豚', text: '【主動：河豚之怒】整場遊戲一次機會，在放逐投票後，河豚可以選擇翻牌，炸死所有在本次投票中投票給河豚的玩家。【被動：河豚之毒】若未翻牌的河豚在夜裡被狼人擊殺，則天亮時河豚翻牌出局，狼美人的技能在當天白天失效。', notes: [
+                        '河豚不能投票給自己。',
+                        '不論河豚是否為最高票，皆可發動技能。',
+                        '河豚是否被放逐取決於是否為最高票。',
+                        '如果出現平票，河豚可在第二次投票結束後選擇發動技能，帶走在兩次投票中所有投票給河豚的玩家。',
+                        '若放逐投票後無人可被炸死，則河豚無法翻牌。'
+                    ] },
+                    { role: '羊駝', text: '無特殊能力' }
+                ]
+            },
+            {
+                name: '無目之夜', category: ['特殊'],
+                notices: ['開局時，小狼可看到狼鴉之爪，隱狼可看到所有狼人，狼鴉之爪與石像鬼看不到其他狼人。', '本局的狼人配置無法達成雙爆吞警徽。', '若小狼先於其他狼人出局，狼人陣營則無人可進行擊殺，造成卡刀。'],
+                config: { wolf: [['狼人', 1], ['狼鴉之爪', 1], ['石像鬼', 1], ['隱狼', 1]], god: [['預言家', 1], ['女巫', 1], ['獵人', 1], ['攝夢人', 1]], villager: [['平民', 4]] },
+                night: [
+                    { label: '首夜', steps: ['石像鬼（查驗）', '攝夢人', '狼鴉之爪', '狼人', '隱狼', '女巫', '預言家', '獵人', '石像鬼（查驗結果）'] },
+                    { label: '次夜', steps: ['石像鬼', '攝夢人', '狼鴉之爪（帶刀狀態）', '狼人', '狼鴉之爪（覺醒刀）', '女巫', '預言家', '獵人'] }
+                ],
+                skills: []
+            },
+            {
+                name: '無目之城', category: ['特殊'],
+                notices: ['開局時，小狼可看到狼鴉之爪與寂夜導師，蝕日侍女可看到所有狼人，狼鴉之爪與寂夜導師看不到其他狼人。', '本局的狼人配置無法達成雙爆吞警徽。', '若小狼先於其他狼人出局，狼人陣營則無人可進行擊殺，造成卡刀。', '夜晚，會先得知是否被蝕日侍女吞噬，再得知是否被增幅與削弱。'],
+                config: { wolf: [['狼人', 1], ['狼鴉之爪', 1], ['蝕日侍女', 1], ['寂夜導師', 1]], god: [['預言家', 1], ['女巫', 1], ['獵魔人', 1], ['流光伯爵', 1]], villager: [['平民', 4]] },
+                night: [
+                    { label: '首夜', steps: ['寂夜導師', '流光伯爵', '狼鴉之爪', '狼人', '蝕日侍女', '女巫', '預言家', '獵魔人'] },
+                    { label: '次夜', steps: ['蝕日侍女', '寂夜導師', '流光伯爵', '狼鴉之爪（帶刀狀態）', '狼人', '狼鴉之爪（覺醒刀）', '女巫', '預言家', '獵魔人'] }
+                ],
+                skills: []
+            },
+            {
+                name: '咒狐烏鴉', category: ['基礎', '三方'],
+                notices: ['本版型為單爆吞警徽。'],
+                config: { wolf: [['狼王', 1], ['狼人', 2]], god: [['預言家', 1], ['女巫', 1], ['獵人', 1], ['烏鴉', 1]], villager: [['平民', 4]], third: [['咒狐', 1]] },
+                night: [
+                    { label: '首夜', steps: ['咒狐', '狼人', '女巫', '預言家', '獵人', '烏鴉', '狼王'] },
+                    { label: '次夜', steps: ['狼人', '女巫', '預言家', '獵人', '烏鴉', '狼王'] }
+                ],
+                skills: [
+                    { role: '咒狐', text: '咒狐屬於獨立第三方陣營，不占坑位。【被動：狐身】咒狐被狼人擊殺時不會出局，但被預言家查驗時會出局。【被動：取而代之】當狼人或好人達成勝利條件時，咒狐仍存活在場上，則咒狐取代其獲勝。', notes: ['咒狐被預言家查驗顯示為好人。', '咒狐有咒狐在先規則，同時達成勝利條件時，以咒狐獲勝優先。'] }
+                ]
+            },
+            {
+                name: '盜賊丘比特', category: ['特殊', '三方'], players: 12,
+                notices: ['本版型中可能存在為第三方的狼人，若狼人無法統一刀型，將會視為空刀。', '第三方陣營獲勝條件：場上存在第三方陣營且達成屠城。', '狼人陣營獲勝條件：場上存在單身狼人，完成屠邊且場上沒有第三方陣營。', '好人陣營獲勝條件：所有狼人陣營與第三方陣營出局，即狼人與第三方皆不獲勝。', '當場上僅剩一名好人與第三方丘比特且無警徽時，判定第三方陣營勝利。', '情侶夜間僅睜眼確認身分，無法討論。'],
+                config: { wolf: [['狼王', 1], ['狼人', 2]], god: [['預言家', 1], ['女巫', 1], ['獵人', 1], ['白痴', 1]], villager: [['平民', 5]], variable: [['丘比特', 1], ['盜賊', 1]] },
+                night: [
+                    { label: '首夜', steps: ['盜賊', '丘比特', '情侶', '狼人', '女巫', '預言家', '獵人', '白痴', '狼王'] },
+                    { label: '次夜', steps: ['狼人', '女巫', '預言家', '獵人', '狼王'] }
+                ],
+                skills: [
+                    { role: '盜賊', text: '盜賊存在於版型中時，版型中的身份數量會+2，【主動：竊取身分】盜賊必須從多出來的兩個身分中選擇一個，作為盜賊在本局遊戲的身份底牌。若可選擇的底牌有狼人，則必須選擇狼人。', notes: ['通常為確保遊戲性，有第三方身分也必須選擇。', '不會存在兩個可選擇的底牌皆為必選的情況。'] },
+                    { role: '丘比特', text: '丘比特不占神坑、民坑、或狼坑，被預言家查驗顯示為好人。【主動：連結情侶】首夜在狼人行動前，須選擇兩名玩家成為情侶，丘比特的勝利條件始終跟隨情侶。【被動：殉情】當情侶一方出局時，另一方殉情出局。', notes: [
+                        '情侶不會知道丘比特的號碼。',
+                        '若丘比特連了一個狼人和一個好人成為情侶，則情侶與丘比特共同形成第三方陣營，需要屠城才能獲勝。',
+                        '殉情的獵人或狼王無法開槍。',
+                        '丘比特可以連自己，此時丘比特視為好人。',
+                        '丘比特與情侶皆無法接刀，無論是第三方陣營或狼人陣營。'
+                    ] }
+                ]
+            },
+            {
+                name: '雲端探查', category: ['特殊', '三方'],
+                notices: ['本局狼人的配置無法達成雙爆吞警徽。', '本版型為屠邊局，混血兒是場上唯一的平民。'],
+                config: { wolf: [['狼美人', 1], ['機械狼', 1], ['隱狼', 1]], god: [['預言家', 1], ['覺醒預言家', 1], ['純白之女', 1], ['通靈師', 1], ['女巫', 1], ['獵人', 1], ['守墓人', 1]], variable: [['混血兒', 1]], third: [['咒狐', 1]] },
+                night: [
+                    { label: '首夜', steps: ['機械狼', '混血兒', '咒狐', '狼人', '隱狼', '女巫', '獵人', '守墓人', '預言家', '覺醒預言家', '通靈師', '純白之女', '機械狼（獵人開槍狀態）'] },
+                    { label: '次夜', steps: ['機械狼', '狼人', '女巫', '獵人', '守墓人', '預言家', '覺醒預言家', '通靈師', '純白之女', '機械狼（獵人開槍狀態）'] }
+                ],
+                skills: []
             }
         ];
 
@@ -972,17 +1066,33 @@
             { key: 'wolf', label: '狼人陣營', short: '狼人陣營', full: '狼人陣營', badge: 'bg-rose-950 text-rose-400', chip: 'border-rose-900/70 text-rose-300 hover:border-rose-500 hover:text-white' },
             { key: 'god', label: '好人陣營 · 神職', short: '神職陣營', full: '好人陣營神職', badge: 'bg-blue-950 text-blue-400', chip: 'border-blue-900/70 text-blue-300 hover:border-blue-500 hover:text-white' },
             { key: 'villager', label: '好人陣營 · 平民', short: '平民陣營', full: '好人陣營平民', badge: 'bg-slate-800 text-slate-400', chip: 'border-slate-700 text-slate-300 hover:border-slate-500 hover:text-white' },
-            { key: 'variable', label: '變動陣營', short: '變動陣營', full: '變動陣營', badge: 'bg-amber-950 text-amber-400', chip: 'border-amber-900/70 text-amber-300 hover:border-amber-500 hover:text-white' }
+            { key: 'variable', label: '變動陣營', short: '變動陣營', full: '變動陣營', badge: 'bg-amber-950 text-amber-400', chip: 'border-amber-900/70 text-amber-300 hover:border-amber-500 hover:text-white' },
+            { key: 'third', label: '第三方陣營', short: '第三方陣營', full: '第三方陣營', badge: 'bg-violet-950 text-violet-400', chip: 'border-violet-900/70 text-violet-300 hover:border-violet-500 hover:text-white' }
         ];
+        var CAMP_KEYS = CAMPS.map(function (c) { return c.key; });
         function campOf(key) { for (var i = 0; i < CAMPS.length; i++) { if (CAMPS[i].key === key) return CAMPS[i]; } return CAMPS[2]; }
 
         var CATEGORY_BADGE = {
+            '新手': 'bg-teal-900/50 border border-teal-600/40 text-teal-300',
+            '特殊': 'bg-fuchsia-900/50 border border-fuchsia-600/40 text-fuchsia-300',
             '基礎': 'bg-emerald-900/50 border border-emerald-600/40 text-emerald-400',
             '進階': 'bg-amber-900/50 border border-amber-600/40 text-amber-400',
             '娛樂': 'bg-sky-900/50 border border-sky-600/40 text-sky-400',
             '三方': 'bg-violet-900/50 border border-violet-600/40 text-violet-400',
             '其他': 'bg-slate-800 text-slate-300'
         };
+
+        // 版型分類可為字串或陣列（可同時屬於多個分類），未知分類歸入「其他」
+        function catsOf(b) {
+            var c = b && b.category;
+            var list = Array.isArray(c) ? c : (c ? [c] : []);
+            list = list.map(function (x) { return BOARD_CATEGORIES.indexOf(x) > 0 ? x : '其他'; });
+            return list.length ? list.filter(function (x, i) { return list.indexOf(x) === i; }) : ['其他'];
+        }
+        function catBadges(b, size) {
+            var cls = size === 'sm' ? 'px-2 py-0.5 rounded-md text-[11px]' : 'px-2.5 py-1 rounded-lg text-xs';
+            return catsOf(b).map(function (c) { return '<span class="' + cls + ' ' + (CATEGORY_BADGE[c] || CATEGORY_BADGE['其他']) + ' font-semibold shrink-0">' + esc(c) + '</span>'; }).join('');
+        }
 
         /* ---------- 工具 ---------- */
         function esc(s) {
@@ -1036,8 +1146,9 @@
         }
         function noteText(n) { return (n && typeof n === 'object') ? (n.t || '') + ' ' + (n.sub || []).join(' ') : (n || ''); }
         function boardPlayers(b) {
+            if (b && typeof b.players === 'number' && b.players > 0) return b.players;
             var total = 0, c = b.config || {};
-            ['wolf', 'god', 'villager', 'variable'].forEach(function (k) { (c[k] || []).forEach(function (r) { total += (r[1] || 1); }); });
+            CAMP_KEYS.forEach(function (k) { (c[k] || []).forEach(function (r) { total += (r[1] || 1); }); });
             return total;
         }
 
@@ -1075,7 +1186,32 @@
             { board: '深夢迷航', role: '守墓人', text: '守墓人被覺醒攝夢人查驗的結果始終顯示為行動了；獵人被覺醒攝夢人查驗的結果顯示為沒有行動。' },
             { board: '深夢迷航', role: '獵人', text: '守墓人被覺醒攝夢人查驗的結果始終顯示為行動了；獵人被覺醒攝夢人查驗的結果顯示為沒有行動。' },
             { board: '深夢迷航', role: '獵人', text: '被夢語出局的獵人或狼王均無法開槍。' },
-            { board: '深夢迷航', role: '狼王', text: '被夢語出局的獵人或狼王均無法開槍。' }
+            { board: '深夢迷航', role: '狼王', text: '被夢語出局的獵人或狼王均無法開槍。' },
+            { board: '無目之夜', role: '狼鴉之爪', text: '狼鴉之爪入狼隊後，仍無法得知隱狼與石像鬼的號碼。' },
+            { board: '無目之夜', role: '隱狼', text: '隱狼可以得知所有狼人的具體身分。' },
+            { board: '無目之城', role: '獵魔人', text: '獵魔人被蝕日侍女吞噬時，會失去毒藥抗性與狩獵技能。' },
+            { board: '無目之城', role: '獵魔人', text: '獵魔人狩獵被流光庇護的狼人，雙方均不會死亡。' },
+            { board: '無目之城', role: '流光伯爵', text: '透過增幅獲得的流光庇護同樣會造成流光反噬。' },
+            { board: '無目之城', role: '狼鴉之爪', text: '狼鴉之爪入狼隊後，可以得知寂夜導師的號碼，但不會得知蝕日侍女的號碼。' },
+            { board: '無目之城', role: '蝕日侍女', text: '蝕日侍女可以得知所有狼人的具體身分。' },
+            { board: '無目之城', role: '蝕日侍女', text: '蝕日侍女吞噬的技能不受增幅與削弱影響。' },
+            { board: '無目之城', role: '蝕日侍女', text: '蝕日侍女吞噬獵魔人，可以得到毒藥抗性與狩獵技能，但狩獵好人時仍會因為狩獵失敗而死。' },
+            { board: '無目之城', role: '寂夜導師', text: '寂夜導師的削弱不影響獵魔人的毒藥抗性。' },
+            { board: '無目之城', role: '寂夜導師', text: '寂夜導師增幅不入狼隊的狼人角色時，該狼人會在當晚進行一次獨立擊殺；寂夜導師削弱狼人陣營角色時，狼人當晚無法進行擊殺。' },
+            { board: '盜賊丘比特', role: '獵人', text: '殉情的獵人或狼王無法開槍。' },
+            { board: '盜賊丘比特', role: '狼王', text: '殉情的獵人或狼王無法開槍。' },
+            { board: '雲端探查', role: '機械狼', text: '機械狼學習混血兒，無法選擇榜樣，機械狼仍為狼人陣營。' },
+            { board: '雲端探查', role: '機械狼', text: '機械狼學習咒狐，會被查驗出局，被守墓人查驗顯示為狼人，不會擁有咒狐的獲勝條件。' },
+            { board: '雲端探查', role: '機械狼', text: '機械狼學習隱狼，可以看到其他狼人的位置，但無法交流。' },
+            { board: '雲端探查', role: '機械狼', text: '機械狼學習狼美人，可以在下一晚使用魅惑技能，但不會獲得額外一次擊殺，也不與其他狼人見面。被放逐出局時若翻牌，則會顯示為狼美人。' },
+            { board: '雲端探查', role: '機械狼', text: '機械狼學習純白之女，不會驗殺狼人。' },
+            { board: '雲端探查', role: '機械狼', text: '機械狼學習預言家或覺醒預言家，可以驗殺咒狐。' },
+            { board: '雲端探查', role: '機械狼', text: '機械狼學習覺醒預言家，夜晚選擇自己與另外一名玩家查驗時，可以得知對方陣營。' },
+            { board: '雲端探查', role: '隱狼', text: '隱狼可以得知所有狼人的具體身分。' },
+            { board: '雲端探查', role: '隱狼', text: '隱狼被預言家與覺醒預言家查驗顯示為好人；被通靈師與純白之女查驗顯示為隱狼，且可被純白之女查驗出局；被守墓人查驗顯示為狼人。' },
+            { board: '雲端探查', role: '狼美人', text: '被純白之女查驗出局的狼美人仍會發動魅惑，造成殉情。' },
+            { board: '雲端探查', role: '咒狐', text: '咒狐被預言家與覺醒預言家查驗顯示為好人，並可將咒狐查驗出局，而被通靈師與純白之女查驗顯示為咒狐，且無法將咒狐查驗出局。' },
+            { board: '雲端探查', role: '咒狐', text: '咒狐被狼美人魅惑時，狼美人出局會導致咒狐殉情出局。' }
         ];
 
         /* ---------- 由版型推導角色資料（單一資料流） ---------- */
@@ -1118,7 +1254,7 @@
                 rolesData[idx].special.push({ board: bi, text: s.text });
             });
             rolesData.forEach(function (r) { r.special.sort(function (a, b) { return a.board - b.board; }); });
-            var order = { wolf: 0, god: 1, villager: 2, variable: 3 };
+            var order = { wolf: 0, god: 1, villager: 2, variable: 3, third: 4 };
             rolesData.forEach(function (r, i) { r._i = i; });
             rolesData.sort(function (a, b) { return (order[a.camp] - order[b.camp]) || (a._i - b._i); });
             roleIndex = {};
@@ -1151,16 +1287,16 @@
         }
 
         function boardSearchText(b) {
-            var parts = [b.name, b.category].concat(b.aliases || []);
+            var parts = [b.name].concat(catsOf(b)).concat(b.aliases || []);
             var c = b.config || {};
-            ['wolf', 'god', 'villager', 'variable'].forEach(function (k) { (c[k] || []).forEach(function (r) { parts.push(r[0]); parts = parts.concat(ROLE_ALIASES[r[0]] || []); }); });
+            CAMP_KEYS.forEach(function (k) { (c[k] || []).forEach(function (r) { parts.push(r[0]); parts = parts.concat(ROLE_ALIASES[r[0]] || []); }); });
             (b.night || []).forEach(function (n) { parts.push(n.label); parts = parts.concat(n.steps || []); });
             (b.skills || []).forEach(function (s) { parts.push(s.role, s.text); (s.notes || []).forEach(function (n) { parts.push(noteText(n)); }); });
             return parts.join(' ').toLowerCase();
         }
         function boardHasRole(b, name) {
             var c = b.config || {};
-            return ['wolf', 'god', 'villager', 'variable'].some(function (k) { return (c[k] || []).some(function (r) { return r[0] === name; }); });
+            return CAMP_KEYS.some(function (k) { return (c[k] || []).some(function (r) { return r[0] === name; }); });
         }
 
         /* ---------- 版型介紹 ---------- */
@@ -1179,7 +1315,7 @@
             });
             var counts = {};
             BOARD_CATEGORIES.forEach(function (c) { counts[c] = 0; });
-            base.forEach(function (i) { counts['全部']++; if (counts[boardsData[i].category] !== undefined) counts[boardsData[i].category]++; else counts['其他']++; });
+            base.forEach(function (i) { counts['全部']++; catsOf(boardsData[i]).forEach(function (c) { counts[c]++; }); });
 
             var bar = document.getElementById('board-cat-bar');
             if (bar) {
@@ -1192,9 +1328,7 @@
             }
 
             var shown = base.filter(function (i) {
-                var cat = boardsData[i].category;
-                if (BOARD_CATEGORIES.indexOf(cat) === -1) cat = '其他';
-                return boardState.cat === '全部' || cat === boardState.cat;
+                return boardState.cat === '全部' || catsOf(boardsData[i]).indexOf(boardState.cat) !== -1;
             });
 
             var rf = document.getElementById('board-role-filter');
@@ -1221,16 +1355,15 @@
 
             container.innerHTML = shown.map(function (i) {
                 var b = boardsData[i];
-                var badge = CATEGORY_BADGE[b.category] || CATEGORY_BADGE['其他'];
                 return '<div onclick="openBoard(' + i + ')" class="cursor-pointer rounded-2xl border border-slate-800 bg-slate-900/60 p-6 hover:border-slate-600 transition flex flex-col justify-between">'
                     + '<div>'
                     + '<div class="flex items-center justify-between gap-3 mb-4">'
                     + '<h3 class="text-xl font-bold text-white flex items-center gap-2 min-w-0"><span class="w-2 h-5 bg-rose-600 rounded-full shrink-0"></span><span class="truncate">' + esc(b.name || '未命名版型') + '</span></h3>'
-                    + '<span class="px-2.5 py-1 rounded-lg ' + badge + ' text-xs font-semibold shrink-0">' + esc(b.category || '其他') + '</span>'
+                    + '<div class="flex flex-wrap justify-end gap-1.5 shrink-0">' + catBadges(b) + '</div>'
                     + '</div>'
                     + '<div class="space-y-3">' + configRows(b) + '</div>'
                     + '</div>'
-                    + '<span class="text-xs font-semibold text-rose-400 mt-5">查看夜間順序與技能說明 →</span>'
+                    + '<span class="text-xs font-semibold text-rose-400 mt-5">查看夜間順序與注意事項 →</span>'
                     + '</div>';
             }).join('');
         }
@@ -1315,6 +1448,27 @@
             document.body.style.overflow = '';
         }
 
+        // 補充說明：超過 limit 條時，其餘收進可展開區塊
+        var NOTE_LIMIT = 3;
+        function notesCollapsible(notes, limit) {
+            limit = limit || NOTE_LIMIT;
+            if (!notes || notes.length <= limit + 1) return notesHtml(notes);
+            return notesHtml(notes.slice(0, limit))
+                + '<details class="group mt-1.5"><summary class="cursor-pointer select-none list-none inline-flex items-center gap-1 text-xs font-semibold text-rose-400 hover:text-rose-300 pl-4"><span class="group-open:hidden">展開其餘 ' + (notes.length - limit) + ' 條補充 ▾</span><span class="hidden group-open:inline">收合 ▴</span></summary>'
+                + notesHtml(notes.slice(limit)).replace('mt-2 ', 'mt-1.5 ') + '</details>';
+        }
+        // 版型特殊判定：依版型分組；條數多時整段收合
+        function specialGroupsHtml(list, labelFn) {
+            var groups = [], idx = {};
+            list.forEach(function (s) { var k = labelFn(s).key; if (idx[k] === undefined) { idx[k] = groups.length; groups.push({ head: labelFn(s).html, items: [] }); } groups[idx[k]].items.push(s.text); });
+            return groups.map(function (g) {
+                return '<div class="space-y-1"><div>' + g.head + '</div><ul class="space-y-1 pl-4 list-disc marker:text-slate-600">' + g.items.map(function (x) { return '<li>' + fmt(x) + '</li>'; }).join('') + '</ul></div>';
+            }).join('');
+        }
+        function collapsibleBlock(title, count, inner, openByDefault) {
+            return '<details class="group"' + (openByDefault ? ' open' : '') + '><summary class="cursor-pointer select-none list-none flex items-center justify-between gap-2 text-sm font-semibold text-slate-300 hover:text-white"><span>' + title + '<span class="ml-1.5 text-xs text-slate-500">' + count + ' 條</span></span><span class="text-xs text-rose-400 group-open:hidden">展開 ▾</span><span class="text-xs text-rose-400 hidden group-open:inline">收合 ▴</span></summary><div class="mt-3 space-y-3">' + inner + '</div></details>';
+        }
+
         function notesHtml(notes) {
             if (!notes || !notes.length) return '';
             return '<ul class="mt-2 space-y-1.5 pl-4 list-disc marker:text-slate-600">' + notes.map(function (n) {
@@ -1328,8 +1482,7 @@
 
         function renderBoardDetail(i) {
             var b = boardsData[i];
-            var badge = CATEGORY_BADGE[b.category] || CATEGORY_BADGE['其他'];
-            var html = '<div class="space-y-2"><div class="flex flex-wrap items-center gap-2"><span class="px-2.5 py-1 rounded-lg ' + badge + ' text-xs font-semibold">' + esc(b.category || '其他') + '</span><span class="text-xs text-slate-500">' + boardPlayers(b) + ' 人局</span></div>'
+            var html = '<div class="space-y-2"><div class="flex flex-wrap items-center gap-2">' + catBadges(b) + '<span class="text-xs text-slate-500">' + boardPlayers(b) + ' 人局</span></div>'
                 + '<h2 class="text-2xl sm:text-3xl font-extrabold text-white">' + esc(b.name) + '</h2>'
                 + (b.aliases && b.aliases.length ? '<p class="text-xs text-slate-500">又稱「' + b.aliases.map(esc).join('」、「') + '」</p>' : '')
                 + '</div>';
@@ -1351,6 +1504,13 @@
             html += '<section class="space-y-3">' + sectionTitle('注意事項') + '<div class="rounded-xl bg-slate-950/60 border border-slate-800 p-4 text-sm text-slate-300 leading-relaxed">'
                 + (b.notices && b.notices.length ? notesHtml(b.notices).replace('mt-2 ', '') : '<p class="text-slate-500">暫無注意事項</p>')
                 + '</div></section>';
+            var bSpecial = [];
+            rolesData.forEach(function (r, ri) { (r.special || []).forEach(function (s) { if (s.board === i) bSpecial.push({ role: ri, text: s.text }); }); });
+            if (bSpecial.length) {
+                var inner = specialGroupsHtml(bSpecial, function (s) { return { key: s.role, html: roleChip(rolesData[s.role].name, 1) }; });
+                html += '<section class="rounded-xl bg-slate-950/60 border border-slate-800 p-4 text-sm text-slate-300 leading-relaxed">' + collapsibleBlock('本版型特殊判定', bSpecial.length, inner, false) + '</section>';
+            }
+
             html += '<p class="text-xs text-slate-500">點擊配置中的角色即可查看技能說明。</p>';
             return html;
         }
@@ -1364,16 +1524,16 @@
                 + '</div>';
             html += '<section class="space-y-3">' + sectionTitle('技能說明') + '<div class="rounded-xl bg-slate-950/60 border border-slate-800 p-4 text-sm sm:text-base text-slate-300 leading-relaxed">'
                 + (r.text ? skillBlocks(r.text) + (r.notes && r.notes.length && parseSkills(r.text).parts.length ? '<div class="mt-3 pt-1 border-t border-slate-800">' + notesHtml(r.notes) + '</div>' : notesHtml(r.notes)) : '<p class="text-slate-500">尚無技能說明</p>')
-                + (r.special && r.special.length ? '<div class="mt-3 pt-3 border-t border-slate-800 space-y-2">' + r.special.map(function (s) {
-                    return '<div class="flex items-start gap-2"><button type="button" onclick="openBoard(' + s.board + ')" class="shrink-0 mt-0.5 text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-800 border border-slate-700 text-slate-300 hover:border-rose-500 hover:text-white transition">' + esc(boardsData[s.board].name) + '</button><p>' + fmt(s.text) + '</p></div>';
-                }).join('') + '</div>' : '')
+                + (r.special && r.special.length ? (function () {
+                    var inner = specialGroupsHtml(r.special, function (s) { return { key: s.board, html: '<button type="button" onclick="openBoard(' + s.board + ')" class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-800 border border-slate-700 text-slate-300 hover:border-rose-500 hover:text-white transition">' + esc(boardsData[s.board].name) + '</button>' }; });
+                    return '<div class="mt-3 pt-3 border-t border-slate-800">' + collapsibleBlock('各版型特殊判定', r.special.length, inner, r.special.length <= 3) + '</div>';
+                })() : '')
                 + '</div></section>';
             html += '<section class="space-y-3"><div class="flex items-center justify-between gap-2">' + sectionTitle('使用此角色的版型（' + r.boards.length + '）')
                 + '<button type="button" onclick="filterBoardsByRole(' + i + ')" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 transition shrink-0">在版型介紹中篩選 →</button></div>'
                 + '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' + r.boards.map(function (bi) {
                     var b = boardsData[bi];
-                    var badge = CATEGORY_BADGE[b.category] || CATEGORY_BADGE['其他'];
-                    return '<button type="button" onclick="openBoard(' + bi + ')" class="flex items-center justify-between gap-2 text-left rounded-xl bg-slate-950/60 border border-slate-800 px-3.5 py-2.5 hover:border-rose-500 transition"><span class="text-sm font-semibold text-white truncate">' + esc(b.name) + '</span><span class="px-2 py-0.5 rounded-md ' + badge + ' text-[11px] font-semibold shrink-0">' + esc(b.category) + '</span></button>';
+                    return '<button type="button" onclick="openBoard(' + bi + ')" class="flex items-center justify-between gap-2 text-left rounded-xl bg-slate-950/60 border border-slate-800 px-3.5 py-2.5 hover:border-rose-500 transition"><span class="text-sm font-semibold text-white truncate">' + esc(b.name) + '</span><span class="flex gap-1 shrink-0">' + catBadges(b, 'sm') + '</span></button>';
                 }).join('') + '</div></section>';
             return html;
         }
