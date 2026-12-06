@@ -151,7 +151,7 @@
                     <div onclick="switchTab('roles')" role="button" tabindex="0" class="cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 rounded-2xl border border-slate-800 bg-slate-900/60 p-5 hover:border-slate-600 hover:bg-slate-900 transition flex flex-col justify-between">
                         <div>
                             <h3 class="text-lg font-bold text-white mb-2">角色介紹</h3>
-                            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">收錄 <span data-stat="roles">85</span> 個角色的技能說明與角色互動判定，可依陣營篩選，並直接查看使用該角色的版型。</p>
+                            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">收錄 <span data-stat="roles">91</span> 個角色的技能說明與角色互動判定，可依陣營篩選，並直接查看使用該角色的版型。</p>
                         </div>
                         <span class="text-xs font-semibold text-rose-400 mt-4">查看角色 →</span>
                     </div>
@@ -159,7 +159,7 @@
                     <div onclick="switchTab('boards')" role="button" tabindex="0" class="cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 rounded-2xl border border-slate-800 bg-slate-900/60 p-5 hover:border-slate-600 hover:bg-slate-900 transition flex flex-col justify-between">
                         <div>
                             <h3 class="text-lg font-bold text-white mb-2">版型介紹</h3>
-                            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">收錄 <span data-stat="boards">59</span> 個社內版型的配置、夜間順序與注意事項，可依名稱或角色搜尋、依分類篩選。</p>
+                            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">收錄 <span data-stat="boards">64</span> 個社內版型的配置、夜間順序與注意事項，可依名稱或角色搜尋、依分類篩選。</p>
                         </div>
                         <span class="text-xs font-semibold text-rose-400 mt-4">查看版型 →</span>
                     </div>
@@ -1318,15 +1318,23 @@
                 skills: [
                     { role: '大機械狼', text: '不能自爆，不與狼人見面，大機械狼看不到普通狼人，普通狼人也看不到大機械狼，但大機械狼與小機械狼互知號碼，當所有普通狼人皆出局後會繼承刀權。【主動：學習】獲得技能【學習】，整場遊戲一次機會，可在任一夜晚選擇一名玩家學習，白天時根據學習到的玩家身分獲得技能：', notes: [
                         '小機械狼：學習失敗，重新獲得技能【學習】。',
-                        { t: '狼人：', sub: ['當大機械狼與小機械狼「同時」學習狼人時，小機械狼在下個夜晚進入狼隊，且當晚的擊殺無視所有保護效果。', '僅有大機械狼學習狼人時，大機械狼於下一晚進入狼隊，並可額外擊殺一名玩家。'] },
+                        { t: '狼人：', sub: ['在繼承刀權的當晚，可額外擊殺一名玩家。', '當大機械狼與小機械狼「同時」學習狼人時，大機械狼需要其他狼人出局後才會繼承刀權。'] },
                         '其餘學習結果同「機械狼」。',
-                        '未學習的大機械狼被通靈師查驗顯示為「機械狼」。'
+                        '未學習的大機械狼被通靈師查驗顯示為「機械狼」。',
+                        '部分規則中，大機械狼與小機械狼只會知道對方學習到的身分，不知道對方的號碼。',
+                        '部分規則中，大機械狼與小機械狼會同時得知對方的號碼與學習到的身分。',
+                        '部分規則中，大機械狼將在學習到狼人的隔天晚上就開始與狼人共同睜眼行動，並可額外擊殺一名玩家。若小機械狼同時也學習到狼人，則當晚額外的擊殺將無視所有保護效果。',
+                        '部分規則中，若大機械狼與小機械狼不同時學習到狼人，較早與狼人共同睜眼行動的機械狼會有一次額外的擊殺，較晚的機械狼在開始與狼人共同睜眼行動的當晚，狼人的擊殺可無視所有保護效果。'
                     ] },
                     { role: '小機械狼', text: '不能自爆，不與狼人見面，小機械狼看不到普通狼人，普通狼人也看不到小機械狼，但小機械狼與大機械狼互知號碼，當其他狼人皆出局後會繼承刀權。【主動：學習】獲得技能【學習】，整場遊戲一次機會，可在任一夜晚選擇一名玩家學習，白天時根據學習到的玩家身分獲得技能：', notes: [
                         '大機械狼：學習失敗，重新獲得技能【學習】。',
-                        { t: '狼人：', sub: ['當小機械狼與大機械狼「同時」學習狼人時，小機械狼在下個夜晚進入狼隊，且當晚的擊殺無視所有保護效果。', '僅有小機械狼學習狼人時，小機械狼於下一晚進入狼隊，並可額外擊殺一名玩家，大機械狼改為當其他狼人出局後才會繼承刀權。'] },
+                        { t: '狼人：', sub: ['僅有小機械狼學習狼人時，在繼承刀權的當晚，可額外擊殺一名玩家。', '當小機械狼與大機械狼「同時」學習狼人時，小機械狼在下個夜晚開始與狼人共同睜眼行動，且當晚的擊殺無視所有保護效果。'] },
                         '其餘學習結果同「機械狼」。',
-                        '未學習的小機械狼被通靈師查驗顯示為「機械狼」。'
+                        '未學習的小機械狼被通靈師查驗顯示為「機械狼」。',
+                        '部分規則中，大機械狼與小機械狼只會知道對方學習到的身分，不知道對方的號碼。',
+                        '部分規則中，大機械狼與小機械狼會同時得知對方的號碼與學習到的身分。',
+                        '部分規則中，小機械狼將在學習到狼人的隔天晚上就開始與狼人共同睜眼行動，並可額外擊殺一名玩家，且大機械狼需要在其他狼人出局後才會繼承刀權。若大機械狼同時也學習到狼人，則當晚額外的擊殺將無視所有保護效果。',
+                        '部分規則中，若大機械狼與小機械狼不同時學習到狼人，較早與狼人共同睜眼行動的機械狼會有一次額外的擊殺，較晚的機械狼在開始與狼人共同睜眼行動的當晚，狼人的擊殺可無視所有保護效果。'
                     ] }
                 ]
             },
@@ -1341,7 +1349,7 @@
                 skills: [
                     { role: '毒師', text: '【主動：毒藥】擁有一瓶毒藥，夜晚可以使用毒藥殺死一名玩家。' },
                     { role: '蒙面人', text: '【被動：負傷】夜晚受到傷害時會進入負傷狀態，當晚不會出局，蒙面人將於隔天發言結束後出局。', notes: ['蒙面人被獵人的夜槍射中時，上帝會宣布蒙面人進入負傷狀態。'] },
-                    { role: '盜寶大師', text: '不能自爆，不與狼人見面，盜寶大師看不到其他狼人，狼人也看不到盜寶大師，當其他狼人皆出局後會繼承刀權。【主動：盜寶】遊戲開局時，盜寶大師會知曉剩餘的神職角色，每晚須從該神職與平民之中，選擇其中一名角色作為當晚與隔天白天的底牌，不能連續兩晚選擇相同的角色。', notes: ['盜寶大師選擇攝夢人底牌時，若連續兩次攝夢同一名玩家，也會造成該玩家被夢遊出局。', '盜寶大師選擇蒙面人底牌時，無蒙面人的負傷技能，但當盜寶大師在蒙面人底牌，成為最後一名被放逐的狼人時，盜寶蒙面人可存活至下一個天亮（同血月使徒）。', '部分規則中，盜寶大師可選擇的底牌為：狼人其一、神職其一、平民。'] }
+                    { role: '盜寶大師', text: '不能自爆，不與狼人見面，盜寶大師看不到其他狼人，狼人也看不到盜寶大師，當其他狼人皆出局後會繼承刀權。【主動：盜寶】遊戲開局時，盜寶大師會知曉剩餘的神職角色，每晚須從該神職與平民之中，選擇其中一名角色作為當晚與隔天白天的底牌，不能連續兩晚選擇相同的角色。', notes: ['盜寶大師選擇攝夢人底牌時，若連續兩次攝夢同一名玩家，也會造成該玩家被夢遊出局。', '盜寶大師選擇蒙面人底牌時，無蒙面人的負傷技能，但當盜寶大師在蒙面人底牌，成為最後一名被放逐的狼人時，盜寶蒙面人可存活至下一個天亮（同血月使徒）。', '部分規則中，盜寶大師可選擇的底牌為：狼人之一、神職之一、平民。'] }
                 ]
             },
             {
@@ -1427,19 +1435,92 @@
                         '女巫：首夜強制平安夜，並於第二晚開始獲得一瓶毒藥。',
                         '獵人：為非場上最後一名狼人出局時，無論死法皆可選擇開槍帶走一名玩家，若槍擊狼人則槍擊失敗。',
                         '攝夢人：技能等同攝夢人。',
-                        '熊：技能等同狼美人，但為場上最後一名狼人出局時不能魅惑。只要身旁有狼人就不會咆哮，熊出局後也不會咆哮。'
+                        '熊：技能等同狼美人，但為場上最後一名狼人出局時不能魅惑。只要身旁有狼人就不會咆哮，熊出局後也不會咆哮。',
+                        '魔術師：技能等同魔術師。'
                     ] }
                 ]
             },
             {
                 name: '雙百變狼王', category: ['進階'], players: 12,
-                notices: ['百變狼王並非真實底牌。'],
+                notices: ['百變狼王並非真實底牌。', '本場遊戲會從神職中選擇兩名變換為第一百變狼王與第二百變狼王。', '在兩隻狼人出局後，第一百變狼王繼承刀權；在兩隻狼人與第一百變狼王出局後，第二百變狼王繼承刀權。'],
                 config: { wolf: [['百變狼王', 2], ['狼人', 2]], god: [['預言家', 1], ['女巫', 1], ['獵人', 1], ['攝夢人', 1], ['熊', 1], ['魔術師', 1]], villager: [['平民', 4]] },
                 night: [
                     { label: '首夜', steps: ['魔術師', '攝夢人', '狼人', '女巫', '熊', '獵人', '預言家'] },
                     { label: '次夜', steps: ['第一百變狼王', '第二百變狼王', '魔術師', '攝夢人', '狼人', '女巫', '熊', '獵人', '預言家'] }
                 ],
                 skills: []
+            },
+            {
+                name: '交換人生', category: ['進階'], players: 12,
+                notices: ['本版型有狼人弱化版，即以狼王替換覺醒狼王。'],
+                config: { wolf: [['覺醒狼王', 1], ['狼人', 3]], god: [['預言家', 1], ['女巫', 1], ['獵人', 1], ['守衛', 1]], villager: [['平民', 3], ['交換師', 1]] },
+                night: [
+                    { label: '首夜', steps: ['交換師', '守衛', '狼人', '覺醒狼王', '女巫', '預言家', '獵人（確認身分）', '交換師', '獵人（開槍狀態）', '覺醒狼王第一把槍', '覺醒狼王第二把槍'] },
+                    { label: '次夜', steps: ['交換師', '守衛', '狼人', '覺醒狼王', '女巫', '預言家', '獵人', '覺醒狼王第一把槍', '覺醒狼王第二把槍'] }
+                ],
+                skills: [
+                    { role: '交換師', text: '【主動：換魂】整場遊戲一次機會，可在夜晚選擇與一名玩家交換身分。交換師可以得知被換魂者的具體身分，並根據該身分獲得以下效果：', notes: [
+                        '平民：無事發生。',
+                        '狼人陣營：交換師與該狼人當晚被預言家查驗的結果交換。',
+                        '預言家：交換師當晚獲得預言家技能【查驗】，且當晚預言家無法查驗，交換師將於次夜歸還技能。',
+                        '女巫：若換魂當晚，女巫仍有毒藥，則女巫永久失去毒藥，交換師永久獲得女巫技能【毒藥】，且當晚即可使用。',
+                        '獵人：獵人永久失去獵槍，交換師永久獲得獵人技能【獵槍】。',
+                        '守衛：交換師當晚獲得守衛技能【守護】，且當晚守衛無法守護，交換師將於次夜歸還技能。'
+                    ] }
+                ]
+            },
+            {
+                name: '天眼祈求者', category: ['基礎', '三方'], players: 12,
+                notices: ['變為第三方陣營的祈求者，計算人數時，仍屬於神職。', '狼人屠神時需擊殺第三方祈求者，屠民則不需要。', '第三方陣營獲勝條件：場上剩下至多一名好人。', '狼人陣營獲勝條件：場上存在狼人且達成屠邊，無須在意是否存在第三方。', '好人陣營獲勝條件：所有狼人陣營與第三方陣營出局。'],
+                config: { wolf: [['惡魔', 1], ['狼人', 3]], god: [['天眼', 1], ['女巫', 1], ['獵人', 1]], villager: [['平民', 4]], variable: [['祈求者', 1]] },
+                night: [ { label: '', steps: ['祈求者', '狼人', '惡魔', '女巫', '獵人', '天眼', '祈求者（獵人開槍狀態）'] } ],
+                skills: [
+                    { role: '天眼', text: '同「通靈師」。' },
+                    { role: '祈求者', text: '遊戲開始時屬於好人陣營神職，占神坑。【主動：祈求】首夜必須向場上一名玩家祈求技能，白天時根據祈求的玩家身分獲得技能：', notes: [
+                        '平民：放逐投票時的投票價值變為兩票。',
+                        '天眼：下一晚開始，可查驗一名存活玩家的真實身分，整場遊戲只能查驗一次。',
+                        '女巫：下一晚將獲得一瓶毒藥，可殺死一名玩家。',
+                        '獵人：被狼人擊殺出局或被放逐出局時，可以開槍帶走一名玩家，被毒則無法開槍。',
+                        '狼人：成為獨立第三方陣營，下一晚開始，每晚可獨立睜眼擊殺一名玩家，當場上剩下至多一名好人時，第三方陣營勝利。',
+                        '惡魔：同祈求狼人的情況，且免疫所有夜間傷害。'
+                    ] },
+                    { role: '惡魔', text: '不能自刀、自爆，與狼人共同睜眼行動。【被動：夜間免疫】惡魔免疫所有夜間傷害。【主動：神職查驗】每晚可查驗一名非狼人陣營玩家是否為神職。' }
+                ]
+            },
+            {
+                name: '種狼隱狼', category: ['進階'], players: 12,
+                notices: [],
+                config: { wolf: [['種狼', 1], ['隱狼', 1, '動物園版本'], ['狼人', 2]], god: [['預言家', 1], ['女巫', 1], ['獵人', 1], ['守衛', 1]], villager: [['平民', 4]] },
+                night: [
+                    { label: '首夜', steps: ['守衛', '狼人', '種狼', '隱狼', '女巫', '預言家', '獵人', '感染者'] },
+                    { label: '次夜', steps: ['守衛', '狼人', '種狼', '女巫', '預言家', '獵人', '感染者'] }
+                ],
+                skills: [
+                    { role: '種狼', text: '不能自刀、自爆，與狼人共同睜眼行動。【主動：感染】整場遊戲一次機會，可在狼人階段後單獨睜眼，選擇將當晚的擊殺對象復活並將其轉變為感染者。感染者當晚將被告知轉變為狼人陣營，且失去自身原有技能，並於下一晚與狼人共同睜眼行動。若種狼的感染對象在當晚受其他玩家的技能影響而不會出局，則種狼的感染失效。', notes: ['受其他玩家的技能影響而不會出局，包含守衛的守護與女巫的解藥。'] }
+                ]
+            },
+            {
+                name: '機械狼魔術師', category: ['進階'], players: 12,
+                notices: ['學習魔術師的機械狼，交換判定與版型「魔幻對決」相同。'],
+                config: { wolf: [['機械狼', 1], ['狼人', 3]], god: [['通靈師', 1], ['女巫', 1], ['獵人', 1], ['魔術師', 1]], villager: [['平民', 4]] },
+                night: [ { label: '', steps: ['機械狼', '魔術師', '狼人', '女巫', '獵人', '通靈師', '機械狼（獵人開槍狀態）'] } ],
+                skills: []
+            },
+            {
+                name: '狼女孩', category: ['進階'], players: 12,
+                notices: ['本版型首夜無刀。'],
+                config: { wolf: [['狼女孩', 1], ['狼人', 3]], god: [['預言家', 1], ['毒師', 1], ['獵人', 1], ['守衛', 1]], villager: [['平民', 4]] },
+                night: [
+                    { label: '首夜', steps: ['守衛', '狼女孩', '狼人', '毒師', '預言家', '獵人', '被表白對象'] },
+                    { label: '次夜', steps: ['守衛', '狼人', '毒師', '預言家', '獵人'] }
+                ],
+                skills: [
+                    { role: '狼女孩', text: '可以自刀、自爆，與狼人共同睜眼行動。【主動：表白】首夜狼女孩與狼人確認身分後，須率先選擇一名非狼人玩家表白，接著再與狼人共同行動。狼女孩不知道表白對象是神職還是平民，若狼女孩表白的對象為平民，則表白成功，該平民成為狼伴侶，並會得知狼女孩的號碼，且該平民的勝利條件跟隨狼人；若狼女孩表白的對象為神職，則表白失敗，該神職僅會知道自己被表白，但不會得知狼女孩的號碼，也不會影響自身技能或勝利條件。【被動：愛情破裂】當狼女孩自爆時，無論表白是否成功，表白對象都將跟隨出局。', notes: [
+                        '狼女孩也可選擇在放逐投票結束後自爆，若在此時自爆，則表白對象跟隨出局，且當天的放逐投票作廢，直接進入天黑。',
+                        '狼伴侶被預言家查驗顯示為好人。',
+                        '跟隨出局的獵人無法開槍。'
+                    ] }
+                ]
             }
         ];
 
@@ -1555,7 +1636,7 @@
             { role: '女巫', with: ['機械狼'], text: '若學到狼人的機械狼發動技能當晚，女巫仍有解藥，女巫只會看到狼人擊殺的玩家，不會看到機械狼額外的刀型。' },
             { role: '獵人', with: ['攝夢人'], text: '被夢遊出局的獵人無法開槍。' },
             { role: '狼人', with: ['攝夢人'], text: '警上自爆的狼人即使被夢遊出局，仍可自爆進入天黑（自爆吞夢）。' },
-            { role: '獵人', with: ['尋香魅影'], text: '跟隨出局的獵人無法開槍。' },
+            { role: '獵人', with: [['尋香魅影', '狼女孩']], text: '跟隨出局的獵人無法開槍。' },
             { role: '女巫', with: [['寂夜導師', '白晝學者']], text: '女巫被增幅，只會額外獲得毒藥，不會額外獲得解藥；女巫被削弱，可以使用解藥，不能使用毒藥。' },
             { role: '守衛', with: [['寂夜導師', '白晝學者']], text: '守衛被增幅，額外的守護可無視不能連續守護的限制。' },
             { role: '平民', with: [['寂夜導師', '白晝學者']], text: '平民不會知道自己被增幅、削弱。' },
@@ -1644,6 +1725,10 @@
             { role: '守衛', with: ['黑蝙蝠'], text: '部分規則中，黑蝙蝠庇護守衛守護的目標，雖守衛被反彈出局，但守護效果仍有效。' },
             { role: '魔術師', with: ['狼術師'], text: '當狼術師與魔術師同時交換某一名玩家時，以狼術師的交換優先生效。' },
             { role: '魔術師', with: ['狼術師'], text: '當狼術師與魔術師選擇交換兩名相同玩家時，交換效果失效。' },
+            { role: '魔術師', with: ['熊'], text: '魔術師的交換可能影響熊的咆哮判定。' },
+            { role: '機械狼', with: ['魔術師'], text: '機械狼學習魔術師，技能等同狼術師。' },
+            { role: '天眼', with: ['祈求者'], text: '天眼查驗祈求者顯示為「祈求者」。' },
+            { role: '魔術師', with: ['百變狼王'], text: '魔術師的交換會影響百變熊的魅惑技能到隔天白天。' },
             { role: '預言家', with: ['傀儡'], text: '傀儡預言家的查驗結果會相反（似燈影預言家）。' },
             { role: '女巫', with: ['傀儡'], text: '傀儡女巫、獵人、守衛的技能無實際效果，即失效。' },
             { role: '獵人', with: ['傀儡'], text: '傀儡女巫、獵人、守衛的技能無實際效果，即失效。' },
@@ -1653,6 +1738,11 @@
         /* ---------- 由版型推導角色資料（單一資料流） ---------- */
         var ROLE_ALIASES = { '血月使徒': ['血月使者'], '機械狼': ['覺醒隱狼'], '通靈師': ['魔鏡少女'], '操縱月亮的女孩': ['月女'], '鬼魂新娘': ['靈魅新娘', '鬼魅新娘'], '傀儡': ['提線木偶'] };
         // 不在任何版型配置中、但需收錄於角色介紹的角色（boards 填版型名稱；可留空）
+        // 角色的其他版本（同名但規則不同）：版型配置寫成 ['角色', 數量, '版本名']
+        var ROLE_VERSIONS = {
+            '夢魘': [{ label: '噩夢之影', title: '噩夢之影', text: '可以自刀、自爆，與狼人共同睜眼行動，其餘技能與夢魘相同。', notes: [] }],
+            '隱狼': [{ label: '動物園版本', text: '不能自爆，不與狼人見面，隱狼看不到其他狼人，狼人也看不到隱狼，隱狼不會繼承刀權，當其他狼人皆出局後，遊戲直接結束，隱狼的勝利條件跟隨狼人。【被動：隱匿】隱狼被預言家查驗顯示為好人。', notes: [] }]
+        };
         var VARIANT_PREFIX = /^(自訂規則下|特殊規則下|部分規則中|部分規則下|削弱前的規則中)[：:，,]?\s*/;
         var EXTRA_ROLES = [
             { name: '傀儡', camp: 'wolf', boards: ['唯鄰是從'], text: '不能自爆，不與狼人見面，傀儡看不到其他狼人，但狼人知道傀儡的號碼，傀儡不會繼承刀權。【主動：傀儡】狼人陣營獲得技能【傀儡】，首夜必須選擇一名與狼人陣營相鄰的玩家成為傀儡，傀儡轉變為狼人陣營。【被動：錯亂】傀儡不知道自己成為傀儡，傀儡以為自己是一個好人，但其實並不是。傀儡的身分底牌不變，但技能會產生錯亂：', notes: ['傀儡預言家的查驗結果會相反（似燈影預言家）。', '傀儡女巫、獵人、守衛的技能無實際效果，即失效。'], tag: '技能結果' },
@@ -1707,6 +1797,7 @@
                     else keep.push(n);
                 });
                 r.notes = keep; r.variants = variants;
+                r.versions = ROLE_VERSIONS[r.name] || [];
             });
             var order = { wolf: 0, god: 1, villager: 2, variable: 3, third: 4 };
             rolesData.forEach(function (r, i) { r._i = i; });
@@ -1760,7 +1851,7 @@
 
         function roleChip(name, count, opts) {
             var idx = roleIndex[name];
-            var label = esc(name) + (count > 1 ? ' × ' + count : '');
+            var label = esc(name) + (typeof opts === 'string' && opts ? '（' + esc(opts) + '）' : '') + (count > 1 ? ' × ' + count : '');
             if (idx === undefined) return '<span class="text-slate-300">' + label + '</span>';
             var highlight = (boardState.role === name) ? ' ring-1 ring-rose-500 text-white' : '';
             return '<button type="button" onclick="event.stopPropagation();openRole(' + idx + ')" class="role-link inline-flex items-center px-2 py-0.5 rounded-md border bg-slate-950/40 text-xs sm:text-sm transition ' + campOf(rolesData[idx].camp).chip + highlight + '">' + label + '</button>';
@@ -1773,7 +1864,7 @@
                 if (!list.length) return;
                 html += '<div class="flex items-start gap-3">';
                 html += '<span class="px-2 py-1 rounded ' + camp.badge + ' text-xs font-bold shrink-0">' + (full ? camp.full : camp.short) + '</span>';
-                html += '<div class="flex flex-wrap gap-1.5 pt-0.5">' + list.map(function (r) { return roleChip(r[0], r[1]); }).join('') + '</div>';
+                html += '<div class="flex flex-wrap gap-1.5 pt-0.5">' + list.map(function (r) { return roleChip(r[0], r[1], r[2]); }).join('') + '</div>';
                 html += '</div>';
             });
             return html;
@@ -1787,9 +1878,10 @@
             (b.skills || []).forEach(function (s) { parts.push(s.role, s.text); (s.notes || []).forEach(function (n) { parts.push(noteText(n)); }); });
             return parts.join(' ').toLowerCase();
         }
-        function boardHasRole(b, name) {
+        // strict：不把「其他版本」（配置第三欄有版本名）算進來，用於角色互動判定
+        function boardHasRole(b, name, strict) {
             var c = b.config || {};
-            return CAMP_KEYS.some(function (k) { return (c[k] || []).some(function (r) { return r[0] === name; }); }) || (b.related || []).indexOf(name) !== -1;
+            return CAMP_KEYS.some(function (k) { return (c[k] || []).some(function (r) { return r[0] === name && !(strict && r[2]); }); }) || (b.related || []).indexOf(name) !== -1;
         }
 
         /* ---------- 版型介紹 ---------- */
@@ -1878,7 +1970,7 @@
 
         /* ---------- 角色介紹 ---------- */
         function roleSearchText(r) {
-            var parts = [r.name, campOf(r.camp).label, r.text].concat(r.aliases || []).concat(r.variants || []).concat(wolfTraits(r).map(function (x) { return x[0]; })).concat((r.special || []).map(function (s) { return s.text; }));
+            var parts = [r.name, campOf(r.camp).label, r.text].concat(r.aliases || []).concat(r.variants || []).concat((r.versions || []).map(function (v) { return v.label + ' ' + v.text; })).concat(wolfTraits(r).map(function (x) { return x[0]; })).concat((r.special || []).map(function (s) { return s.text; }));
             (r.notes || []).forEach(function (n) { parts.push(noteText(n)); });
             r.boards.forEach(function (bi) { parts.push(boardsData[bi].name); });
             return parts.join(' ').toLowerCase();
@@ -2006,7 +2098,7 @@
         // 互動判定的對象：字串為必要角色；陣列為「任一角色」
         function withNames(w) { var a = []; (w || []).forEach(function (x) { (Array.isArray(x) ? x : [x]).forEach(function (n) { if (a.indexOf(n) === -1) a.push(n); }); }); return a; }
         function withSatisfied(b, w) {
-            return (w || []).every(function (x) { return Array.isArray(x) ? x.some(function (n) { return boardHasRole(b, n); }) : boardHasRole(b, x); });
+            return (w || []).every(function (x) { return Array.isArray(x) ? x.some(function (n) { return boardHasRole(b, n, true); }) : boardHasRole(b, x, true); });
         }
         function withLabelHtml(w) {
             if (!w || !w.length) return '<span class="text-xs font-semibold text-slate-500">不限對象</span>';
@@ -2081,7 +2173,7 @@
                 + '</div></section>';
             var bSpecial = [];
             rolesData.forEach(function (r, ri) {
-                if (!boardHasRole(b, r.name)) return;
+                if (!boardHasRole(b, r.name, true)) return;
                 (r.special || []).forEach(function (s) { if (withSatisfied(b, s.with)) bSpecial.push({ role: ri, text: s.text }); });
             });
             if (bSpecial.length) {
@@ -2109,6 +2201,9 @@
                     return '<div class="mt-3 pt-3 border-t border-slate-800">' + collapsibleBlock('與其他角色的互動', r.special.length, inner, r.special.length <= 3) + '</div>';
                 })() : '')
                 + (r.variants && r.variants.length ? '<div class="mt-3 pt-3 border-t border-slate-800"><p class="flex items-center gap-2 text-sm font-semibold text-slate-300 mb-1.5"><span class="px-1.5 py-px rounded border border-amber-800/70 bg-amber-950 text-amber-300 text-[11px] font-semibold">規則差異</span>其他規則下的判定</p>' + '<ul class="space-y-1.5 pl-4 list-disc marker:text-slate-600">' + r.variants.map(function (v) { return '<li>' + fmt(v) + '</li>'; }).join('') + '</ul>' + '</div>' : '')
+                + (r.versions || []).map(function (v) {
+                    return '<div class="mt-3 pt-3 border-t border-slate-800"><p class="flex items-center gap-2 text-sm font-semibold text-slate-300 mb-1.5"><span class="px-1.5 py-px rounded border border-slate-700 bg-slate-800 text-slate-300 text-[11px] font-semibold">其他版本</span>' + (v.title ? esc(v.title) : esc(r.name) + '（' + esc(v.label) + '）') + '</p>' + skillBlocks(v.text) + (v.notes && v.notes.length ? notesHtml(v.notes) : '') + '</div>';
+                }).join('')
                 + '</div></section>';
             if (!r.boards.length) {
                 html += '<section class="space-y-3">' + sectionTitle('使用此角色的版型') + '<p class="text-sm text-slate-500">此角色目前未收錄於任何版型。</p></section>';
