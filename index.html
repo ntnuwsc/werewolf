@@ -151,7 +151,7 @@
                     <div onclick="switchTab('roles')" role="button" tabindex="0" class="cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 rounded-2xl border border-slate-800 bg-slate-900/60 p-5 hover:border-slate-600 hover:bg-slate-900 transition flex flex-col justify-between">
                         <div>
                             <h3 class="text-lg font-bold text-white mb-2">角色介紹</h3>
-                            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">收錄 <span data-stat="roles">91</span> 個角色的技能說明與角色互動判定，可依陣營篩選，並直接查看使用該角色的版型。</p>
+                            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">收錄 <span data-stat="roles">92</span> 個角色的技能說明與角色互動判定，可依陣營篩選，並直接查看使用該角色的版型。</p>
                         </div>
                         <span class="text-xs font-semibold text-rose-400 mt-4">查看角色 →</span>
                     </div>
@@ -159,7 +159,7 @@
                     <div onclick="switchTab('boards')" role="button" tabindex="0" class="cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 rounded-2xl border border-slate-800 bg-slate-900/60 p-5 hover:border-slate-600 hover:bg-slate-900 transition flex flex-col justify-between">
                         <div>
                             <h3 class="text-lg font-bold text-white mb-2">版型介紹</h3>
-                            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">收錄 <span data-stat="boards">64</span> 個社內版型的配置、夜間順序與注意事項，可依名稱或角色搜尋、依分類篩選。</p>
+                            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">收錄 <span data-stat="boards">65</span> 個社內版型的配置、夜間順序與注意事項，可依名稱或角色搜尋、依分類篩選。</p>
                         </div>
                         <span class="text-xs font-semibold text-rose-400 mt-4">查看版型 →</span>
                     </div>
@@ -510,13 +510,13 @@
 
     <!-- 共用詳情面板（版型 / 角色） -->
     <div id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-kind" class="hidden fixed inset-0 z-[60] items-end sm:items-center justify-center bg-black/70 backdrop-blur-sm sm:p-4" onclick="if(event.target===this)closeDetail()">
-        <div class="w-full sm:max-w-2xl max-h-[90vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl border border-slate-800 bg-[#0e1424] shadow-2xl">
+        <div class="w-full sm:max-w-2xl max-h-[85vh] sm:max-h-[90vh] overflow-y-auto overscroll-contain rounded-t-3xl sm:rounded-3xl border border-slate-800 bg-[#0e1424] shadow-2xl">
             <div class="sticky top-0 z-10 flex items-center justify-between gap-2 px-4 sm:px-6 py-3 border-b border-slate-800 bg-[#0e1424]/95 backdrop-blur">
-                <button id="detail-back" onclick="detailBack()" type="button" class="invisible text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 transition">← 返回</button>
+                <button id="detail-back" onclick="detailBack()" type="button" class="invisible text-sm font-semibold px-3.5 py-2 rounded-xl bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 transition">← 返回</button>
                 <span id="detail-kind" class="text-xs font-semibold text-slate-500"></span>
-                <div class="flex items-center gap-1">
+                <div class="flex items-center gap-2">
                     <button id="detail-copy" onclick="copyDetailLink()" type="button" class="text-xs font-semibold px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">複製連結</button>
-                    <button id="detail-close" onclick="closeDetail()" type="button" class="text-slate-400 hover:text-white px-2 py-1 rounded-lg hover:bg-slate-800 transition" aria-label="關閉">✕</button>
+                    <button id="detail-close" onclick="closeDetail()" type="button" class="w-11 h-11 -mr-2 flex items-center justify-center text-xl leading-none text-slate-300 hover:text-white rounded-xl bg-slate-800/60 hover:bg-slate-700 active:bg-slate-700 outline-none focus-visible:ring-2 focus-visible:ring-rose-500 transition" aria-label="關閉">✕</button>
                 </div>
             </div>
             <div id="detail-body" class="p-5 sm:p-7 space-y-6"></div>
@@ -1521,6 +1521,18 @@
                         '跟隨出局的獵人無法開槍。'
                     ] }
                 ]
+            },
+            {
+                name: '迷霧裝甲', category: ['進階'], players: 12,
+                notices: ['機械狼與裝甲狼互相不知道號碼。', '機械狼在所有普通狼人皆出局後會繼承刀權。', '機械狼首夜必須學習。'],
+                config: { wolf: [['機械狼', 1], ['裝甲狼', 1], ['狼人', 2]], god: [['通靈師', 1], ['女巫', 1], ['獵人', 1], ['守衛', 1]], villager: [['平民', 4]] },
+                night: [ { label: '', steps: ['機械狼', '裝甲狼', '守衛', '狼人', '女巫', '獵人', '通靈師', '機械狼（獵人開槍狀態）', '裝甲狼（獵人開槍狀態）'] } ],
+                skills: [
+                    { role: '裝甲狼', text: '不能自爆，不與狼人見面，裝甲狼看不到普通狼人，普通狼人也看不到裝甲狼，機械狼與裝甲狼也互相不知道號碼，當其他狼人皆出局後會繼承刀權。【主動：學習】獲得技能【學習】，首夜必須選擇一名玩家學習，白天時根據學習到的玩家身分獲得技能：', notes: [
+                        '機械狼：獲得機械狼所學習到的身分與相應技能。',
+                        '其餘學習結果同「機械狼」。'
+                    ] }
+                ]
             }
         ];
 
@@ -1727,6 +1739,8 @@
             { role: '魔術師', with: ['狼術師'], text: '當狼術師與魔術師選擇交換兩名相同玩家時，交換效果失效。' },
             { role: '魔術師', with: ['熊'], text: '魔術師的交換可能影響熊的咆哮判定。' },
             { role: '機械狼', with: ['魔術師'], text: '機械狼學習魔術師，技能等同狼術師。' },
+            { role: '機械狼', with: ['裝甲狼'], text: '機械狼學習裝甲狼，與學習狼人的情況相同。' },
+            { role: '機械狼', with: ['裝甲狼'], text: '部分規則中，機械狼學習裝甲狼，將會獲得裝甲狼所學習到的身分與相應技能。' },
             { role: '天眼', with: ['祈求者'], text: '天眼查驗祈求者顯示為「祈求者」。' },
             { role: '魔術師', with: ['百變狼王'], text: '魔術師的交換會影響百變熊的魅惑技能到隔天白天。' },
             { role: '預言家', with: ['傀儡'], text: '傀儡預言家的查驗結果會相反（似燈影預言家）。' },
@@ -2075,8 +2089,10 @@
             if (parts[0] === 'boards') { var bi = boardsData.findIndex(function (b) { return b.name === parts[1]; }); if (bi !== -1) { switchTab('boards'); openBoard(bi); } }
         }
         var detailReturnFocus = null;
-        function closeDetail() {
+        var detailHistory = false;
+        function closeDetail(fromPopstate) {
             var wasOpen = detailStack.length > 0;
+            if (detailHistory && fromPopstate !== true) { detailHistory = false; try { window.history.back(); } catch (e) {} }
             detailStack = [];
             if (wasOpen) setHash('#' + currentTabId());
             if (wasOpen && detailReturnFocus && document.body.contains(detailReturnFocus)) { try { detailReturnFocus.focus(); } catch (e) {} }
@@ -2209,9 +2225,10 @@
                 html += '<section class="space-y-3">' + sectionTitle('使用此角色的版型') + '<p class="text-sm text-slate-500">此角色目前未收錄於任何版型。</p></section>';
                 return html;
             }
-            html += '<section class="space-y-3"><div class="flex items-center justify-between gap-2">' + sectionTitle('使用此角色的版型（' + r.boards.length + '）')
-                + '<button type="button" onclick="filterBoardsByRole(' + i + ')" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 transition shrink-0">在版型介紹中篩選 →</button></div>'
-                + '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' + r.boards.map(function (bi) {
+            html += '<section class="space-y-3"><div class="flex items-center justify-between gap-2">'
+                + '<button type="button" onclick="toggleRoleBoards(this)" aria-expanded="false" class="group flex items-center gap-2 min-w-0 text-left -my-1 py-1 pr-2 rounded-lg whitespace-nowrap hover:text-white">' + sectionTitle('使用此角色的版型（' + r.boards.length + '）') + '<span class="rb-arrow shrink-0 whitespace-nowrap text-xs font-semibold text-rose-400 group-hover:text-rose-300 transition">展開 ▾</span></button>'
+                + '<button type="button" onclick="filterBoardsByRole(' + i + ')" class="text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 transition shrink-0 whitespace-nowrap"><span class="hidden sm:inline">在版型介紹中</span>篩選 →</button></div>'
+                + '<div class="rb-list hidden grid grid-cols-1 sm:grid-cols-2 gap-2">' + r.boards.map(function (bi) {
                     var b = boardsData[bi];
                     return '<button type="button" onclick="openBoard(' + bi + ')" class="flex items-center justify-between gap-2 text-left rounded-xl bg-slate-950/60 border border-slate-800 px-3.5 py-2.5 hover:border-rose-500 transition"><span class="text-sm font-semibold text-white truncate">' + esc(b.name) + '</span><span class="flex gap-1 shrink-0">' + catBadges(b, 'sm') + '</span></button>';
                 }).join('') + '</div></section>';
@@ -2232,7 +2249,33 @@
             document.body.style.overflow = 'hidden';
             if (body.parentElement) body.parentElement.scrollTop = 0;
             setHash(detailLink().slice(detailLink().indexOf('#')));
-            if (firstOpen) { var cb = document.getElementById('detail-close'); if (cb) cb.focus(); }
+            if (firstOpen) {
+                try { if (window.history && window.history.pushState) { window.history.pushState({ wwDetail: 1 }, '', location.href); detailHistory = true; } } catch (e) {}
+                var cb = document.getElementById('detail-close'); if (cb) cb.focus();
+            }
+        }
+        // 手機「返回」鍵：有上一層時回上一層，否則關閉詳情
+        window.addEventListener('popstate', function () {
+            if (!detailHistory) {
+                var md = document.getElementById('detail-modal');
+                if (md && md.classList.contains('hidden')) setHash('#' + currentTabId());
+                return;
+            }
+            detailHistory = false;
+            if (detailStack.length > 1) {
+                detailStack.pop(); renderDetail();
+                try { window.history.pushState({ wwDetail: 1 }, '', location.href); detailHistory = true; } catch (e) {}
+            } else {
+                closeDetail(true);
+            }
+        });
+
+        function toggleRoleBoards(btn) {
+            var list = btn && btn.parentElement && btn.parentElement.parentElement ? btn.parentElement.parentElement.querySelector('.rb-list') : null;
+            if (!list) return;
+            var open = list.classList.toggle('hidden') === false;
+            btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            var a = btn.querySelector('.rb-arrow'); if (a) a.textContent = open ? '收合 ▴' : '展開 ▾';
         }
 
         function filterBoardsByRole(i) {
