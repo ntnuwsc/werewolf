@@ -151,7 +151,7 @@
                     <div onclick="switchTab('roles')" role="button" tabindex="0" class="cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 rounded-2xl border border-slate-800 bg-slate-900/60 p-5 hover:border-slate-600 hover:bg-slate-900 transition flex flex-col justify-between">
                         <div>
                             <h3 class="text-lg font-bold text-white mb-2">角色介紹</h3>
-                            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">收錄 <span data-stat="roles">92</span> 個角色的技能說明與角色互動判定，可依陣營篩選，並直接查看使用該角色的版型。</p>
+                            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">收錄 <span data-stat="roles">91</span> 個角色的技能說明與角色互動判定，可依陣營篩選，並直接查看使用該角色的版型。</p>
                         </div>
                         <span class="text-xs font-semibold text-rose-400 mt-4">查看角色 →</span>
                     </div>
@@ -392,6 +392,7 @@
             </div>
             <div class="sticky top-16 sm:top-20 z-40 bg-[#0b0f19]/95 backdrop-blur-md py-3 rounded-2xl space-y-3">
                 <div id="board-cat-bar" class="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs sm:text-sm no-scrollbar"></div>
+                <p id="board-cat-desc" class="hidden text-xs text-slate-400 leading-relaxed"></p>
                 <div class="relative">
                     <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-slate-400">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 1114 0z"></path></svg>
@@ -752,7 +753,17 @@
            - 角色介紹由各版型「技能說明」自動提取，陣營由「配置」推導
            - 版型分類：基礎 / 進階 / 娛樂 / 三方 / 其他
            ========================================================= */
-        var BOARD_CATEGORIES = ['全部', '新手', '基礎', '進階', '特殊', '娛樂', '三方', '其他'];
+        var BOARD_CATEGORIES = ['全部', '新手', '基礎', '進階', '特殊', '娛樂', '三方', '自創'];
+        // 分類說明（顯示在分類篩選下方）；沒有任何版型的分類會自動隱藏
+        var CATEGORY_DESC = {
+            '新手': '非 12 人的入門版型，適合第一次玩。',
+            '基礎': '標準 12 人配置，特殊角色的技能單純、好上手。',
+            '進階': '標準 12 人配置，有不見面的狼、學習、交換等連鎖判定。',
+            '特殊': '標準配置，但有兩隻以上不入狼隊的狼，打法與一般局不同。',
+            '娛樂': '不照 4 狼 4 神 4 民配置的混戰局；同時符合特殊條件時歸在娛樂。',
+            '三方': '有第三方陣營，可與其他分類並存。',
+            '自創': '社內自行設計的版型。'
+        };
         // 聯賽版型：依屆數列出版型名稱（順序即顯示順序）；新增一屆就多加一行
         var LEAGUE_SEASONS = [
             { name: '第一屆聯賽', boards: ['預女獵白混', '狼王魔術師', '狼美人騎士', '機械狼通靈師', '石像鬼守墓人', '夢魘攝夢人', '血月獵魔人', '大灰狼占卜師', '尋香識命', '時波之亂', '奇蹟商人覺醒狼王', '狼兄狼弟黑市商人', '迷霧鴉影', '永序之輪'] }
@@ -1042,7 +1053,7 @@
                 skills: []
             },
             {
-                name: '預女獵守混', category: '基礎', notices: [],
+                name: '預女獵守混', category: ['進階'], notices: [],
                 config: { wolf: [['狼人', 4]], god: [['預言家', 1], ['女巫', 1], ['獵人', 1], ['守衛', 1]], villager: [['平民', 3]], variable: [['混血兒', 1]] },
                 night: [
                     { label: '首夜', steps: ['混血兒', '守衛', '狼人', '女巫', '預言家', '獵人'] },
@@ -1312,7 +1323,7 @@
                 ]
             },
             {
-                name: '雙機械狼', category: ['進階'], notices: [],
+                name: '雙機械狼', category: ['特殊'], notices: [],
                 config: { wolf: [['大機械狼', 1], ['小機械狼', 1], ['狼人', 2]], god: [['通靈師', 1], ['女巫', 1], ['獵人', 1], ['守衛', 1]], villager: [['平民', 4]] },
                 night: [ { label: '', steps: ['大機械狼', '小機械狼', '守衛', '狼人', '女巫', '獵人', '通靈師', '大機械狼（獵人開槍狀態）', '小機械狼（獵人開槍狀態）'] } ],
                 skills: [
@@ -1410,7 +1421,7 @@
                 skills: []
             },
             {
-                name: '鬼魂新娘', category: ['三方'],
+                name: '鬼魂新娘', category: ['娛樂', '三方'],
                 notices: ['本版型中可能存在為第三方的狼人，若狼人無法統一刀型，將會視為空刀。', '第三方陣營獲勝條件：場上存在第三方陣營且達成屠城。', '狼人陣營獲勝條件：場上存在單身狼人，完成屠邊且場上沒有第三方陣營。', '好人陣營獲勝條件：所有狼人陣營與第三方陣營出局，即狼人與第三方皆不獲勝。', '部分規則中為了確保平衡性，首夜會將鬼魂新娘的行動順序移動至預言家之後。'],
                 config: { wolf: [['狼王', 1], ['狼人', 2]], god: [['預言家', 1], ['女巫', 1], ['獵人', 1], ['守衛', 1]], villager: [['平民', 4]], third: [['鬼魂新娘', 1]] },
                 night: [
@@ -1441,7 +1452,7 @@
                 ]
             },
             {
-                name: '雙百變狼王', category: ['進階'], players: 12,
+                name: '雙百變狼王', category: ['特殊'], players: 12,
                 notices: ['百變狼王並非真實底牌。', '本場遊戲會從神職中選擇兩名變換為第一百變狼王與第二百變狼王。', '在兩隻狼人出局後，第一百變狼王繼承刀權；在兩隻狼人與第一百變狼王出局後，第二百變狼王繼承刀權。'],
                 config: { wolf: [['百變狼王', 2], ['狼人', 2]], god: [['預言家', 1], ['女巫', 1], ['獵人', 1], ['攝夢人', 1], ['熊', 1], ['魔術師', 1]], villager: [['平民', 4]] },
                 night: [
@@ -1475,7 +1486,6 @@
                 config: { wolf: [['惡魔', 1], ['狼人', 3]], god: [['天眼', 1], ['女巫', 1], ['獵人', 1]], villager: [['平民', 4]], variable: [['祈求者', 1]] },
                 night: [ { label: '', steps: ['祈求者', '狼人', '惡魔', '女巫', '獵人', '天眼', '祈求者（獵人開槍狀態）'] } ],
                 skills: [
-                    { role: '天眼', text: '同「通靈師」。' },
                     { role: '祈求者', text: '遊戲開始時屬於好人陣營神職，占神坑。【主動：祈求】首夜必須向場上一名玩家祈求技能，白天時根據祈求的玩家身分獲得技能：', notes: [
                         '平民：放逐投票時的投票價值變為兩票。',
                         '天眼：下一晚開始，可查驗一名存活玩家的真實身分，整場遊戲只能查驗一次。',
@@ -1523,7 +1533,7 @@
                 ]
             },
             {
-                name: '迷霧裝甲', category: ['進階'], players: 12,
+                name: '迷霧裝甲', category: ['特殊'], players: 12,
                 notices: ['機械狼與裝甲狼互相不知道號碼。', '機械狼在所有普通狼人皆出局後會繼承刀權。', '機械狼首夜必須學習。'],
                 config: { wolf: [['機械狼', 1], ['裝甲狼', 1], ['狼人', 2]], god: [['通靈師', 1], ['女巫', 1], ['獵人', 1], ['守衛', 1]], villager: [['平民', 4]] },
                 night: [ { label: '', steps: ['機械狼', '裝甲狼', '守衛', '狼人', '女巫', '獵人', '通靈師', '機械狼（獵人開槍狀態）', '裝甲狼（獵人開槍狀態）'] } ],
@@ -1554,19 +1564,19 @@
             '進階': 'bg-amber-900/50 border border-amber-600/40 text-amber-400',
             '娛樂': 'bg-sky-900/50 border border-sky-600/40 text-sky-400',
             '三方': 'bg-violet-900/50 border border-violet-600/40 text-violet-400',
-            '其他': 'bg-slate-800 text-slate-300'
+            '自創': 'bg-slate-800 text-slate-300'
         };
 
         // 版型分類可為字串或陣列（可同時屬於多個分類），未知分類歸入「其他」
         function catsOf(b) {
             var c = b && b.category;
             var list = Array.isArray(c) ? c : (c ? [c] : []);
-            list = list.map(function (x) { return BOARD_CATEGORIES.indexOf(x) > 0 ? x : '其他'; });
-            return list.length ? list.filter(function (x, i) { return list.indexOf(x) === i; }) : ['其他'];
+            list = list.filter(function (x) { return BOARD_CATEGORIES.indexOf(x) > 0; });
+            return list.filter(function (x, i) { return list.indexOf(x) === i; });
         }
         function catBadges(b, size) {
             var cls = size === 'sm' ? 'px-2 py-0.5 rounded-md text-[11px]' : 'px-2.5 py-1 rounded-lg text-xs';
-            return catsOf(b).map(function (c) { return '<span class="' + cls + ' ' + (CATEGORY_BADGE[c] || CATEGORY_BADGE['其他']) + ' font-semibold shrink-0">' + esc(c) + '</span>'; }).join('');
+            return catsOf(b).map(function (c) { return '<span class="' + cls + ' ' + (CATEGORY_BADGE[c] || CATEGORY_BADGE['自創']) + ' font-semibold shrink-0">' + esc(c) + '</span>'; }).join('');
         }
 
         /* ---------- 工具 ---------- */
@@ -1578,7 +1588,7 @@
         function fmt(s) {
             var h = esc(s).replace(/\*\*([^*]+?)\*\*/g, '<strong class="font-bold text-white">$1</strong>');
             h = h.replace(/「([^「」]{1,12})」/g, function (m, name) {
-                var idx = roleIndex[name];
+                var idx = roleIdxOf(name);
                 return idx === undefined ? m : '「' + roleLink(idx, name) + '」';
             });
             // 「技能等同XXX」「（同XXX）」「（似XXX）」：XXX 為角色名稱時加上跳轉（取最長的角色名稱）
@@ -1741,7 +1751,7 @@
             { role: '機械狼', with: ['魔術師'], text: '機械狼學習魔術師，技能等同狼術師。' },
             { role: '機械狼', with: ['裝甲狼'], text: '機械狼學習裝甲狼，與學習狼人的情況相同。' },
             { role: '機械狼', with: ['裝甲狼'], text: '部分規則中，機械狼學習裝甲狼，將會獲得裝甲狼所學習到的身分與相應技能。' },
-            { role: '天眼', with: ['祈求者'], text: '天眼查驗祈求者顯示為「祈求者」。' },
+            { role: '通靈師', with: ['祈求者'], text: '通靈師查驗祈求者顯示為「祈求者」。' },
             { role: '魔術師', with: ['百變狼王'], text: '魔術師的交換會影響百變熊的魅惑技能到隔天白天。' },
             { role: '預言家', with: ['傀儡'], text: '傀儡預言家的查驗結果會相反（似燈影預言家）。' },
             { role: '女巫', with: ['傀儡'], text: '傀儡女巫、獵人、守衛的技能無實際效果，即失效。' },
@@ -1750,7 +1760,7 @@
         ];
 
         /* ---------- 由版型推導角色資料（單一資料流） ---------- */
-        var ROLE_ALIASES = { '血月使徒': ['血月使者'], '機械狼': ['覺醒隱狼'], '通靈師': ['魔鏡少女'], '操縱月亮的女孩': ['月女'], '鬼魂新娘': ['靈魅新娘', '鬼魅新娘'], '傀儡': ['提線木偶'], '混血兒': ['暗戀者', '孤獨少女'] };
+        var ROLE_ALIASES = { '血月使徒': ['血月使者'], '機械狼': ['覺醒隱狼'], '通靈師': ['魔鏡少女', '天眼'], '操縱月亮的女孩': ['月女'], '鬼魂新娘': ['靈魅新娘', '鬼魅新娘'], '傀儡': ['提線木偶'], '混血兒': ['暗戀者', '孤獨少女'] };
         // 不在任何版型配置中、但需收錄於角色介紹的角色（boards 填版型名稱；可留空）
         // 角色的其他版本（同名但規則不同）：版型配置寫成 ['角色', 數量, '版本名']
         var ROLE_VERSIONS = {
@@ -1762,6 +1772,11 @@
             { name: '傀儡', camp: 'wolf', boards: ['唯鄰是從'], text: '不能自爆，不與狼人見面，傀儡看不到其他狼人，但狼人知道傀儡的號碼，傀儡不會繼承刀權。【主動：傀儡】狼人陣營獲得技能【傀儡】，首夜必須選擇一名與狼人陣營相鄰的玩家成為傀儡，傀儡轉變為狼人陣營。【被動：錯亂】傀儡不知道自己成為傀儡，傀儡以為自己是一個好人，但其實並不是。傀儡的身分底牌不變，但技能會產生錯亂：', notes: ['傀儡預言家的查驗結果會相反（似燈影預言家）。', '傀儡女巫、獵人、守衛的技能無實際效果，即失效。'], tag: '技能結果' },
             { name: '老流氓', camp: 'villager', boards: [], text: '為好人陣營平民。【被動：負傷】夜晚受到傷害時會進入負傷狀態，當晚不會出局，老流氓將於隔天發言結束後出局。【被動：不受魅惑】此外，老流氓不會受狼美人魅惑的影響。', notes: ['老流氓被獵人的夜槍射中時，上帝會宣布老流氓進入負傷狀態。'], tag: '補充角色' }
         ];   // 角色別稱（僅顯示於角色介紹與搜尋）
+        // 別名 → 正式角色名（版型配置可直接寫別名，例如「天眼」，會連到「通靈師」）
+        var ALIAS_TO_ROLE = {};
+        Object.keys(ROLE_ALIASES).forEach(function (k) { (ROLE_ALIASES[k] || []).forEach(function (a) { ALIAS_TO_ROLE[a] = k; }); });
+        function canonRole(name) { return ALIAS_TO_ROLE[name] || name; }
+        function roleIdxOf(name) { var i = roleIndex[name]; return i !== undefined ? i : roleIndex[canonRole(name)]; }
         var rolesData = [];      // [{name, camp, text, notes, boards:[boardIdx], aliases}]
         var roleIndex = {};      // name -> idx
 
@@ -1771,7 +1786,7 @@
                 var c = b.config || {};
                 CAMPS.forEach(function (camp) {
                     (c[camp.key] || []).forEach(function (r) {
-                        var name = r[0];
+                        var name = canonRole(r[0]);
                         if (!name) return;
                         if (roleIndex[name] === undefined) {
                             roleIndex[name] = rolesData.length;
@@ -1864,10 +1879,10 @@
         function hasTrait(r, label) { return wolfTraits(r).some(function (x) { return x[0] === label; }); }
 
         function roleChip(name, count, opts) {
-            var idx = roleIndex[name];
+            var idx = roleIdxOf(name);
             var label = esc(name) + (typeof opts === 'string' && opts ? '（' + esc(opts) + '）' : '') + (count > 1 ? ' × ' + count : '');
             if (idx === undefined) return '<span class="text-slate-300">' + label + '</span>';
-            var highlight = (boardState.role === name) ? ' ring-1 ring-rose-500 text-white' : '';
+            var highlight = (boardState.role === canonRole(name)) ? ' ring-1 ring-rose-500 text-white' : '';
             return '<button type="button" onclick="event.stopPropagation();openRole(' + idx + ')" class="role-link inline-flex items-center px-2 py-0.5 rounded-md border bg-slate-950/40 text-xs sm:text-sm transition ' + campOf(rolesData[idx].camp).chip + highlight + '">' + label + '</button>';
         }
 
@@ -1887,7 +1902,7 @@
         function boardSearchText(b) {
             var parts = [b.name].concat(catsOf(b)).concat(boardSeasons(b)).concat(b.aliases || []);
             var c = b.config || {};
-            CAMP_KEYS.forEach(function (k) { (c[k] || []).forEach(function (r) { parts.push(r[0]); parts = parts.concat(ROLE_ALIASES[r[0]] || []); }); });
+            CAMP_KEYS.forEach(function (k) { (c[k] || []).forEach(function (r) { var cn = canonRole(r[0]); parts.push(r[0], cn); parts = parts.concat(ROLE_ALIASES[cn] || []); }); });
             (b.night || []).forEach(function (n) { parts.push(n.label); parts = parts.concat(n.steps || []); });
             (b.skills || []).forEach(function (s) { parts.push(s.role, s.text); (s.notes || []).forEach(function (n) { parts.push(noteText(n)); }); });
             return parts.join(' ').toLowerCase();
@@ -1895,7 +1910,7 @@
         // strict：不把「其他版本」（配置第三欄有版本名）算進來，用於角色互動判定
         function boardHasRole(b, name, strict) {
             var c = b.config || {};
-            return CAMP_KEYS.some(function (k) { return (c[k] || []).some(function (r) { return r[0] === name && !(strict && r[2]); }); }) || (b.related || []).indexOf(name) !== -1;
+            return CAMP_KEYS.some(function (k) { return (c[k] || []).some(function (r) { return canonRole(r[0]) === name && !(strict && r[2]); }); }) || (b.related || []).indexOf(name) !== -1;
         }
 
         /* ---------- 版型介紹 ---------- */
@@ -1917,12 +1932,14 @@
             base.forEach(function (i) { counts['全部']++; catsOf(boardsData[i]).forEach(function (c) { counts[c]++; }); });
 
             var bar = document.getElementById('board-cat-bar');
+            var totals = {};
+            boardsData.forEach(function (b) { catsOf(b).forEach(function (c) { totals[c] = (totals[c] || 0) + 1; }); });
             if (bar) {
-                bar.innerHTML = BOARD_CATEGORIES.map(function (c) {
+                bar.innerHTML = BOARD_CATEGORIES.filter(function (c) { return c === '全部' || totals[c] || boardState.cat === c; }).map(function (c) {
                     var active = boardState.cat === c;
                     var cls = active ? 'bg-rose-600 text-white shadow-sm' : 'bg-slate-900 border border-slate-800 text-slate-400 hover:text-white hover:bg-slate-800';
                     var numCls = active ? 'bg-rose-700/80 text-rose-100' : 'bg-slate-800 text-slate-500';
-                    return '<button type="button" onclick="setBoardCategory(\'' + c + '\')" class="px-3.5 py-1.5 rounded-xl font-medium transition shrink-0 flex items-center gap-1.5 ' + cls + '">' + c + '<span class="text-[10px] px-1.5 rounded-md ' + numCls + '">' + counts[c] + '</span></button>';
+                    return '<button type="button" onclick="setBoardCategory(\'' + c + '\')"' + (CATEGORY_DESC[c] ? ' title="' + esc(CATEGORY_DESC[c]) + '"' : '') + ' class="px-3.5 py-1.5 rounded-xl font-medium transition shrink-0 flex items-center gap-1.5 ' + cls + '">' + c + '<span class="text-[10px] px-1.5 rounded-md ' + numCls + '">' + counts[c] + '</span></button>';
                 }).join('') + '<span class="w-px h-5 bg-slate-800 mx-1 shrink-0"></span>' + LEAGUE_SEASONS.map(function (s) {
                     var active = boardState.cat === s.name;
                     var n = base.filter(function (i) { return s.boards.indexOf(boardsData[i].name) !== -1; }).length;
@@ -1932,6 +1949,12 @@
                 }).join('');
             }
 
+            var descEl = document.getElementById('board-cat-desc');
+            if (descEl) {
+                var dtext = CATEGORY_DESC[boardState.cat] || '';
+                descEl.textContent = dtext ? boardState.cat + '：' + dtext : '';
+                descEl.classList.toggle('hidden', !dtext);
+            }
             var season = seasonOf(boardState.cat);
             var shown = season
                 ? season.boards.map(function (n) { return boardsData.findIndex(function (b) { return b.name === n; }); }).filter(function (i) { return base.indexOf(i) !== -1; })
@@ -1965,7 +1988,7 @@
                     + '<div>'
                     + '<div class="flex items-center justify-between gap-3 mb-4">'
                     + '<h3 class="text-xl font-bold text-white flex items-center gap-2 min-w-0"><span class="w-2 h-5 bg-rose-600 rounded-full shrink-0"></span><span class="truncate">' + esc(b.name || '未命名版型') + '</span></h3>'
-                    + '<div class="flex flex-wrap justify-end gap-1.5 shrink-0">' + seasonBadges(b) + catBadges(b) + '</div>'
+                    + '<div class="flex flex-wrap justify-end gap-1.5 shrink-0">' + catBadges(b) + '</div>'
                     + '</div>'
                     + '<div class="space-y-3">' + configRows(b) + '</div>'
                     + '</div>'
@@ -2085,7 +2108,7 @@
         function openFromHash(h) {
             var parts = decodeURIComponent(String(h || '').replace('#', '')).split('/');
             if (parts.length < 2 || !parts[1]) return;
-            if (parts[0] === 'roles' && roleIndex[parts[1]] !== undefined) { switchTab('roles'); openRole(roleIndex[parts[1]]); }
+            if (parts[0] === 'roles' && roleIdxOf(parts[1]) !== undefined) { switchTab('roles'); openRole(roleIdxOf(parts[1])); }
             if (parts[0] === 'boards') { var bi = boardsData.findIndex(function (b) { return b.name === parts[1]; }); if (bi !== -1) { switchTab('boards'); openBoard(bi); } }
         }
         var detailReturnFocus = null;
