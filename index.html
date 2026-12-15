@@ -1583,8 +1583,8 @@
                 ]
             },
             {
-                name: '吸血鬼騎士', category: ['基礎', '三方'], players: 12,
-                notices: ['第三方陣營獲勝條件：場上除吸血鬼騎士與傀儡外的存活玩家皆已被吸噬，且吸血鬼騎士仍存活。', '狼人陣營獲勝條件：場上存在狼人，完成屠邊且場上沒有第三方陣營。', '好人陣營獲勝條件：所有狼人陣營與第三方陣營出局。'],
+                name: '吸血鬼騎士', plainNames: ['傀儡'], category: ['基礎', '三方'], players: 12,
+                notices: ['第三方陣營獲勝條件：場上除吸血鬼騎士與傀儡外的存活玩家皆已被吸噬，且吸血鬼騎士仍存活。', '狼人陣營獲勝條件：場上存在狼人且完成屠邊。', '好人陣營獲勝條件：所有狼人陣營與第三方陣營出局。'],
                 config: { wolf: [['狼王', 1], ['狼人', 2]], god: [['預言家', 1], ['女巫', 1], ['獵人', 1], ['白痴', 1]], villager: [['平民', 4]], third: [['吸血鬼騎士', 1]] },
                 night: [ { label: '首夜', steps: ['吸血鬼騎士', '傀儡', '狼人', '女巫', '預言家', '獵人', '白痴'] }, { label: '次夜', steps: ['吸血鬼騎士與傀儡', '狼人', '女巫', '預言家', '獵人'] } ],
                 skills: [
@@ -1675,7 +1675,7 @@
                 ]
             },
             {
-                name: '動物園', category: ['基礎'], players: 12, notices: [],
+                name: '動物園', category: ['進階'], players: 12, notices: [],
                 config: { wolf: [['隱狼', 1, '動物園版本'], ['狼人', 3]], god: [['熊', 1], ['企鵝', 1], ['狐狸', 1], ['烏鴉', 1]], villager: [['兔兔', 4]] },
                 night: [ { label: '首夜', steps: ['企鵝', '狼人', '隱狼', '熊', '狐狸', '烏鴉'] }, { label: '次夜', steps: ['企鵝', '狼人', '熊', '狐狸', '烏鴉'] } ],
                 skills: [
@@ -2405,11 +2405,13 @@
         function sectionTitle(t) { return '<h3 class="text-sm font-bold text-slate-400 tracking-wide flex items-center gap-2"><span class="w-1.5 h-4 bg-rose-600 rounded-full"></span>' + t + '</h3>'; }
 
         // 夜間順序步驟：名稱（去掉括號說明）與角色相同時可點擊查看角色
-        function nightStepHtml(s) {
+        // 版型的 plainNames 列出「同名但不是該角色」的名稱（例：吸血鬼騎士的隊友「傀儡」），這些名稱不加連結
+        function nightStepHtml(s, b) {
             var text = String(s || '');
             var base = text.split('（')[0];
             var names = base.split('+');
-            var linkable = names.every(function (n) { return roleIndex[n] !== undefined; });
+            var plainNames = (b && b.plainNames) || [];
+            var linkable = names.every(function (n) { return roleIndex[n] !== undefined && plainNames.indexOf(n) < 0; });
             if (!linkable) return '<span class="px-2 py-0.5 rounded-md bg-slate-900 border border-slate-800">' + esc(text) + '</span>';
             var tail = text.slice(base.length);
             return '<span class="px-2 py-0.5 rounded-md bg-slate-900 border border-slate-800">' + names.map(function (n) {
@@ -2433,7 +2435,7 @@
                     html += '<div class="flex flex-col sm:flex-row sm:items-start gap-2">';
                     if (n.label) html += '<span class="text-xs font-bold text-slate-400 shrink-0 w-10 pt-1">' + esc(n.label) + '</span>';
                     html += '<div class="flex flex-wrap items-center gap-1 text-sm text-slate-200">' + (n.steps || []).map(function (s, k) {
-                        return (k ? '<span class="text-slate-600 px-0.5">→</span>' : '') + nightStepHtml(s);
+                        return (k ? '<span class="text-slate-600 px-0.5">→</span>' : '') + nightStepHtml(s, b);
                     }).join('') + '</div></div>';
                 });
                 html += '</div></section>';
