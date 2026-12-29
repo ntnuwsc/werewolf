@@ -5,41 +5,69 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>狼人殺社內手冊 ｜ 規則、角色、術語與暗月聯賽</title>
     <link rel="icon" href="./favicon.png" type="image/png">
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <meta name="description" content="師大狼人殺社的社內手冊：社內規則、角色介紹、版型配置與夜間順序、面殺術語，以及暗月聯賽。">
+    <meta name="theme-color" content="#0b0f19">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="師大狼人殺社">
+    <meta property="og:title" content="狼人殺社內手冊 ｜ 師大狼人殺社">
+    <meta property="og:description" content="社內規則、角色介紹、版型配置與夜間順序、面殺術語，以及暗月聯賽。">
+    <meta property="og:image" content="https://ntnuwsc.github.io/werewolf/icon-512.png">
+    <meta property="og:url" content="https://ntnuwsc.github.io/werewolf/">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="apple-touch-icon" href="./icon-192.png">
     <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        wolf: {
-                            dark: '#0b0f19',
-                            card: '#111827',
-                            border: '#1e293b',
-                            red: '#e11d48',
-                        }
-                    }
-                }
-            }
-        }
+        // 主題：在畫面出現前套用，避免閃爍（讀不到就用深色）
+        (function () { var t = 'dark'; try { t = localStorage.getItem('ww-theme') || 'dark'; } catch (e) {} if (t === 'light' || t === 'gray') document.documentElement.classList.add('theme-' + t); })();
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&display=swap">
+    <!-- 樣式由 _build/build.js 產生（Tailwind 編譯後內嵌），請勿手動修改 TW-START 與 TW-END 之間的內容 -->
+    <style id="tw-css">/*TW-START*/:root{--slate-50:248 250 252;--slate-100:241 245 249;--slate-200:226 232 240;--slate-300:203 213 225;--slate-400:148 163 184;--slate-500:100 116 139;--slate-600:71 85 105;--slate-700:51 65 85;--slate-800:30 41 59;--slate-900:15 23 42;--slate-950:2 6 23;--rose-50:255 241 242;--rose-100:255 228 230;--rose-200:254 205 211;--rose-300:253 164 175;--rose-400:251 113 133;--rose-500:244 63 94;--rose-600:225 29 72;--rose-700:190 18 60;--rose-800:159 18 57;--rose-900:136 19 55;--rose-950:76 5 25;--emerald-50:236 253 245;--emerald-100:209 250 229;--emerald-200:167 243 208;--emerald-300:110 231 183;--emerald-400:52 211 153;--emerald-500:16 185 129;--emerald-600:5 150 105;--emerald-700:4 120 87;--emerald-800:6 95 70;--emerald-900:6 78 59;--emerald-950:2 44 34;--amber-50:255 251 235;--amber-100:254 243 199;--amber-200:253 230 138;--amber-300:252 211 77;--amber-400:251 191 36;--amber-500:245 158 11;--amber-600:217 119 6;--amber-700:180 83 9;--amber-800:146 64 14;--amber-900:120 53 15;--amber-950:69 26 3;--blue-50:239 246 255;--blue-100:219 234 254;--blue-200:191 219 254;--blue-300:147 197 253;--blue-400:96 165 250;--blue-500:59 130 246;--blue-600:37 99 235;--blue-700:29 78 216;--blue-800:30 64 175;--blue-900:30 58 138;--blue-950:23 37 84;--sky-50:240 249 255;--sky-100:224 242 254;--sky-200:186 230 253;--sky-300:125 211 252;--sky-400:56 189 248;--sky-500:14 165 233;--sky-600:2 132 199;--sky-700:3 105 161;--sky-800:7 89 133;--sky-900:12 74 110;--sky-950:8 47 73;--violet-50:245 243 255;--violet-100:237 233 254;--violet-200:221 214 254;--violet-300:196 181 253;--violet-400:167 139 250;--violet-500:139 92 246;--violet-600:124 58 237;--violet-700:109 40 217;--violet-800:91 33 182;--violet-900:76 29 149;--violet-950:46 16 101;--fuchsia-50:253 244 255;--fuchsia-100:250 232 255;--fuchsia-200:245 208 254;--fuchsia-300:240 171 252;--fuchsia-400:232 121 249;--fuchsia-500:217 70 239;--fuchsia-600:192 38 211;--fuchsia-700:162 28 175;--fuchsia-800:134 25 143;--fuchsia-900:112 26 117;--fuchsia-950:74 4 78;--teal-50:240 253 250;--teal-100:204 251 241;--teal-200:153 246 228;--teal-300:94 234 212;--teal-400:45 212 191;--teal-500:20 184 166;--teal-600:13 148 136;--teal-700:15 118 110;--teal-800:17 94 89;--teal-900:19 78 74;--teal-950:4 47 46;--red-50:254 242 242;--red-100:254 226 226;--red-200:254 202 202;--red-300:252 165 165;--red-400:248 113 113;--red-500:239 68 68;--red-600:220 38 38;--red-700:185 28 28;--red-800:153 27 27;--red-900:127 29 29;--red-950:69 10 10;--c-page:11 15 25;--c-panel:14 20 36;--c-foot:8 13 23;--c-white:255 255 255;--fg:#f1f5f9;--scroll:#1e293b;--scroll-hover:#334155;color-scheme:dark}html.theme-gray{--slate-50:250 250 250;--slate-100:244 244 245;--slate-200:228 228 231;--slate-300:212 212 216;--slate-400:177 177 186;--slate-500:161 161 170;--slate-600:113 113 122;--slate-700:82 82 91;--slate-800:63 63 70;--slate-900:39 39 42;--slate-950:24 24 27;--rose-50:255 241 242;--rose-100:255 228 230;--rose-200:254 205 211;--rose-300:253 164 175;--rose-400:251 113 133;--rose-500:244 63 94;--rose-600:225 29 72;--rose-700:190 18 60;--rose-800:159 18 57;--rose-900:136 19 55;--rose-950:76 5 25;--emerald-50:236 253 245;--emerald-100:209 250 229;--emerald-200:167 243 208;--emerald-300:110 231 183;--emerald-400:52 211 153;--emerald-500:16 185 129;--emerald-600:5 150 105;--emerald-700:4 120 87;--emerald-800:6 95 70;--emerald-900:6 78 59;--emerald-950:2 44 34;--amber-50:255 251 235;--amber-100:254 243 199;--amber-200:253 230 138;--amber-300:252 211 77;--amber-400:251 191 36;--amber-500:245 158 11;--amber-600:217 119 6;--amber-700:180 83 9;--amber-800:146 64 14;--amber-900:120 53 15;--amber-950:69 26 3;--blue-50:239 246 255;--blue-100:219 234 254;--blue-200:191 219 254;--blue-300:147 197 253;--blue-400:96 165 250;--blue-500:59 130 246;--blue-600:37 99 235;--blue-700:29 78 216;--blue-800:30 64 175;--blue-900:30 58 138;--blue-950:23 37 84;--sky-50:240 249 255;--sky-100:224 242 254;--sky-200:186 230 253;--sky-300:125 211 252;--sky-400:56 189 248;--sky-500:14 165 233;--sky-600:2 132 199;--sky-700:3 105 161;--sky-800:7 89 133;--sky-900:12 74 110;--sky-950:8 47 73;--violet-50:245 243 255;--violet-100:237 233 254;--violet-200:221 214 254;--violet-300:196 181 253;--violet-400:167 139 250;--violet-500:139 92 246;--violet-600:124 58 237;--violet-700:109 40 217;--violet-800:91 33 182;--violet-900:76 29 149;--violet-950:46 16 101;--fuchsia-50:253 244 255;--fuchsia-100:250 232 255;--fuchsia-200:245 208 254;--fuchsia-300:240 171 252;--fuchsia-400:232 121 249;--fuchsia-500:217 70 239;--fuchsia-600:192 38 211;--fuchsia-700:162 28 175;--fuchsia-800:134 25 143;--fuchsia-900:112 26 117;--fuchsia-950:74 4 78;--teal-50:240 253 250;--teal-100:204 251 241;--teal-200:153 246 228;--teal-300:94 234 212;--teal-400:45 212 191;--teal-500:20 184 166;--teal-600:13 148 136;--teal-700:15 118 110;--teal-800:17 94 89;--teal-900:19 78 74;--teal-950:4 47 46;--red-50:254 242 242;--red-100:254 226 226;--red-200:254 202 202;--red-300:252 165 165;--red-400:248 113 113;--red-500:239 68 68;--red-600:220 38 38;--red-700:185 28 28;--red-800:153 27 27;--red-900:127 29 29;--red-950:69 10 10;--c-page:28 28 31;--c-panel:35 35 38;--c-foot:24 24 27;--c-white:250 250 250;--fg:#e4e4e7;--scroll:#3f3f46;--scroll-hover:#52525b}html.theme-light{--slate-50:2 6 23;--slate-100:15 23 42;--slate-200:30 41 59;--slate-300:51 65 85;--slate-400:71 85 105;--slate-500:100 116 139;--slate-600:148 163 184;--slate-700:203 213 225;--slate-800:226 232 240;--slate-900:255 255 255;--slate-950:241 245 249;--rose-50:76 5 25;--rose-100:136 19 55;--rose-200:159 18 57;--rose-300:190 18 60;--rose-400:225 29 72;--rose-500:244 63 94;--rose-600:225 29 72;--rose-700:253 164 175;--rose-800:254 205 211;--rose-900:255 228 230;--rose-950:255 241 242;--emerald-50:2 44 34;--emerald-100:6 78 59;--emerald-200:6 95 70;--emerald-300:4 120 87;--emerald-400:5 150 105;--emerald-500:16 185 129;--emerald-600:5 150 105;--emerald-700:110 231 183;--emerald-800:167 243 208;--emerald-900:209 250 229;--emerald-950:236 253 245;--amber-50:69 26 3;--amber-100:120 53 15;--amber-200:146 64 14;--amber-300:180 83 9;--amber-400:217 119 6;--amber-500:245 158 11;--amber-600:217 119 6;--amber-700:252 211 77;--amber-800:253 230 138;--amber-900:254 243 199;--amber-950:255 251 235;--blue-50:23 37 84;--blue-100:30 58 138;--blue-200:30 64 175;--blue-300:29 78 216;--blue-400:37 99 235;--blue-500:59 130 246;--blue-600:37 99 235;--blue-700:147 197 253;--blue-800:191 219 254;--blue-900:219 234 254;--blue-950:239 246 255;--sky-50:8 47 73;--sky-100:12 74 110;--sky-200:7 89 133;--sky-300:3 105 161;--sky-400:2 132 199;--sky-500:14 165 233;--sky-600:2 132 199;--sky-700:125 211 252;--sky-800:186 230 253;--sky-900:224 242 254;--sky-950:240 249 255;--violet-50:46 16 101;--violet-100:76 29 149;--violet-200:91 33 182;--violet-300:109 40 217;--violet-400:124 58 237;--violet-500:139 92 246;--violet-600:124 58 237;--violet-700:196 181 253;--violet-800:221 214 254;--violet-900:237 233 254;--violet-950:245 243 255;--fuchsia-50:74 4 78;--fuchsia-100:112 26 117;--fuchsia-200:134 25 143;--fuchsia-300:162 28 175;--fuchsia-400:192 38 211;--fuchsia-500:217 70 239;--fuchsia-600:192 38 211;--fuchsia-700:240 171 252;--fuchsia-800:245 208 254;--fuchsia-900:250 232 255;--fuchsia-950:253 244 255;--teal-50:4 47 46;--teal-100:19 78 74;--teal-200:17 94 89;--teal-300:15 118 110;--teal-400:13 148 136;--teal-500:20 184 166;--teal-600:13 148 136;--teal-700:94 234 212;--teal-800:153 246 228;--teal-900:204 251 241;--teal-950:240 253 250;--red-50:69 10 10;--red-100:127 29 29;--red-200:153 27 27;--red-300:185 28 28;--red-400:220 38 38;--red-500:239 68 68;--red-600:220 38 38;--red-700:252 165 165;--red-800:254 202 202;--red-900:254 226 226;--red-950:254 242 242;--c-page:238 242 247;--c-panel:255 255 255;--c-foot:226 232 240;--c-white:15 23 42;--fg:#0f172a;--scroll:#cbd5e1;--scroll-hover:#94a3b8;color-scheme:light}html.theme-light :is(.bg-rose-500,.bg-rose-600,.bg-emerald-500,.bg-emerald-600,.bg-blue-500,.bg-blue-600,.bg-violet-500,.bg-violet-600,.bg-sky-500,.bg-sky-600,.bg-teal-500,.bg-teal-600,.bg-fuchsia-500,.bg-fuchsia-600,.bg-amber-500,.bg-amber-600,.bg-red-500,.bg-red-600,.from-rose-600){color:#fff}html.theme-light :is(.bg-rose-500,.bg-rose-600,.bg-emerald-500,.bg-emerald-600,.bg-blue-500,.bg-blue-600,.bg-violet-500,.bg-violet-600,.bg-sky-500,.bg-sky-600,.bg-teal-500,.bg-teal-600,.bg-fuchsia-500,.bg-fuchsia-600,.bg-amber-500,.bg-amber-600,.bg-red-500,.bg-red-600,.from-rose-600) :is(.text-white,svg){color:#fff}html.theme-light :is(.bg-rose-500,.bg-rose-600,.bg-emerald-500,.bg-emerald-600,.bg-blue-500,.bg-blue-600,.bg-violet-500,.bg-violet-600,.bg-sky-500,.bg-sky-600,.bg-teal-500,.bg-teal-600,.bg-fuchsia-500,.bg-fuchsia-600,.bg-amber-500,.bg-amber-600,.bg-red-500,.bg-red-600).text-white{color:#fff}html.theme-light .shadow-2xl,html.theme-light .shadow-lg{--tw-shadow-color:rgb(15 23 42/.12)}*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(147,197,253,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(147,197,253,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }*,:after,:before{box-sizing:border-box;border:0 solid}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.\!container{width:100%!important}.container{width:100%}@media (min-width:640px){.\!container{max-width:640px!important}.container{max-width:640px}}@media (min-width:768px){.\!container{max-width:768px!important}.container{max-width:768px}}@media (min-width:1024px){.\!container{max-width:1024px!important}.container{max-width:1024px}}@media (min-width:1280px){.\!container{max-width:1280px!important}.container{max-width:1280px}}@media (min-width:1536px){.\!container{max-width:1536px!important}.container{max-width:1536px}}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}.pointer-events-none{pointer-events:none}.visible{visibility:visible}.invisible{visibility:hidden}.collapse{visibility:collapse}.static{position:static}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.inset-x-0{left:0;right:0}.inset-y-0{top:0;bottom:0}.-top-40{top:-10rem}.bottom-0{bottom:0}.bottom-24{bottom:6rem}.left-0{left:0}.left-1\/2{left:50%}.left-4{left:1rem}.right-0{right:0}.right-3{right:.75rem}.top-0{top:0}.top-1{top:.25rem}.top-16{top:4rem}.top-4{top:1rem}.z-0{z-index:0}.z-10{z-index:10}.z-40{z-index:40}.z-50{z-index:50}.z-\[55\]{z-index:55}.z-\[60\]{z-index:60}.z-\[70\]{z-index:70}.z-\[75\]{z-index:75}.z-\[80\]{z-index:80}.z-\[90\]{z-index:90}.-mx-4{margin-left:-1rem;margin-right:-1rem}.-my-1{margin-top:-.25rem;margin-bottom:-.25rem}.mx-1{margin-left:.25rem;margin-right:.25rem}.mx-1\.5{margin-left:.375rem;margin-right:.375rem}.mx-auto{margin-left:auto;margin-right:auto}.-mr-1{margin-right:-.25rem}.-mr-2{margin-right:-.5rem}.-mt-1{margin-top:-.25rem}.mb-0\.5{margin-bottom:.125rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.ml-1{margin-left:.25rem}.ml-1\.5{margin-left:.375rem}.ml-2{margin-left:.5rem}.ml-auto{margin-left:auto}.mr-1{margin-right:.25rem}.mr-1\.5{margin-right:.375rem}.mr-2{margin-right:.5rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.line-clamp-3{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-12{height:3rem}.h-16{height:4rem}.h-2{height:.5rem}.h-2\.5{height:.625rem}.h-3\.5{height:.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-\[400px\]{height:400px}.h-full{height:100%}.max-h-\[85vh\]{max-height:85vh}.max-h-\[88vh\]{max-height:88vh}.min-h-screen{min-height:100vh}.w-1\.5{width:.375rem}.w-10{width:2.5rem}.w-11{width:2.75rem}.w-12{width:3rem}.w-2{width:.5rem}.w-2\.5{width:.625rem}.w-3\.5{width:.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-7{width:1.75rem}.w-\[4\.5rem\]{width:4.5rem}.w-\[700px\]{width:700px}.w-full{width:100%}.w-px{width:1px}.min-w-0{min-width:0}.min-w-max{min-width:-moz-max-content;min-width:max-content}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-4xl{max-width:56rem}.max-w-6xl{max-width:72rem}.max-w-7xl{max-width:80rem}.max-w-\[1600px\]{max-width:1600px}.max-w-\[90vw\]{max-width:90vw}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.flex-grow{flex-grow:1}.border-collapse{border-collapse:collapse}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}.cursor-help{cursor:help}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.resize{resize:both}.scroll-mt-40{scroll-margin-top:10rem}.list-\[square\]{list-style-type:square}.list-decimal{list-style-type:decimal}.list-disc{list-style-type:disc}.list-none{list-style-type:none}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-3\.5{gap:.875rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-10>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(2.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2.5rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem*var(--tw-space-y-reverse))}.space-y-8>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(2rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2rem*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.overflow-x-hidden{overflow-x:hidden}.overscroll-contain{overscroll-behavior:contain}.overscroll-x-contain{overscroll-behavior-x:contain}.scroll-smooth{scroll-behavior:smooth}.truncate{overflow:hidden;text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.rounded-t-3xl{border-top-left-radius:1.5rem;border-top-right-radius:1.5rem}.border{border-width:1px}.border-0{border-width:0}.border-b{border-bottom-width:1px}.border-l-2{border-left-width:2px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-amber-500\/40{border-color:rgb(var(--amber-500)/.4)}.border-amber-500\/70{border-color:rgb(var(--amber-500)/.7)}.border-amber-600\/40{border-color:rgb(var(--amber-600)/.4)}.border-amber-800\/70{border-color:rgb(var(--amber-800)/.7)}.border-amber-900\/70{border-color:rgb(var(--amber-900)/.7)}.border-blue-500\/40{border-color:rgb(var(--blue-500)/.4)}.border-blue-900\/40{border-color:rgb(var(--blue-900)/.4)}.border-blue-900\/70{border-color:rgb(var(--blue-900)/.7)}.border-emerald-600\/40{border-color:rgb(var(--emerald-600)/.4)}.border-emerald-700\/50{border-color:rgb(var(--emerald-700)/.5)}.border-emerald-900\/60{border-color:rgb(var(--emerald-900)/.6)}.border-emerald-900\/70{border-color:rgb(var(--emerald-900)/.7)}.border-fuchsia-600\/40{border-color:rgb(var(--fuchsia-600)/.4)}.border-rose-500{--tw-border-opacity:1;border-color:rgb(var(--rose-500)/var(--tw-border-opacity,1))}.border-rose-500\/30{border-color:rgb(var(--rose-500)/.3)}.border-rose-600{--tw-border-opacity:1;border-color:rgb(var(--rose-600)/var(--tw-border-opacity,1))}.border-rose-600\/40{border-color:rgb(var(--rose-600)/.4)}.border-rose-700\/50{border-color:rgb(var(--rose-700)/.5)}.border-rose-800\/70{border-color:rgb(var(--rose-800)/.7)}.border-rose-900\/70{border-color:rgb(var(--rose-900)/.7)}.border-sky-500{--tw-border-opacity:1;border-color:rgb(var(--sky-500)/var(--tw-border-opacity,1))}.border-sky-500\/40{border-color:rgb(var(--sky-500)/.4)}.border-sky-600\/40{border-color:rgb(var(--sky-600)/.4)}.border-sky-800\/70{border-color:rgb(var(--sky-800)/.7)}.border-slate-700{--tw-border-opacity:1;border-color:rgb(var(--slate-700)/var(--tw-border-opacity,1))}.border-slate-800{--tw-border-opacity:1;border-color:rgb(var(--slate-800)/var(--tw-border-opacity,1))}.border-slate-800\/80{border-color:rgb(var(--slate-800)/.8)}.border-slate-800\/90{border-color:rgb(var(--slate-800)/.9)}.border-teal-600\/40{border-color:rgb(var(--teal-600)/.4)}.border-violet-500\/40{border-color:rgb(var(--violet-500)/.4)}.border-violet-600\/40{border-color:rgb(var(--violet-600)/.4)}.border-violet-900\/40{border-color:rgb(var(--violet-900)/.4)}.border-violet-900\/70{border-color:rgb(var(--violet-900)/.7)}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(var(--amber-500)/var(--tw-bg-opacity,1))}.bg-amber-600{--tw-bg-opacity:1;background-color:rgb(var(--amber-600)/var(--tw-bg-opacity,1))}.bg-amber-700\/80{background-color:rgb(var(--amber-700)/.8)}.bg-amber-900\/50{background-color:rgb(var(--amber-900)/.5)}.bg-amber-950{--tw-bg-opacity:1;background-color:rgb(var(--amber-950)/var(--tw-bg-opacity,1))}.bg-amber-950\/30{background-color:rgb(var(--amber-950)/.3)}.bg-amber-950\/40{background-color:rgb(var(--amber-950)/.4)}.bg-amber-950\/60{background-color:rgb(var(--amber-950)/.6)}.bg-amber-950\/70{background-color:rgb(var(--amber-950)/.7)}.bg-black\/50{background-color:rgba(0,0,0,.5)}.bg-black\/70{background-color:rgba(0,0,0,.7)}.bg-blue-500{--tw-bg-opacity:1;background-color:rgb(var(--blue-500)/var(--tw-bg-opacity,1))}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(var(--blue-600)/var(--tw-bg-opacity,1))}.bg-blue-600\/20{background-color:rgb(var(--blue-600)/.2)}.bg-blue-950{--tw-bg-opacity:1;background-color:rgb(var(--blue-950)/var(--tw-bg-opacity,1))}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(var(--emerald-400)/var(--tw-bg-opacity,1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(var(--emerald-500)/var(--tw-bg-opacity,1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(var(--emerald-600)/var(--tw-bg-opacity,1))}.bg-emerald-700\/80{background-color:rgb(var(--emerald-700)/.8)}.bg-emerald-900\/50{background-color:rgb(var(--emerald-900)/.5)}.bg-emerald-950{--tw-bg-opacity:1;background-color:rgb(var(--emerald-950)/var(--tw-bg-opacity,1))}.bg-emerald-950\/20{background-color:rgb(var(--emerald-950)/.2)}.bg-emerald-950\/40{background-color:rgb(var(--emerald-950)/.4)}.bg-emerald-950\/70{background-color:rgb(var(--emerald-950)/.7)}.bg-foot{--tw-bg-opacity:1;background-color:rgb(var(--c-foot)/var(--tw-bg-opacity,1))}.bg-fuchsia-900\/50{background-color:rgb(var(--fuchsia-900)/.5)}.bg-league{--tw-bg-opacity:1;background-color:rgb(16 23 20/var(--tw-bg-opacity,1))}.bg-page{--tw-bg-opacity:1;background-color:rgb(var(--c-page)/var(--tw-bg-opacity,1))}.bg-page\/90{background-color:rgb(var(--c-page)/.9)}.bg-page\/95{background-color:rgb(var(--c-page)/.95)}.bg-panel{--tw-bg-opacity:1;background-color:rgb(var(--c-panel)/var(--tw-bg-opacity,1))}.bg-panel\/95{background-color:rgb(var(--c-panel)/.95)}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(var(--rose-500)/var(--tw-bg-opacity,1))}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(var(--rose-600)/var(--tw-bg-opacity,1))}.bg-rose-700\/80{background-color:rgb(var(--rose-700)/.8)}.bg-rose-950{--tw-bg-opacity:1;background-color:rgb(var(--rose-950)/var(--tw-bg-opacity,1))}.bg-rose-950\/20{background-color:rgb(var(--rose-950)/.2)}.bg-rose-950\/60{background-color:rgb(var(--rose-950)/.6)}.bg-rose-950\/70{background-color:rgb(var(--rose-950)/.7)}.bg-rose-950\/80{background-color:rgb(var(--rose-950)/.8)}.bg-sky-500{--tw-bg-opacity:1;background-color:rgb(var(--sky-500)/var(--tw-bg-opacity,1))}.bg-sky-900\/50{background-color:rgb(var(--sky-900)/.5)}.bg-sky-950{--tw-bg-opacity:1;background-color:rgb(var(--sky-950)/var(--tw-bg-opacity,1))}.bg-sky-950\/70{background-color:rgb(var(--sky-950)/.7)}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(var(--slate-100)/var(--tw-bg-opacity,1))}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(var(--slate-200)/var(--tw-bg-opacity,1))}.bg-slate-500{--tw-bg-opacity:1;background-color:rgb(var(--slate-500)/var(--tw-bg-opacity,1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(var(--slate-800)/var(--tw-bg-opacity,1))}.bg-slate-800\/60{background-color:rgb(var(--slate-800)/.6)}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(var(--slate-900)/var(--tw-bg-opacity,1))}.bg-slate-900\/50{background-color:rgb(var(--slate-900)/.5)}.bg-slate-900\/60{background-color:rgb(var(--slate-900)/.6)}.bg-slate-900\/90{background-color:rgb(var(--slate-900)/.9)}.bg-slate-950\/40{background-color:rgb(var(--slate-950)/.4)}.bg-slate-950\/50{background-color:rgb(var(--slate-950)/.5)}.bg-slate-950\/60{background-color:rgb(var(--slate-950)/.6)}.bg-teal-900\/50{background-color:rgb(var(--teal-900)/.5)}.bg-transparent{background-color:transparent}.bg-violet-600{--tw-bg-opacity:1;background-color:rgb(var(--violet-600)/var(--tw-bg-opacity,1))}.bg-violet-600\/20{background-color:rgb(var(--violet-600)/.2)}.bg-violet-900\/50{background-color:rgb(var(--violet-900)/.5)}.bg-violet-950{--tw-bg-opacity:1;background-color:rgb(var(--violet-950)/var(--tw-bg-opacity,1))}.bg-gradient-to-b{background-image:linear-gradient(to bottom,var(--tw-gradient-stops))}.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-gradient-stops))}.from-blue-950\/30{--tw-gradient-from:rgb(var(--blue-950)/0.3) var(--tw-gradient-from-position);--tw-gradient-to:rgb(var(--blue-950)/0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-rose-600{--tw-gradient-from:rgb(var(--rose-600)/1) var(--tw-gradient-from-position);--tw-gradient-to:rgb(var(--rose-600)/0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-rose-950\/30{--tw-gradient-from:rgb(var(--rose-950)/0.3) var(--tw-gradient-from-position);--tw-gradient-to:rgb(var(--rose-950)/0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-violet-950\/30{--tw-gradient-from:rgb(var(--violet-950)/0.3) var(--tw-gradient-from-position);--tw-gradient-to:rgb(var(--violet-950)/0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.via-slate-900\/90{--tw-gradient-to:rgb(var(--slate-900)/0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),rgb(var(--slate-900)/0.9) var(--tw-gradient-via-position),var(--tw-gradient-to)}.to-red-900{--tw-gradient-to:rgb(var(--red-900)/1) var(--tw-gradient-to-position)}.to-slate-900\/80{--tw-gradient-to:rgb(var(--slate-900)/0.8) var(--tw-gradient-to-position)}.to-slate-900\/95{--tw-gradient-to:rgb(var(--slate-900)/0.95) var(--tw-gradient-to-position)}.p-1{padding:.25rem}.p-1\.5{padding:.375rem}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-0\.5{padding-left:.125rem;padding-right:.125rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-12{padding-top:3rem;padding-bottom:3rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.py-px{padding-top:1px;padding-bottom:1px}.pb-1{padding-bottom:.25rem}.pb-2{padding-bottom:.5rem}.pb-5{padding-bottom:1.25rem}.pl-11{padding-left:2.75rem}.pl-12{padding-left:3rem}.pl-14{padding-left:3.5rem}.pl-2{padding-left:.5rem}.pl-2\.5{padding-left:.625rem}.pl-3{padding-left:.75rem}.pl-3\.5{padding-left:.875rem}.pl-4{padding-left:1rem}.pl-5{padding-left:1.25rem}.pr-1{padding-right:.25rem}.pr-10{padding-right:2.5rem}.pr-16{padding-right:4rem}.pr-2{padding-right:.5rem}.pr-7{padding-right:1.75rem}.pr-8{padding-right:2rem}.pt-0\.5{padding-top:.125rem}.pt-1{padding-top:.25rem}.pt-2{padding-top:.5rem}.pt-3{padding-top:.75rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.align-middle{vertical-align:middle}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-6{line-height:1.5rem}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-.025em}.tracking-wide{letter-spacing:.025em}.tracking-wider{letter-spacing:.05em}.text-amber-100{--tw-text-opacity:1;color:rgb(var(--amber-100)/var(--tw-text-opacity,1))}.text-amber-200{--tw-text-opacity:1;color:rgb(var(--amber-200)/var(--tw-text-opacity,1))}.text-amber-300{--tw-text-opacity:1;color:rgb(var(--amber-300)/var(--tw-text-opacity,1))}.text-amber-400{--tw-text-opacity:1;color:rgb(var(--amber-400)/var(--tw-text-opacity,1))}.text-amber-500{--tw-text-opacity:1;color:rgb(var(--amber-500)/var(--tw-text-opacity,1))}.text-blue-300{--tw-text-opacity:1;color:rgb(var(--blue-300)/var(--tw-text-opacity,1))}.text-blue-400{--tw-text-opacity:1;color:rgb(var(--blue-400)/var(--tw-text-opacity,1))}.text-emerald-100{--tw-text-opacity:1;color:rgb(var(--emerald-100)/var(--tw-text-opacity,1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(var(--emerald-300)/var(--tw-text-opacity,1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(var(--emerald-400)/var(--tw-text-opacity,1))}.text-emerald-500{--tw-text-opacity:1;color:rgb(var(--emerald-500)/var(--tw-text-opacity,1))}.text-fuchsia-300{--tw-text-opacity:1;color:rgb(var(--fuchsia-300)/var(--tw-text-opacity,1))}.text-rose-100{--tw-text-opacity:1;color:rgb(var(--rose-100)/var(--tw-text-opacity,1))}.text-rose-200{--tw-text-opacity:1;color:rgb(var(--rose-200)/var(--tw-text-opacity,1))}.text-rose-300{--tw-text-opacity:1;color:rgb(var(--rose-300)/var(--tw-text-opacity,1))}.text-rose-400{--tw-text-opacity:1;color:rgb(var(--rose-400)/var(--tw-text-opacity,1))}.text-sky-200{--tw-text-opacity:1;color:rgb(var(--sky-200)/var(--tw-text-opacity,1))}.text-sky-300{--tw-text-opacity:1;color:rgb(var(--sky-300)/var(--tw-text-opacity,1))}.text-sky-400{--tw-text-opacity:1;color:rgb(var(--sky-400)/var(--tw-text-opacity,1))}.text-slate-200{--tw-text-opacity:1;color:rgb(var(--slate-200)/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(var(--slate-300)/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(var(--slate-400)/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(var(--slate-500)/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(var(--slate-600)/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(var(--slate-700)/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(var(--slate-900)/var(--tw-text-opacity,1))}.text-teal-300{--tw-text-opacity:1;color:rgb(var(--teal-300)/var(--tw-text-opacity,1))}.text-violet-300{--tw-text-opacity:1;color:rgb(var(--violet-300)/var(--tw-text-opacity,1))}.text-violet-400{--tw-text-opacity:1;color:rgb(var(--violet-400)/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(var(--c-white)/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.line-through{text-decoration-line:line-through}.decoration-rose-500\/50{text-decoration-color:rgb(var(--rose-500)/.5)}.decoration-slate-500{text-decoration-color:rgb(var(--slate-500)/1)}.decoration-slate-600{text-decoration-color:rgb(var(--slate-600)/1)}.decoration-dotted{text-decoration-style:dotted}.underline-offset-2{text-underline-offset:2px}.underline-offset-4{text-underline-offset:4px}.placeholder-slate-500::-moz-placeholder{--tw-placeholder-opacity:1;color:rgb(var(--slate-500)/var(--tw-placeholder-opacity,1))}.placeholder-slate-500::placeholder{--tw-placeholder-opacity:1;color:rgb(var(--slate-500)/var(--tw-placeholder-opacity,1))}.opacity-70{opacity:.7}.shadow{--tw-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color),0 1px 2px -1px var(--tw-shadow-color)}.shadow,.shadow-2xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgba(0,0,0,.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color)}.shadow-inner,.shadow-lg{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.shadow-md,.shadow-sm{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.shadow-blue-500\/20{--tw-shadow-color:rgb(var(--blue-500)/0.2);--tw-shadow:var(--tw-shadow-colored)}.shadow-blue-900\/50{--tw-shadow-color:rgb(var(--blue-900)/0.5);--tw-shadow:var(--tw-shadow-colored)}.shadow-rose-900\/30{--tw-shadow-color:rgb(var(--rose-900)/0.3);--tw-shadow:var(--tw-shadow-colored)}.shadow-rose-950\/50{--tw-shadow-color:rgb(var(--rose-950)/0.5);--tw-shadow:var(--tw-shadow-colored)}.shadow-violet-500\/20{--tw-shadow-color:rgb(var(--violet-500)/0.2);--tw-shadow:var(--tw-shadow-colored)}.shadow-violet-900\/50{--tw-shadow-color:rgb(var(--violet-900)/0.5);--tw-shadow:var(--tw-shadow-colored)}.outline-none{outline:2px solid transparent;outline-offset:2px}.ring-1{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.ring-rose-500{--tw-ring-opacity:1;--tw-ring-color:rgb(var(--rose-500)/var(--tw-ring-opacity,1))}.blur-\[140px\]{--tw-blur:blur(140px)}.blur-\[140px\],.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur{--tw-backdrop-blur:blur(8px)}.backdrop-blur,.backdrop-blur-md{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.marker\:text-slate-600 ::marker{color:rgb(var(--slate-600))}.marker\:text-slate-600::marker{color:rgb(var(--slate-600))}.selection\:bg-rose-600 ::-moz-selection{--tw-bg-opacity:1;background-color:rgb(var(--rose-600)/var(--tw-bg-opacity,1))}.selection\:bg-rose-600 ::selection{--tw-bg-opacity:1;background-color:rgb(var(--rose-600)/var(--tw-bg-opacity,1))}.selection\:text-white ::-moz-selection{--tw-text-opacity:1;color:rgb(var(--c-white)/var(--tw-text-opacity,1))}.selection\:text-white ::selection{--tw-text-opacity:1;color:rgb(var(--c-white)/var(--tw-text-opacity,1))}.selection\:bg-rose-600::-moz-selection{--tw-bg-opacity:1;background-color:rgb(var(--rose-600)/var(--tw-bg-opacity,1))}.selection\:bg-rose-600::selection{--tw-bg-opacity:1;background-color:rgb(var(--rose-600)/var(--tw-bg-opacity,1))}.selection\:text-white::-moz-selection{--tw-text-opacity:1;color:rgb(var(--c-white)/var(--tw-text-opacity,1))}.selection\:text-white::selection{--tw-text-opacity:1;color:rgb(var(--c-white)/var(--tw-text-opacity,1))}.before\:absolute:before{content:var(--tw-content);position:absolute}.before\:bottom-4:before{content:var(--tw-content);bottom:1rem}.before\:left-\[19px\]:before{content:var(--tw-content);left:19px}.before\:top-4:before{content:var(--tw-content);top:1rem}.before\:w-px:before{content:var(--tw-content);width:1px}.before\:bg-slate-800:before{content:var(--tw-content);--tw-bg-opacity:1;background-color:rgb(var(--slate-800)/var(--tw-bg-opacity,1))}.before\:content-\[\'\'\]:before{--tw-content:"";content:var(--tw-content)}.first\:mt-0:first-child{margin-top:0}.hover\:border-amber-500:hover{--tw-border-opacity:1;border-color:rgb(var(--amber-500)/var(--tw-border-opacity,1))}.hover\:border-blue-500:hover{--tw-border-opacity:1;border-color:rgb(var(--blue-500)/var(--tw-border-opacity,1))}.hover\:border-blue-500\/50:hover{border-color:rgb(var(--blue-500)/.5)}.hover\:border-emerald-600:hover{--tw-border-opacity:1;border-color:rgb(var(--emerald-600)/var(--tw-border-opacity,1))}.hover\:border-rose-500:hover{--tw-border-opacity:1;border-color:rgb(var(--rose-500)/var(--tw-border-opacity,1))}.hover\:border-slate-500:hover{--tw-border-opacity:1;border-color:rgb(var(--slate-500)/var(--tw-border-opacity,1))}.hover\:border-slate-600:hover{--tw-border-opacity:1;border-color:rgb(var(--slate-600)/var(--tw-border-opacity,1))}.hover\:border-slate-700:hover{--tw-border-opacity:1;border-color:rgb(var(--slate-700)/var(--tw-border-opacity,1))}.hover\:border-violet-500:hover{--tw-border-opacity:1;border-color:rgb(var(--violet-500)/var(--tw-border-opacity,1))}.hover\:border-violet-500\/50:hover{border-color:rgb(var(--violet-500)/.5)}.hover\:bg-amber-900\/40:hover{background-color:rgb(var(--amber-900)/.4)}.hover\:bg-amber-900\/60:hover{background-color:rgb(var(--amber-900)/.6)}.hover\:bg-blue-500:hover{--tw-bg-opacity:1;background-color:rgb(var(--blue-500)/var(--tw-bg-opacity,1))}.hover\:bg-emerald-500:hover{--tw-bg-opacity:1;background-color:rgb(var(--emerald-500)/var(--tw-bg-opacity,1))}.hover\:bg-emerald-900\/60:hover{background-color:rgb(var(--emerald-900)/.6)}.hover\:bg-emerald-950\/40:hover{background-color:rgb(var(--emerald-950)/.4)}.hover\:bg-rose-500:hover{--tw-bg-opacity:1;background-color:rgb(var(--rose-500)/var(--tw-bg-opacity,1))}.hover\:bg-rose-900\/70:hover{background-color:rgb(var(--rose-900)/.7)}.hover\:bg-slate-700:hover{--tw-bg-opacity:1;background-color:rgb(var(--slate-700)/var(--tw-bg-opacity,1))}.hover\:bg-slate-800:hover{--tw-bg-opacity:1;background-color:rgb(var(--slate-800)/var(--tw-bg-opacity,1))}.hover\:bg-slate-800\/70:hover{background-color:rgb(var(--slate-800)/.7)}.hover\:bg-slate-900:hover{--tw-bg-opacity:1;background-color:rgb(var(--slate-900)/var(--tw-bg-opacity,1))}.hover\:bg-violet-500:hover{--tw-bg-opacity:1;background-color:rgb(var(--violet-500)/var(--tw-bg-opacity,1))}.hover\:text-amber-200:hover{--tw-text-opacity:1;color:rgb(var(--amber-200)/var(--tw-text-opacity,1))}.hover\:text-amber-300:hover{--tw-text-opacity:1;color:rgb(var(--amber-300)/var(--tw-text-opacity,1))}.hover\:text-blue-300:hover{--tw-text-opacity:1;color:rgb(var(--blue-300)/var(--tw-text-opacity,1))}.hover\:text-rose-200:hover{--tw-text-opacity:1;color:rgb(var(--rose-200)/var(--tw-text-opacity,1))}.hover\:text-rose-300:hover{--tw-text-opacity:1;color:rgb(var(--rose-300)/var(--tw-text-opacity,1))}.hover\:text-sky-200:hover{--tw-text-opacity:1;color:rgb(var(--sky-200)/var(--tw-text-opacity,1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(var(--c-white)/var(--tw-text-opacity,1))}.hover\:decoration-rose-400:hover{text-decoration-color:rgb(var(--rose-400)/1)}.focus\:border-rose-500:focus{--tw-border-opacity:1;border-color:rgb(var(--rose-500)/var(--tw-border-opacity,1))}.focus\:bg-slate-800\/70:focus{background-color:rgb(var(--slate-800)/.7)}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.focus\:ring-rose-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(var(--rose-500)/var(--tw-ring-opacity,1))}.focus-visible\:ring-2:focus-visible{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.focus-visible\:ring-rose-500:focus-visible{--tw-ring-opacity:1;--tw-ring-color:rgb(var(--rose-500)/var(--tw-ring-opacity,1))}.active\:bg-slate-700:active{--tw-bg-opacity:1;background-color:rgb(var(--slate-700)/var(--tw-bg-opacity,1))}.disabled\:opacity-40:disabled{opacity:.4}.disabled\:hover\:bg-rose-600:hover:disabled{--tw-bg-opacity:1;background-color:rgb(var(--rose-600)/var(--tw-bg-opacity,1))}.group[open] .group-open\:inline{display:inline}.group[open] .group-open\:hidden{display:none}.group:hover .group-hover\:scale-105{--tw-scale-x:1.05;--tw-scale-y:1.05}.group:hover .group-hover\:scale-105,.group:hover .group-hover\:scale-110{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:scale-110{--tw-scale-x:1.1;--tw-scale-y:1.1}.group:hover .group-hover\:text-blue-400{--tw-text-opacity:1;color:rgb(var(--blue-400)/var(--tw-text-opacity,1))}.group:hover .group-hover\:text-rose-300{--tw-text-opacity:1;color:rgb(var(--rose-300)/var(--tw-text-opacity,1))}.group:hover .group-hover\:text-violet-400{--tw-text-opacity:1;color:rgb(var(--violet-400)/var(--tw-text-opacity,1))}.group:hover .group-hover\:shadow-blue-900\/80{--tw-shadow-color:rgb(var(--blue-900)/0.8);--tw-shadow:var(--tw-shadow-colored)}.group:hover .group-hover\:shadow-violet-900\/80{--tw-shadow-color:rgb(var(--violet-900)/0.8);--tw-shadow:var(--tw-shadow-colored)}@media (min-width:400px){.min-\[400px\]\:block{display:block}}@media (min-width:640px){.sm\:top-20{top:5rem}.sm\:mx-0{margin-left:0;margin-right:0}.sm\:inline{display:inline}.sm\:h-20{height:5rem}.sm\:max-h-\[90vh\]{max-height:90vh}.sm\:min-w-0{min-width:0}.sm\:max-w-2xl{max-width:42rem}.sm\:max-w-md{max-width:28rem}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-start{align-items:flex-start}.sm\:items-center{align-items:center}.sm\:gap-2{gap:.5rem}.sm\:rounded-2xl{border-radius:1rem}.sm\:rounded-3xl{border-radius:1.5rem}.sm\:p-10{padding:2.5rem}.sm\:p-14{padding:3.5rem}.sm\:p-4{padding:1rem}.sm\:p-6{padding:1.5rem}.sm\:p-7{padding:1.75rem}.sm\:px-0{padding-left:0;padding-right:0}.sm\:px-4{padding-left:1rem;padding-right:1rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:py-12{padding-top:3rem;padding-bottom:3rem}.sm\:pt-\[10vh\]{padding-top:10vh}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-6xl{font-size:3.75rem;line-height:1}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}.sm\:leading-loose{line-height:2}}@media (min-width:768px){.md\:block{display:block}.md\:hidden{display:none}.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (min-width:1024px){.lg\:flex{display:flex}.lg\:hidden{display:none}.lg\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lg\:px-3{padding-left:.75rem;padding-right:.75rem}.lg\:px-8{padding-left:2rem;padding-right:2rem}}@media (min-width:1280px){.xl\:inline{display:inline}.xl\:grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}}/*TW-END*/</style>
     <style>
         body {
             font-family: 'Noto Sans TC', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background-color: #0b0f19;
-            color: #f1f5f9;
+            background-color: rgb(var(--c-page));
+            color: var(--fg);
         }
         ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #0b0f19; }
-        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #334155; }
+        ::-webkit-scrollbar-track { background: rgb(var(--c-page)); }
+        ::-webkit-scrollbar-thumb { background: var(--scroll); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--scroll-hover); }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-            details > summary::-webkit-details-marker { display: none; }
+        details > summary::-webkit-details-marker { display: none; }
+        /* 法官小抄：固定白底黑字，不受主題影響，方便列印 */
+        #sheet-view { background: #d1d5db; }
+        .sheet-bar { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .6rem .9rem; background: #111827; color: #fff; font-weight: 700; font-size: .9rem; }
+        .sheet-bar button { padding: .55rem .9rem; border-radius: .65rem; background: #374151; color: #fff; font-weight: 600; font-size: .85rem; }
+        .sheet-bar button.primary { background: #e11d48; }
+        .sheet { max-width: 820px; margin: 1rem auto 3rem; background: #fff; color: #111827; padding: 28px 32px; border-radius: 10px; font-size: 14px; line-height: 1.7; }
+        .sheet h1 { font-size: 26px; font-weight: 800; margin: 0; line-height: 1.3; }
+        .sheet .meta { color: #4b5563; font-size: 12.5px; }
+        .sheet h2 { font-size: 15px; font-weight: 800; margin: 18px 0 8px; padding-bottom: 3px; border-bottom: 2px solid #111827; }
+        .sheet table { width: 100%; border-collapse: collapse; }
+        .sheet th, .sheet td { border: 1px solid #9ca3af; padding: 5px 9px; text-align: left; vertical-align: top; }
+        .sheet th { width: 8.5em; background: #f3f4f6; font-weight: 700; white-space: nowrap; }
+        .sheet .night { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px 22px; }
+        .sheet ol { margin: 0; padding-left: 1.7em; list-style: decimal; }
+        .sheet ol li { padding: 2px 0; border-bottom: 1px dashed #d1d5db; }
+        .sheet ul { margin: 4px 0; padding-left: 1.3em; list-style: disc; }
+        .sheet ul ul { list-style: circle; }
+        .sheet .sk { font-weight: 700; }
+        .sheet .role { margin: 8px 0 10px; break-inside: avoid; }
+        .sheet .role .skill { margin: 2px 0 0 1em; }
+        .sheet .foot { margin-top: 22px; color: #6b7280; font-size: 11px; }
+        @media (max-width: 640px) { .sheet { margin: 0; border-radius: 0; padding: 18px 16px; font-size: 13.5px; } }
+        @media print {
+            @page { margin: 12mm; }
+            html, body { background: #fff !important; }
+            body > *:not(#sheet-view) { display: none !important; }
+            #sheet-view { position: static !important; display: block !important; overflow: visible !important; background: #fff !important; }
+            .no-print { display: none !important; }
+            .sheet { margin: 0; padding: 0; max-width: none; border-radius: 0; font-size: 11pt; }
+            .sheet h2 { break-after: avoid; }
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-rose-600 selection:text-white relative overflow-x-hidden">
@@ -50,7 +78,7 @@
     </div>
 
     <!-- Navigation Bar -->
-    <header class="sticky top-0 z-50 backdrop-blur-md bg-[#0b0f19]/90 border-b border-slate-800">
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-page/90 border-b border-slate-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16 sm:h-20">
                 <!-- Logo & Brand -->
@@ -65,12 +93,12 @@
                             <span class="text-xl font-black tracking-wider text-white">狼人殺</span>
                             <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-rose-950/80 border border-rose-600/40 text-rose-300">社內手冊</span>
                         </div>
-                        <p class="text-xs text-slate-400 font-medium">規則 · 角色 · 術語 · 暗月聯賽</p>
+                        <p class="hidden min-[400px]:block text-xs text-slate-400 font-medium whitespace-nowrap">規則 · 角色 · 術語 · 暗月聯賽</p>
                     </div>
                 </button>
 
                 <!-- Desktop Navigation -->
-                <nav class="hidden md:flex items-center gap-1 bg-slate-900/90 p-1.5 rounded-2xl border border-slate-800 shadow-inner">
+                <nav class="hidden lg:flex items-center gap-1 bg-slate-900/90 p-1.5 rounded-2xl border border-slate-800 shadow-inner">
                     <button onclick="switchTab('home')" id="tab-btn-home" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-1.5 text-white bg-rose-600 shadow-md shadow-rose-900/30">首頁</button>
                     <button onclick="switchTab('rules')" id="tab-btn-rules" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-1.5 text-slate-400 hover:text-white hover:bg-slate-800">規則介紹</button>
                     <button onclick="switchTab('roles')" id="tab-btn-roles" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-1.5 text-slate-400 hover:text-white hover:bg-slate-800">角色介紹</button>
@@ -80,19 +108,28 @@
                     <button onclick="switchTab('others')" id="tab-btn-others" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-1.5 text-slate-400 hover:text-white hover:bg-slate-800">其他</button>
                 </nav>
 
+                <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                    <!-- 全站搜尋 -->
+                    <button type="button" onclick="openSearch()" aria-label="搜尋角色、版型、術語" title="搜尋（快捷鍵 /）" class="flex items-center gap-2 p-2.5 lg:px-3 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white transition">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                        <span class="hidden xl:inline text-xs text-slate-500">搜尋 <kbd class="ml-1 px-1.5 py-px rounded border border-slate-700 text-[10px]">/</kbd></span>
+                    </button>
+                    <!-- 主題切換：深色 → 護眼灰 → 淺色 -->
+                    <button type="button" id="theme-btn" onclick="cycleTheme()" aria-label="切換主題" title="切換主題" class="p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white transition"></button>
                 <!-- Mobile Hamburger Button -->
-                <div class="flex md:hidden">
-                    <button onclick="toggleMobileMenu()" type="button" class="p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white focus:outline-none">
+                <div class="flex lg:hidden">
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="mobile-menu" class="p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white focus:outline-none">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path></svg>
                     </button>
+                </div>
                 </div>
             </div>
         </div>
 
         <!-- Mobile Navigation Menu -->
-        <div id="mobile-menu" class="hidden md:hidden border-b border-slate-800 bg-[#0e1424] px-4 pt-3 pb-5 space-y-2">
+        <div id="mobile-menu" class="hidden lg:hidden border-b border-slate-800 bg-panel px-4 pt-3 pb-5 space-y-2">
             <button onclick="switchTab('home')" id="m-tab-btn-home" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-semibold flex items-center gap-3 bg-rose-600 text-white">首頁</button>
-            <button onclick="switchTab('rules')" id="m-tab-btn-rules" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-semibold flex items-center gap-3 text-slate-300 hover:bg-slate-800">規則介紹 (社內規則)</button>
+            <button onclick="switchTab('rules')" id="m-tab-btn-rules" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-semibold flex items-center gap-3 text-slate-300 hover:bg-slate-800">規則介紹</button>
             <button onclick="switchTab('roles')" id="m-tab-btn-roles" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-semibold flex items-center gap-3 text-slate-300 hover:bg-slate-800">角色介紹</button>
             <button onclick="switchTab('boards')" id="m-tab-btn-boards" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-semibold flex items-center gap-3 text-slate-300 hover:bg-slate-800">版型介紹</button>
             <button onclick="switchTab('terms')" id="m-tab-btn-terms" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-semibold flex items-center gap-3 text-slate-300 hover:bg-slate-800">術語介紹</button>
@@ -123,7 +160,7 @@
                         <button onclick="switchTab('rules')" class="px-6 py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm sm:text-base shadow-lg transition">
                             閱讀社內規則
                         </button>
-                        <button onclick="switchTab('league')" class="px-6 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-sm sm:text-base shadow-lg transition">
+                        <button onclick="switchTab('league')" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm sm:text-base shadow-lg transition">
                             🏆 進入暗月聯賽
                         </button>
                         <button onclick="switchTab('terms')" class="px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm sm:text-base border border-slate-700 transition">
@@ -181,6 +218,9 @@
                     </div>
                 </div>
             </div>
+            <!-- 最近新增（由 UPDATE_LOG 產生）與最近看過（存在自己的裝置） -->
+            <div id="home-updates"></div>
+            <div id="home-recent"></div>
         </div>
 
         <!-- TAB 1: 規則介紹 -->
@@ -197,7 +237,7 @@
             </div>
 
             <!-- 快速跳轉 -->
-            <div class="sticky top-16 sm:top-20 z-40 bg-[#0b0f19]/95 backdrop-blur-md py-3 rounded-2xl">
+            <div class="sticky top-16 sm:top-20 z-40 bg-page/95 backdrop-blur-md py-3 rounded-2xl">
                 <div class="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs sm:text-sm no-scrollbar">
                     <span class="text-slate-500 text-xs font-semibold shrink-0 pr-1">社內規則</span>
                     <button type="button" onclick="scrollToRule('rule-speech')" class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:bg-slate-800 transition shrink-0">發言</button>
@@ -327,7 +367,7 @@
                             <div class="space-y-3 text-sm sm:text-base text-slate-300 leading-relaxed">
                                 <div class="rounded-xl bg-slate-950/60 border border-slate-800 p-4 space-y-1.5">
                                     <p class="text-xs font-bold text-slate-400">公布死訊</p>
-                                    <p>一般版型中，上帝將於警長競選結束後宣布死訊。若有玩家死亡，則該玩家發表遺言，如果出現多死，則<strong class="text-white">按照玩家號碼從小到大的順序公布死訊，與出局順序無關</strong>。若沒有玩家出局則宣布「昨晚平安夜」。</p>
+                                    <p>一般版型中，上帝將於警長競選結束後宣布死訊。若有玩家出局，則該玩家發表遺言，如果出現多死，則<strong class="text-white">按照玩家號碼從小到大的順序公布死訊，與出局順序無關</strong>。若沒有玩家出局則宣布「昨晚平安夜」。</p>
                                 </div>
                                 <div class="rounded-xl bg-slate-950/60 border border-slate-800 p-4 space-y-1.5">
                                     <p class="text-xs font-bold text-slate-400">發言與放逐投票</p>
@@ -363,7 +403,7 @@
                     <p class="text-slate-300 text-sm sm:text-base leading-relaxed">收錄社內版型中出現的所有角色與技能說明。點擊角色可查看完整介紹與使用該角色的版型，點擊版型可直接開啟版型詳情。</p>
                 </div>
             </div>
-            <div class="sticky top-16 sm:top-20 z-40 bg-[#0b0f19]/95 backdrop-blur-md py-3 rounded-2xl space-y-3">
+            <div class="sticky top-16 sm:top-20 z-40 bg-page/95 backdrop-blur-md py-3 rounded-2xl space-y-3">
                 <div id="role-camp-bar" class="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs sm:text-sm no-scrollbar"></div>
                 <div id="role-trait-bar" class="hidden flex items-center gap-1.5 overflow-x-auto pb-1 text-xs no-scrollbar"></div>
                 <div class="relative">
@@ -390,7 +430,7 @@
                     <p class="text-slate-300 text-sm sm:text-base leading-relaxed">收錄社內版型的角色配置、夜間順序與技能說明，幫助法官快速建立對局。點擊版型查看詳細內容，點擊角色名稱可查看角色介紹。</p>
                 </div>
             </div>
-            <div class="sticky top-16 sm:top-20 z-40 bg-[#0b0f19]/95 backdrop-blur-md py-3 rounded-2xl space-y-3">
+            <div class="sticky top-16 sm:top-20 z-40 bg-page/95 backdrop-blur-md py-3 rounded-2xl space-y-3">
                 <div id="board-cat-bar" class="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs sm:text-sm no-scrollbar"></div>
                 <p id="board-cat-desc" class="hidden text-xs text-slate-400 leading-relaxed"></p>
                 <div class="relative">
@@ -400,9 +440,11 @@
                     <input id="board-search" oninput="renderBoards()" type="text" placeholder="搜尋版型名稱、角色或技能（例如：狼美人、守衛、攝夢）..." class="w-full pl-11 pr-10 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-rose-500 text-sm sm:text-base shadow-lg">
                     <button id="board-search-clear" onclick="clearBoardSearch()" type="button" class="hidden absolute inset-y-0 right-0 px-3.5 text-slate-500 hover:text-white" aria-label="清除搜尋">✕</button>
                 </div>
+                <div id="board-tools" class="flex flex-wrap items-center gap-2"></div>
+                <div id="board-role-panel" class="hidden rounded-2xl border border-slate-800 bg-slate-900/60 p-4 space-y-3"></div>
                 <div class="flex flex-wrap items-center gap-2 px-1">
                     <p id="board-count" class="text-xs text-slate-500"></p>
-                    <div id="board-role-filter"></div>
+                    <div id="board-role-filter" class="flex flex-wrap items-center gap-1.5"></div>
                 </div>
             </div>
             <div id="boards-empty" class="hidden text-center py-12 text-slate-400">
@@ -420,7 +462,7 @@
                     <p class="text-slate-300 text-sm sm:text-base leading-relaxed">收錄常見面殺專業用語、身分定義、發言手法與對局術語。每個術語獨立條列，支援即時關鍵字搜尋與分類篩選。</p>
                 </div>
             </div>
-            <div class="sticky top-16 sm:top-20 z-40 bg-[#0b0f19]/95 backdrop-blur-md py-3 rounded-2xl space-y-3">
+            <div class="sticky top-16 sm:top-20 z-40 bg-page/95 backdrop-blur-md py-3 rounded-2xl space-y-3">
                 <div id="term-cat-bar" class="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs sm:text-sm no-scrollbar"></div>
                 <div class="relative">
                     <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-slate-400">
@@ -447,14 +489,20 @@
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
                 <button type="button" onclick="openLeagueBoards('第一屆聯賽')" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 hover:text-white border border-emerald-900/70 transition">第一屆聯賽版型 →</button>
-                <a href="league.html" target="_blank" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white transition flex items-center gap-1.5 shadow">
+                <a href="league.html" target="_blank" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white transition flex items-center gap-1.5 shadow">
                     <span>以獨立全螢幕開啟</span>
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
                 </a>
                 </div>
             </div>
-            <div class="w-full rounded-2xl overflow-hidden border border-slate-800 shadow-2xl bg-[#101714]" style="height: calc(100vh - 160px); min-height: 720px;">
-                <iframe id="league-iframe" src="league.html" class="w-full h-full border-0" title="暗月聯賽積分系統"></iframe>
+            <!-- 手機：聯賽頁直接開，避免框中框兩層捲動 -->
+            <div class="md:hidden rounded-2xl border border-slate-800 bg-slate-900/60 p-6 text-center space-y-4">
+                <p class="text-sm text-slate-300 leading-relaxed">手機上直接打開聯賽頁比較好操作。</p>
+                <a href="league.html" class="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition">打開暗月聯賽</a>
+            </div>
+            <!-- 電腦：嵌入聯賽頁；點進這個分頁才載入，平常不會連到聯賽資料庫 -->
+            <div class="hidden md:block w-full rounded-2xl overflow-hidden border border-slate-800 shadow-2xl bg-league" style="height: calc(100vh - 160px); min-height: 720px;">
+                <iframe id="league-iframe" data-src="league.html" class="w-full h-full border-0" title="暗月聯賽積分系統"></iframe>
             </div>
         </div>
 
@@ -524,11 +572,12 @@
 
     <!-- 共用詳情面板（版型 / 角色） -->
     <div id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-kind" class="hidden fixed inset-0 z-[60] items-end sm:items-center justify-center bg-black/70 backdrop-blur-sm sm:p-4" onclick="if(event.target===this)closeDetail()">
-        <div class="w-full sm:max-w-2xl max-h-[85vh] sm:max-h-[90vh] overflow-y-auto overscroll-contain rounded-t-3xl sm:rounded-3xl border border-slate-800 bg-[#0e1424] shadow-2xl">
-            <div class="sticky top-0 z-10 flex items-center justify-between gap-2 px-4 sm:px-6 py-3 border-b border-slate-800 bg-[#0e1424]/95 backdrop-blur">
+        <div class="w-full sm:max-w-2xl max-h-[85vh] sm:max-h-[90vh] overflow-y-auto overscroll-contain rounded-t-3xl sm:rounded-3xl border border-slate-800 bg-panel shadow-2xl">
+            <div class="sticky top-0 z-10 flex items-center justify-between gap-2 px-4 sm:px-6 py-3 border-b border-slate-800 bg-panel/95 backdrop-blur">
                 <button id="detail-back" onclick="detailBack()" type="button" class="invisible text-sm font-semibold px-3.5 py-2 rounded-xl bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 transition">← 返回</button>
                 <span id="detail-kind" class="text-xs font-semibold text-slate-500"></span>
                 <div class="flex items-center gap-2">
+                    <button id="detail-fav" onclick="toggleFavCurrent()" type="button" aria-pressed="false" aria-label="收藏" class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-slate-400 hover:text-amber-300 hover:bg-slate-800 transition">☆</button>
                     <button id="detail-copy" onclick="copyDetailLink()" type="button" class="text-xs font-semibold px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">複製連結</button>
                     <button id="detail-close" onclick="closeDetail()" type="button" class="w-11 h-11 -mr-2 flex items-center justify-center text-xl leading-none text-slate-300 hover:text-white rounded-xl bg-slate-800/60 hover:bg-slate-700 active:bg-slate-700 outline-none focus-visible:ring-2 focus-visible:ring-rose-500 transition" aria-label="關閉">✕</button>
                 </div>
@@ -538,9 +587,63 @@
     </div>
 
     <!-- Footer -->
-    <footer class="border-t border-slate-800/80 bg-[#080d17] py-6 z-10 text-center text-xs text-slate-500">
-        師大狼人殺社內部手冊 & 暗月聯賽 · Ready for GitHub Pages
+    <footer class="border-t border-slate-800/80 bg-foot py-6 z-10 text-center text-xs text-slate-500">
+        師大狼人殺社內部手冊 &amp; 暗月聯賽<span id="footer-updated"></span>
+        <span class="mx-1">·</span><a id="footer-report" href="#" target="_blank" rel="noopener" onclick="this.href=feedbackLink(currentPageLabel())" class="underline underline-offset-2 hover:text-white">回報問題</a>
     </footer>
+
+    <!-- 全站搜尋 -->
+    <div id="gsearch" role="dialog" aria-modal="true" aria-label="全站搜尋" class="hidden fixed inset-0 z-[70] items-start justify-center bg-black/70 backdrop-blur-sm p-3 sm:p-6 sm:pt-[10vh]" onclick="if(event.target===this)closeSearch()">
+        <div class="w-full sm:max-w-2xl max-h-[88vh] flex flex-col rounded-2xl border border-slate-800 bg-panel shadow-2xl overflow-hidden">
+            <div class="relative flex items-center border-b border-slate-800">
+                <span class="absolute left-4 text-slate-500"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></span>
+                <input id="gsearch-input" type="search" autocomplete="off" oninput="renderSearch()" placeholder="搜尋角色、版型、術語（可用空格分開多個關鍵字）" class="w-full bg-transparent pl-12 pr-16 py-4 text-base text-white placeholder-slate-500 focus:outline-none">
+                <button type="button" onclick="closeSearch()" class="absolute right-3 text-xs font-semibold px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">Esc</button>
+            </div>
+            <div id="gsearch-results" class="overflow-y-auto overscroll-contain p-3 sm:p-4 space-y-4"></div>
+        </div>
+    </div>
+
+    <!-- 術語小卡（在原地看說明，不跳頁） -->
+    <div id="term-pop" role="dialog" aria-modal="true" aria-labelledby="term-pop-name" class="hidden fixed inset-0 z-[75] items-end sm:items-center justify-center bg-black/50 sm:p-4" onclick="if(event.target===this)closeTermPop()">
+        <div class="w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl border border-slate-800 bg-panel shadow-2xl p-5 space-y-3">
+            <div class="flex items-start justify-between gap-3">
+                <div class="min-w-0">
+                    <p id="term-pop-cat" class="text-xs text-slate-500"></p>
+                    <h3 id="term-pop-name" class="text-lg font-bold text-white"></h3>
+                </div>
+                <button type="button" onclick="closeTermPop()" aria-label="關閉" class="w-10 h-10 -mr-1 -mt-1 flex items-center justify-center rounded-xl text-slate-300 hover:text-white bg-slate-800/60 hover:bg-slate-700">✕</button>
+            </div>
+            <p id="term-pop-def" class="text-sm text-slate-300 leading-relaxed"></p>
+            <button type="button" id="term-pop-more" class="text-xs font-semibold text-rose-400 hover:text-rose-300">在術語表中查看 →</button>
+        </div>
+    </div>
+
+    <!-- 版型比較 -->
+    <div id="compare-view" role="dialog" aria-modal="true" aria-labelledby="compare-title" class="hidden fixed inset-0 z-[55] overflow-y-auto overscroll-contain bg-page">
+        <div class="sticky top-0 z-10 border-b border-slate-800 bg-page/95 backdrop-blur">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+                <h2 id="compare-title" class="text-lg sm:text-xl font-bold text-white flex items-center gap-2"><span class="w-2 h-5 bg-rose-600 rounded-full"></span>版型比較</h2>
+                <button id="compare-close" type="button" onclick="closeDetail()" aria-label="關閉版型比較" class="w-10 h-10 flex items-center justify-center rounded-xl text-slate-300 hover:text-white bg-slate-800/60 hover:bg-slate-700">✕</button>
+            </div>
+        </div>
+        <div id="compare-body" class="max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-5"></div>
+    </div>
+
+    <!-- 比較清單（畫面底部） -->
+    <div id="compare-tray" class="hidden fixed bottom-0 inset-x-0 z-40 p-3 sm:p-4" role="region" aria-label="版型比較清單"></div>
+    <!-- 短暫提示 -->
+    <div id="toast" role="status" aria-live="polite" class="hidden fixed left-1/2 -translate-x-1/2 bottom-24 z-[90] max-w-[90vw] px-4 py-2.5 rounded-xl bg-slate-100 text-slate-900 text-sm font-semibold shadow-2xl"></div>
+
+    <!-- 法官小抄（可列印） -->
+    <div id="sheet-view" role="dialog" aria-modal="true" aria-label="法官小抄" class="hidden fixed inset-0 z-[80] overflow-y-auto">
+        <div class="sheet-bar no-print">
+            <button type="button" onclick="history.back()">← 返回</button>
+            <span>法官小抄</span>
+            <button type="button" class="primary" onclick="window.print()">列印／存 PDF</button>
+        </div>
+        <div id="sheet-body" class="sheet"></div>
+    </div>
 
     <script>
         var termsData = [
@@ -598,7 +701,8 @@
 
         var tabs = ['home', 'rules', 'roles', 'boards', 'terms', 'league', 'others'];
 
-        function switchTab(tabId) {
+        // 只負責切換畫面；網址與上一頁由 go()／applyRoute() 處理
+        function showTab(tabId, scroll) {
             var mainContainer = document.getElementById('main-container');
             if (mainContainer) {
                 if (tabId === 'league') {
@@ -651,19 +755,17 @@
                 menu.classList.add('hidden');
             }
 
-            try {
-                if (window.history && window.history.replaceState) {
-                    window.history.replaceState(null, '', '#' + tabId);
-                }
-            } catch (e) {}
-
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            var mBtn = document.getElementById('mobile-menu-btn');
+            if (mBtn) mBtn.setAttribute('aria-expanded', 'false');
+            if (scroll) window.scrollTo({ top: 0, behavior: 'auto' });
         }
 
         function toggleMobileMenu() {
             var menu = document.getElementById('mobile-menu');
             if (menu) {
-                menu.classList.toggle('hidden');
+                var open = menu.classList.toggle('hidden') === false;
+                var mBtn = document.getElementById('mobile-menu-btn');
+                if (mBtn) mBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
             }
         }
 
@@ -707,7 +809,7 @@
                 var cid = groups[cg].getAttribute('data-cat');
                 var its = groups[cg].querySelectorAll('.term-item');
                 for (var ci = 0; ci < its.length; ci++) {
-                    if (query === '' || its[ci].textContent.toLowerCase().indexOf(query) !== -1) { counts.all++; counts[cid] = (counts[cid] || 0) + 1; }
+                    if (matchQ(its[ci].textContent, query)) { counts.all++; counts[cid] = (counts[cid] || 0) + 1; }
                 }
             }
             renderTermCatBar(counts);
@@ -728,7 +830,7 @@
                 for (var i = 0; i < items.length; i++) {
                     var item = items[i];
                     var text = item.textContent.toLowerCase();
-                    if (query === '' || text.indexOf(query) !== -1) {
+                    if (matchQ(text, query)) {
                         item.style.display = '';
                         hasVisibleItem = true;
                         totalMatches++;
@@ -746,18 +848,12 @@
             if (noResult) {
                 noResult.className = totalMatches === 0 ? "block text-center py-12 text-slate-400" : "hidden";
             }
+            if (typeof syncListHash === 'function') syncListHash('terms');
         }
 
-        var INITIAL_HASH = window.location.hash;
         window.addEventListener('DOMContentLoaded', function() {
             renderTerms();
             filterTerms();
-            var hash = decodeURIComponent(window.location.hash.replace('#', '')).split('/')[0];
-            if (tabs.indexOf(hash) !== -1) {
-                switchTab(hash);
-            } else {
-                switchTab('home');
-            }
         });
     </script>
     <script>
@@ -1816,7 +1912,7 @@
                 return idx === undefined ? m : '「' + roleLink(idx, name) + '」';
             });
             // 「技能等同XXX」「（同XXX）」「（似XXX）」：XXX 為角色名稱時加上跳轉（取最長的角色名稱）
-            return h.replace(/技能等同([^，。；、「」<\s]{1,12})/g, function (m, rest) {
+            return termify(h.replace(/技能等同([^，。；、「」<\s]{1,12})/g, function (m, rest) {
                 for (var n = rest.length; n > 0; n--) {
                     var name = rest.slice(0, n), idx = roleIndex[name];
                     if (idx !== undefined) return '技能等同' + roleLink(idx, name) + rest.slice(n);
@@ -1825,7 +1921,7 @@
             }).replace(/（(同|似)([^（）「」<]{1,12})）/g, function (m, w, name) {
                 var idx = roleIndex[name];
                 return idx === undefined ? m : '（' + w + roleLink(idx, name) + '）';
-            });
+            }));
         }
         function roleLink(idx, name) {
             return '<button type="button" onclick="event.stopPropagation();openRole(' + idx + ')" class="text-rose-300 hover:text-white underline underline-offset-2 decoration-rose-500/50">' + esc(name) + '</button>';
@@ -2117,8 +2213,8 @@
         }
 
         /* ---------- 共用狀態 ---------- */
-        var boardState = { cat: '全部', role: null };
-        var roleState = { camp: 'all', trait: 'all' };
+        var boardState = { cat: '全部', inc: [], exc: [], n: 0, sort: '', fav: false };
+        var roleState = { camp: 'all', trait: 'all', fav: false };
         // 狼人特性篩選（只在選擇「狼人陣營」時出現，刻意只保留 4 類）
         var ROLE_TRAIT_FILTERS = ['與狼人共同行動', '不與狼人見面', '不能自刀', '不能自爆'];
         function hasTrait(r, label) { return wolfTraits(r).some(function (x) { return x[0] === label; }); }
@@ -2127,7 +2223,7 @@
             var idx = roleIdxOf(name);
             var label = esc(name) + (typeof opts === 'string' && opts ? '（' + esc(opts) + '）' : '') + (count > 1 ? ' × ' + count : '');
             if (idx === undefined) return '<span class="text-slate-300">' + label + '</span>';
-            var highlight = (boardState.role === canonRole(name)) ? ' ring-1 ring-rose-500 text-white' : '';
+            var highlight = (boardState.inc.indexOf(canonRole(name)) !== -1) ? ' ring-1 ring-rose-500 text-white' : '';
             return '<button type="button" onclick="event.stopPropagation();openRole(' + idx + ')" class="role-link inline-flex items-center px-2 py-0.5 rounded-md border bg-slate-950/40 text-xs sm:text-sm transition ' + campOf(rolesData[idx].camp).chip + highlight + '">' + label + '</button>';
         }
 
@@ -2159,39 +2255,54 @@
         }
 
         /* ---------- 版型介紹 ---------- */
+        // 篩選狀態寫進網址：cat 分類或聯賽、inc 必須包含的角色、exc 排除的角色、n 人數、sort 排序、fav 只看收藏
+        var BOARD_SORTS = [['', '預設順序'], ['new', '最新加入'], ['name', '名稱（筆畫）']];
+        var NAME_COLLATOR = (function () { try { return new Intl.Collator('zh-Hant-TW-u-co-stroke'); } catch (e) { return { compare: function (a, b) { return a < b ? -1 : a > b ? 1 : 0; } }; } })();
+        var boardRolePanelOpen = false;
+        var lastShownBoards = [];
+        function boardQuery() { var el = document.getElementById('board-search'); return el ? el.value.trim() : ''; }
+        function boardMatches(i, opt) {
+            opt = opt || {};
+            var b = boardsData[i];
+            if (boardState.inc.some(function (n) { return !boardHasRole(b, n); })) return false;
+            if (boardState.exc.some(function (n) { return boardHasRole(b, n); })) return false;
+            if (!opt.noPlayers && boardState.n && boardPlayers(b) !== boardState.n) return false;
+            if (!opt.noFav && boardState.fav && !isFav('boards', b.name)) return false;
+            var q = boardQuery();
+            if (q && !matchQ(boardSearchText(b), q)) return false;
+            return true;
+        }
+        function filterChip(onclick, label, num, active, tone, title) {
+            var on = { rose: 'bg-rose-600 text-white shadow-sm', emerald: 'bg-emerald-600 text-white shadow-sm', amber: 'bg-amber-600 text-white shadow-sm' }[tone || 'rose'];
+            var off = { rose: 'bg-slate-900 border border-slate-800 text-slate-400 hover:text-white hover:bg-slate-800', emerald: 'bg-emerald-950/40 border border-emerald-900/70 text-emerald-300 hover:text-white hover:bg-emerald-900/60', amber: 'bg-amber-950/40 border border-amber-900/70 text-amber-300 hover:text-white hover:bg-amber-900/60' }[tone || 'rose'];
+            var numOn = { rose: 'bg-rose-700/80 text-rose-100', emerald: 'bg-emerald-700/80 text-emerald-100', amber: 'bg-amber-700/80 text-amber-100' }[tone || 'rose'];
+            var numOff = { rose: 'bg-slate-800 text-slate-500', emerald: 'bg-emerald-950 text-emerald-500', amber: 'bg-amber-950 text-amber-500' }[tone || 'rose'];
+            return '<button type="button" onclick="' + onclick + '"' + (title ? ' title="' + esc(title) + '"' : '') + ' aria-pressed="' + (active ? 'true' : 'false') + '" class="px-3.5 py-1.5 rounded-xl font-medium transition shrink-0 flex items-center gap-1.5 ' + (active ? on : off) + '">' + label + (num === null || num === undefined ? '' : '<span class="text-[10px] px-1.5 rounded-md ' + (active ? numOn : numOff) + '">' + num + '</span>') + '</button>';
+        }
+        function jsStr(s) { return "'" + String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'") + "'"; }
         function renderBoards() {
-            var input = document.getElementById('board-search');
-            var q = (input ? input.value : '').toLowerCase().trim();
+            var q = boardQuery();
             var clearBtn = document.getElementById('board-search-clear');
             if (clearBtn) clearBtn.classList.toggle('hidden', q === '');
 
-            // 分類計數（受搜尋與角色篩選影響）
-            var base = boardsData.map(function (b, i) { return i; }).filter(function (i) {
-                var b = boardsData[i];
-                if (boardState.role && !boardHasRole(b, boardState.role)) return false;
-                if (q && boardSearchText(b).indexOf(q) === -1) return false;
-                return true;
-            });
+            // 分類計數（受搜尋、角色條件、人數、收藏影響）
+            var all = boardsData.map(function (b, i) { return i; });
+            var base = all.filter(function (i) { return boardMatches(i); });
             var counts = {};
             BOARD_CATEGORIES.forEach(function (c) { counts[c] = 0; });
             base.forEach(function (i) { counts['全部']++; catsOf(boardsData[i]).forEach(function (c) { counts[c]++; }); });
-
-            var bar = document.getElementById('board-cat-bar');
             var totals = {};
             boardsData.forEach(function (b) { catsOf(b).forEach(function (c) { totals[c] = (totals[c] || 0) + 1; }); });
+            var favTotal = FAV.boards.filter(function (n) { return boardIdxByName(n) >= 0; }).length;
+
+            var bar = document.getElementById('board-cat-bar');
             if (bar) {
                 bar.innerHTML = BOARD_CATEGORIES.filter(function (c) { return c === '全部' || totals[c] || boardState.cat === c; }).map(function (c) {
-                    var active = boardState.cat === c;
-                    var cls = active ? 'bg-rose-600 text-white shadow-sm' : 'bg-slate-900 border border-slate-800 text-slate-400 hover:text-white hover:bg-slate-800';
-                    var numCls = active ? 'bg-rose-700/80 text-rose-100' : 'bg-slate-800 text-slate-500';
-                    return '<button type="button" onclick="setBoardCategory(\'' + c + '\')"' + (CATEGORY_DESC[c] ? ' title="' + esc(CATEGORY_DESC[c]) + '"' : '') + ' class="px-3.5 py-1.5 rounded-xl font-medium transition shrink-0 flex items-center gap-1.5 ' + cls + '">' + c + '<span class="text-[10px] px-1.5 rounded-md ' + numCls + '">' + counts[c] + '</span></button>';
+                    return filterChip('setBoardCategory(' + jsStr(c) + ')', esc(c), counts[c], boardState.cat === c, 'rose', CATEGORY_DESC[c]);
                 }).join('') + '<span class="w-px h-5 bg-slate-800 mx-1 shrink-0"></span>' + LEAGUE_SEASONS.map(function (s) {
-                    var active = boardState.cat === s.name;
                     var n = base.filter(function (i) { return s.boards.indexOf(boardsData[i].name) !== -1; }).length;
-                    var cls = active ? 'bg-emerald-600 text-white shadow-sm' : 'bg-emerald-950/40 border border-emerald-900/70 text-emerald-300 hover:text-white hover:bg-emerald-900/60';
-                    var numCls = active ? 'bg-emerald-700/80 text-emerald-100' : 'bg-emerald-950 text-emerald-500';
-                    return '<button type="button" onclick="setBoardCategory(\'' + s.name + '\')" class="px-3.5 py-1.5 rounded-xl font-medium transition shrink-0 flex items-center gap-1.5 ' + cls + '">🏆 ' + esc(s.name) + '<span class="text-[10px] px-1.5 rounded-md ' + numCls + '">' + n + '</span></button>';
-                }).join('');
+                    return filterChip('setBoardCategory(' + jsStr(s.name) + ')', '🏆 ' + esc(s.name), n, boardState.cat === s.name, 'emerald');
+                }).join('') + (favTotal || boardState.fav ? filterChip('toggleBoardFav()', '⭐ 收藏', all.filter(function (i) { return boardMatches(i, { noFav: true }) && isFav('boards', boardsData[i].name); }).length, boardState.fav, 'amber', '只看收藏的版型') : '');
             }
 
             var descEl = document.getElementById('board-cat-desc');
@@ -2202,12 +2313,34 @@
             }
             var season = seasonOf(boardState.cat);
             var shown = season
-                ? season.boards.map(function (n) { return boardsData.findIndex(function (b) { return b.name === n; }); }).filter(function (i) { return base.indexOf(i) !== -1; })
+                ? season.boards.map(function (n) { return boardIdxByName(n); }).filter(function (i) { return base.indexOf(i) !== -1; })
                 : base.filter(function (i) { return boardState.cat === '全部' || catsOf(boardsData[i]).indexOf(boardState.cat) !== -1; });
+            if (boardState.sort === 'new') shown = shown.slice().sort(function (a, b) { return b - a; });
+            if (boardState.sort === 'name') shown = shown.slice().sort(function (a, b) { return NAME_COLLATOR.compare(boardsData[a].name, boardsData[b].name); });
+            lastShownBoards = shown;
+
+            // 工具列：角色條件、人數（版型人數不只一種時才出現）、排序、隨機
+            var tools = document.getElementById('board-tools');
+            if (tools) {
+                var nCond = boardState.inc.length + boardState.exc.length;
+                var players = [];
+                boardsData.forEach(function (b) { var p = boardPlayers(b); if (players.indexOf(p) === -1) players.push(p); });
+                players.sort(function (a, b) { return a - b; });
+                var selCls = 'text-xs font-semibold pl-2.5 pr-7 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white focus:outline-none focus:ring-2 focus:ring-rose-500';
+                tools.innerHTML = '<button type="button" onclick="toggleRolePanel()" aria-expanded="' + (boardRolePanelOpen ? 'true' : 'false') + '" aria-controls="board-role-panel" class="text-xs font-semibold px-3 py-1.5 rounded-lg border transition ' + (boardRolePanelOpen || nCond ? 'bg-rose-950/60 border-rose-800/70 text-rose-200' : 'bg-slate-900 border-slate-800 text-slate-300 hover:text-white') + '">角色條件' + (nCond ? '（' + nCond + '）' : '') + ' ' + (boardRolePanelOpen ? '▴' : '▾') + '</button>'
+                    + (players.length > 1 ? '<label class="sr-only" for="board-players">人數</label><select id="board-players" onchange="setBoardPlayers(this.value)" class="' + selCls + '"><option value="0">全部人數</option>' + players.map(function (p) { return '<option value="' + p + '"' + (boardState.n === p ? ' selected' : '') + '>' + p + ' 人局</option>'; }).join('') + '</select>' : '')
+                    + '<label class="sr-only" for="board-sort">排序</label><select id="board-sort" onchange="setBoardSort(this.value)" class="' + selCls + '">' + BOARD_SORTS.map(function (o) { return '<option value="' + o[0] + '"' + (boardState.sort === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>'
+                    + '<button type="button" onclick="randomBoard()" ' + (shown.length ? '' : 'disabled ') + 'title="從目前的結果隨機開一個版型" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white disabled:opacity-40 transition">🎲 隨機抽一個</button>'
+                    + '<button type="button" onclick="openCompare()" title="把 2～4 個版型並排比較" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white transition">⇄ 版型比較' + (COMPARE.length ? '（' + COMPARE.length + '）' : '') + '</button>';
+            }
+            renderRolePanel();
 
             var rf = document.getElementById('board-role-filter');
             if (rf) {
-                rf.innerHTML = boardState.role ? '<button type="button" onclick="setBoardRole(null)" class="inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-lg bg-rose-950/70 border border-rose-700/50 text-rose-200 hover:bg-rose-900 transition">角色：' + esc(boardState.role) + '<span class="text-rose-400">✕</span></button>' : '';
+                var chips = boardState.inc.map(function (n) { return '<button type="button" onclick="removeBoardRole(' + jsStr(n) + ')" class="inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-lg bg-rose-950/70 border border-rose-700/50 text-rose-200 hover:bg-rose-900/70 transition">包含：' + esc(n) + ' <span aria-hidden="true">✕</span><span class="sr-only">移除</span></button>'; })
+                    .concat(boardState.exc.map(function (n) { return '<button type="button" onclick="removeBoardRole(' + jsStr(n) + ')" class="inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 hover:bg-slate-700 transition">排除：<s>' + esc(n) + '</s> <span aria-hidden="true">✕</span><span class="sr-only">移除</span></button>'; }));
+                if (chips.length > 1) chips.push('<button type="button" onclick="clearBoardRoles()" class="text-xs px-2 py-1 text-slate-500 hover:text-white">清除角色條件</button>');
+                rf.innerHTML = chips.join('');
             }
             var countEl = document.getElementById('board-count');
             if (countEl) countEl.textContent = '共 ' + shown.length + ' 個版型';
@@ -2219,10 +2352,11 @@
                 container.innerHTML = '';
                 if (empty) {
                     empty.classList.remove('hidden');
-                    var noFilter = !q && !boardState.role;
+                    var noFilter = !q && !boardState.inc.length && !boardState.exc.length && !boardState.n && !boardState.fav;
                     document.getElementById('boards-empty-title').textContent = noFilter ? '「' + boardState.cat + '」分類目前尚無版型' : '找不到符合條件的版型';
-                    document.getElementById('boards-empty-sub').textContent = noFilter ? '版型整理中，敬請期待' : '請嘗試輸入其他關鍵字、移除角色篩選或切換上方分類';
+                    document.getElementById('boards-empty-sub').textContent = noFilter ? '版型整理中，敬請期待' : '請嘗試輸入其他關鍵字、調整角色條件或切換上方分類';
                 }
+                syncListHash('boards');
                 return;
             }
             if (empty) empty.classList.add('hidden');
@@ -2232,7 +2366,7 @@
                 return '<div onclick="openBoard(' + i + ')" role="button" tabindex="0" class="focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 cursor-pointer rounded-2xl border border-slate-800 bg-slate-900/60 p-6 hover:border-slate-600 transition flex flex-col justify-between">'
                     + '<div>'
                     + '<div class="flex items-center justify-between gap-3 mb-4">'
-                    + '<h3 class="text-xl font-bold text-white flex items-center gap-2 min-w-0"><span class="w-2 h-5 bg-rose-600 rounded-full shrink-0"></span><span class="truncate">' + esc(b.name || '未命名版型') + '</span></h3>'
+                    + '<h3 class="text-xl font-bold text-white flex items-center gap-2 min-w-0"><span class="w-2 h-5 bg-rose-600 rounded-full shrink-0"></span><span class="truncate">' + esc(b.name || '未命名版型') + '</span>' + (isFav('boards', b.name) ? '<span class="text-amber-400 text-base shrink-0" title="已收藏">★</span>' : '') + (isNewBoard(b.name) ? newBadge() : '') + '</h3>'
                     + '<div class="flex flex-wrap justify-end gap-1.5 shrink-0">' + catBadges(b) + '</div>'
                     + '</div>'
                     + '<div class="space-y-3">' + configRows(b) + '</div>'
@@ -2240,43 +2374,78 @@
                     + '<span class="text-xs font-semibold text-rose-400 mt-5">查看夜間順序與注意事項 →</span>'
                     + '</div>';
             }).join('');
+            syncListHash('boards');
         }
-        function setBoardCategory(c) { boardState.cat = c; renderBoards(); }
+        function newBadge() { return '<span class="shrink-0 px-1.5 py-px rounded-md bg-emerald-600 text-white text-[10px] font-bold tracking-wide">NEW</span>'; }
+        function renderRolePanel() {
+            var panel = document.getElementById('board-role-panel');
+            if (!panel) return;
+            panel.classList.toggle('hidden', !boardRolePanelOpen);
+            if (!boardRolePanelOpen) { panel.innerHTML = ''; return; }
+            panel.innerHTML = '<div class="flex items-start justify-between gap-3"><p class="text-xs text-slate-400 leading-relaxed">點一下：版型<strong class="text-rose-300">必須包含</strong>這個角色；再點一下：<strong class="text-slate-200">排除</strong>；第三下：取消。</p><button type="button" onclick="toggleRolePanel()" class="shrink-0 text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 hover:text-white">收起</button></div>'
+                + CAMPS.map(function (camp) {
+                    var list = rolesData.filter(function (r) { return r.camp === camp.key && r.boards.length; });
+                    if (!list.length) return '';
+                    return '<div class="flex items-start gap-3"><span class="px-2 py-1 rounded ' + camp.badge + ' text-xs font-bold shrink-0 w-[4.5rem] text-center">' + camp.short + '</span><div class="flex flex-wrap gap-1.5">' + list.map(function (r) {
+                        var st = boardState.inc.indexOf(r.name) !== -1 ? 'inc' : boardState.exc.indexOf(r.name) !== -1 ? 'exc' : '';
+                        var cls = st === 'inc' ? 'bg-rose-600 border-rose-600 text-white' : st === 'exc' ? 'bg-slate-800 border-slate-700 text-slate-500 line-through' : 'bg-slate-950/40 border-slate-800 text-slate-300 hover:border-slate-500 hover:text-white';
+                        return '<button type="button" onclick="cycleBoardRole(' + jsStr(r.name) + ')" aria-pressed="' + (st ? 'true' : 'false') + '" class="text-xs px-2 py-1 rounded-md border transition ' + cls + '">' + (st === 'inc' ? '✓ ' : st === 'exc' ? '✕ ' : '') + esc(r.name) + '</button>';
+                    }).join('') + '</div></div>';
+                }).join('');
+        }
+        function resetBoardFilters() { boardState.cat = '全部'; boardState.inc = []; boardState.exc = []; boardState.n = 0; boardState.fav = false; boardState.sort = ''; }
+        function setBoardCategory(c) { boardState.cat = c; go(listHash('boards')); }
+        function toggleBoardFav() { boardState.fav = !boardState.fav; go(listHash('boards')); }
+        function setBoardSort(v) { boardState.sort = v || ''; go(listHash('boards')); }
+        function setBoardPlayers(v) { boardState.n = parseInt(v, 10) || 0; go(listHash('boards')); }
+        function toggleRolePanel() { boardRolePanelOpen = !boardRolePanelOpen; renderBoards(); }
+        function cycleBoardRole(name) {
+            var i = boardState.inc.indexOf(name), e = boardState.exc.indexOf(name);
+            if (i !== -1) { boardState.inc.splice(i, 1); boardState.exc.push(name); }
+            else if (e !== -1) boardState.exc.splice(e, 1);
+            else boardState.inc.push(name);
+            go(listHash('boards'), true);
+        }
+        function removeBoardRole(name) {
+            boardState.inc = boardState.inc.filter(function (n) { return n !== name; });
+            boardState.exc = boardState.exc.filter(function (n) { return n !== name; });
+            go(listHash('boards'));
+        }
+        function clearBoardRoles() { boardState.inc = []; boardState.exc = []; go(listHash('boards')); }
+        function randomBoard() { if (!lastShownBoards.length) return; openBoard(lastShownBoards[Math.floor(Math.random() * lastShownBoards.length)]); }
         function openLeagueBoards(name) {
-            boardState.cat = name; boardState.role = null;
+            resetBoardFilters(); boardState.cat = name;
             var el = document.getElementById('board-search'); if (el) el.value = '';
-            renderBoards(); switchTab('boards');
+            go(listHash('boards'));
         }
-        function setBoardRole(name) { boardState.role = name; renderBoards(); }
+        function setBoardRole(name) { boardState.inc = name ? [name] : []; boardState.exc = []; go(listHash('boards')); }
         function clearBoardSearch() { var el = document.getElementById('board-search'); if (el) { el.value = ''; el.focus(); } renderBoards(); }
 
         /* ---------- 角色介紹 ---------- */
         function roleSearchText(r) {
-            var parts = [r.name, campOf(r.camp).label, r.text].concat(r.aliases || []).concat(r.variants || []).concat((r.versions || []).map(function (v) { return v.label + ' ' + v.text; })).concat(wolfTraits(r).map(function (x) { return x[0]; })).concat((r.special || []).map(function (s) { return s.text; }));
+            var parts = [r.name, campOf(r.camp).label, r.text].concat(r.aliases || []).concat(r.variants || []).concat((r.versions || []).map(function (v) { return v.label + ' ' + v.text; })).concat(wolfTraits(r).map(function (x) { return x[0]; }));
             (r.notes || []).forEach(function (n) { parts.push(noteText(n)); });
             r.boards.forEach(function (bi) { parts.push(boardsData[bi].name); });
-            return parts.join(' ').toLowerCase();
+            return parts.join(' ');
         }
+        function roleQuery() { var el = document.getElementById('role-search'); return el ? el.value.trim() : ''; }
         function renderRoles() {
-            var input = document.getElementById('role-search');
-            var q = (input ? input.value : '').toLowerCase().trim();
+            var q = roleQuery();
             var clearBtn = document.getElementById('role-search-clear');
             if (clearBtn) clearBtn.classList.toggle('hidden', q === '');
 
-            var base = rolesData.filter(function (r) { return !q || roleSearchText(r).indexOf(q) !== -1; });
+            var base = rolesData.filter(function (r) { return (!q || matchQ(roleSearchText(r), q)) && (!roleState.fav || isFav('roles', r.name)); });
             var counts = { all: base.length };
             CAMPS.forEach(function (c) { counts[c.key] = 0; });
             base.forEach(function (r) { counts[r.camp]++; });
+            var favTotal = FAV.roles.filter(function (n) { return roleIndex[n] !== undefined; }).length;
 
             var bar = document.getElementById('role-camp-bar');
             if (bar) {
                 var opts = [{ key: 'all', label: '全部' }].concat(CAMPS.map(function (c) { return { key: c.key, label: c.label }; }));
                 bar.innerHTML = opts.map(function (o) {
-                    var active = roleState.camp === o.key;
-                    var cls = active ? 'bg-rose-600 text-white shadow-sm' : 'bg-slate-900 border border-slate-800 text-slate-400 hover:text-white hover:bg-slate-800';
-                    var numCls = active ? 'bg-rose-700/80 text-rose-100' : 'bg-slate-800 text-slate-500';
-                    return '<button type="button" onclick="setRoleCamp(\'' + o.key + '\')" class="px-3.5 py-1.5 rounded-xl font-medium transition shrink-0 flex items-center gap-1.5 ' + cls + '">' + o.label + '<span class="text-[10px] px-1.5 rounded-md ' + numCls + '">' + counts[o.key] + '</span></button>';
-                }).join('');
+                    return filterChip('setRoleCamp(' + jsStr(o.key) + ')', esc(o.label), counts[o.key], roleState.camp === o.key, 'rose');
+                }).join('') + (favTotal || roleState.fav ? '<span class="w-px h-5 bg-slate-800 mx-1 shrink-0"></span>' + filterChip('toggleRoleFav()', '⭐ 收藏', rolesData.filter(function (r) { return (!q || matchQ(roleSearchText(r), q)) && isFav('roles', r.name); }).length, roleState.fav, 'amber', '只看收藏的角色') : '');
             }
 
             var shown = base.filter(function (r) { return (roleState.camp === 'all' || r.camp === roleState.camp) && (roleState.trait === 'all' || hasTrait(r, roleState.trait)); });
@@ -2288,7 +2457,7 @@
                     var active = roleState.trait === k;
                     var n = k === 'all' ? wolvesInView.length : wolvesInView.filter(function (r) { return hasTrait(r, k); }).length;
                     var cls = active ? 'bg-slate-200 text-slate-900' : 'bg-slate-900 border border-slate-800 text-slate-400 hover:text-white hover:bg-slate-800';
-                    return '<button type="button" onclick="setRoleTrait(\'' + k + '\')" class="px-2.5 py-1 rounded-lg font-medium transition shrink-0 flex items-center gap-1.5 ' + cls + '">' + (k === 'all' ? '全部' : esc(k)) + '<span class="text-[10px] opacity-70">' + n + '</span></button>';
+                    return '<button type="button" onclick="setRoleTrait(' + jsStr(k) + ')" aria-pressed="' + (active ? 'true' : 'false') + '" class="px-2.5 py-1 rounded-lg font-medium transition shrink-0 flex items-center gap-1.5 ' + cls + '">' + (k === 'all' ? '全部' : esc(k)) + '<span class="text-[10px] opacity-70">' + n + '</span></button>';
                 }).join('');
             }
             var countEl = document.getElementById('role-count');
@@ -2309,7 +2478,7 @@
                 if (r.boards.length > maxChips) chips += '<span class="text-xs px-1.5 py-0.5 text-slate-500">+' + (r.boards.length - maxChips) + '</span>';
                 return '<div onclick="openRole(' + idx + ')" role="button" tabindex="0" class="focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 cursor-pointer rounded-2xl border border-slate-800 bg-slate-900/60 p-5 hover:border-slate-600 transition flex flex-col gap-3">'
                     + '<div class="flex items-center justify-between gap-3">'
-                    + '<h3 class="text-lg font-bold text-white flex items-center gap-2 min-w-0"><span class="w-2 h-5 bg-rose-600 rounded-full shrink-0"></span><span class="truncate">' + esc(r.name) + '</span></h3>'
+                    + '<h3 class="text-lg font-bold text-white flex items-center gap-2 min-w-0"><span class="w-2 h-5 bg-rose-600 rounded-full shrink-0"></span><span class="truncate">' + esc(r.name) + '</span>' + (isFav('roles', r.name) ? '<span class="text-amber-400 text-base shrink-0" title="已收藏">★</span>' : '') + (isNewRole(r.name) ? newBadge() : '') + '</h3>'
                     + '<span class="px-2 py-1 rounded ' + camp.badge + ' text-xs font-bold shrink-0">' + camp.label + '</span>'
                     + '</div>'
                     + (function () { var ps = parseSkills(r.text).parts; return ps.length ? '<div class="flex flex-wrap gap-1.5">' + ps.map(function (p) { return '<span class="inline-flex items-center gap-1.5 text-xs text-slate-300">' + skillTag(p.type) + esc(p.name) + '</span>'; }).join('<span class="text-slate-700">·</span>') + '</div>' : ''; })()
@@ -2317,32 +2486,175 @@
                     + '<div class="flex flex-wrap items-center gap-1.5 pt-1 border-t border-slate-800/80"><span class="text-xs text-slate-500 mr-1 pt-2">' + (r.boards.length ? '使用版型 ' + r.boards.length : esc(r.tag || '未收錄於版型')) + '</span><div class="flex flex-wrap gap-1.5 pt-2">' + chips + '</div></div>'
                     + '</div>';
             }).join('');
+            syncListHash('roles');
         }
-        function setRoleCamp(k) { roleState.camp = k; if (k !== 'wolf') roleState.trait = 'all'; renderRoles(); }
-        function setRoleTrait(k) { roleState.trait = k; renderRoles(); }
+        function setRoleCamp(k) { roleState.camp = k; if (k !== 'wolf') roleState.trait = 'all'; go(listHash('roles')); }
+        function setRoleTrait(k) { roleState.trait = k; go(listHash('roles')); }
+        function toggleRoleFav() { roleState.fav = !roleState.fav; go(listHash('roles')); }
         function clearRoleSearch() { var el = document.getElementById('role-search'); if (el) { el.value = ''; el.focus(); } renderRoles(); }
 
-        /* ---------- 共用詳情面板（含返回堆疊） ---------- */
-        var detailStack = [];
-        function openBoard(i) { if (!boardsData[i]) return; pushDetail({ type: 'board', id: i }); }
-        function openRole(i) { if (!rolesData[i]) return; pushDetail({ type: 'role', id: i }); }
-        function pushDetail(item) {
-            var top = detailStack[detailStack.length - 1];
-            if (top && top.type === item.type && top.id === item.id) return;
-            detailStack.push(item); renderDetail();
+        /* ---------- 網址與瀏覽紀錄（單一路由） ----------
+           網址格式：#分頁?參數，例：#boards?q=守衛&cat=進階&inc=守衛,獵人
+           詳情：#boards/版型名稱、#roles/角色名稱；法官小抄：#boards/版型名稱/sheet
+           所有切換都經過 go()：寫進網址後由 applyRoute() 依網址重畫，所以上一頁、重新整理、分享連結都會回到同一個畫面 */
+        var LIST_TABS = ['boards', 'roles', 'terms'];
+        var currentTab = null;
+        var detailReturnFocus = null;
+        function boardIdxByName(n) { for (var i = 0; i < boardsData.length; i++) { if (boardsData[i].name === n) return i; } return -1; }
+        function parseHash(h) {
+            var raw = String(h || '').replace(/^#/, '');
+            var qi = raw.indexOf('?');
+            var path = qi >= 0 ? raw.slice(0, qi) : raw, query = qi >= 0 ? raw.slice(qi + 1) : '';
+            var seg = path.split('/').map(function (x) { try { return decodeURIComponent(x); } catch (e) { return x; } });
+            var params = {};
+            query.split('&').forEach(function (kv) {
+                if (!kv) return;
+                var k = kv.split('=')[0], v = kv.slice(k.length + 1);
+                try { params[decodeURIComponent(k)] = decodeURIComponent(v.replace(/\+/g, ' ')); } catch (e) { params[k] = v; }
+            });
+            return { tab: seg[0] || '', name: seg[1] || '', sub: seg[2] || '', params: params };
         }
-        function detailBack() { if (detailStack.length > 1) { detailStack.pop(); renderDetail(); } }
-        // 詳情開啟時更新網址（可複製分享）；關閉時回到目前分頁
-        function currentTabId() {
-            for (var i = 0; i < tabs.length; i++) { var el = document.getElementById('tab-' + tabs[i]); if (el && !el.classList.contains('hidden')) return tabs[i]; }
-            return 'home';
+        // 「詳情類」畫面：版型詳情、角色詳情、法官小抄、版型比較（蓋在分頁上面，關閉後回到原分頁）
+        function isDetailRoute(r) { return !!(r && ((r.name && (r.tab === 'boards' || r.tab === 'roles')) || r.tab === 'compare')); }
+        function listHash(tab) {
+            var p = [];
+            var add = function (k, v) { if (v) p.push(k + '=' + encodeURIComponent(v)); };
+            if (tab === 'boards') {
+                add('q', boardQuery());
+                if (boardState.cat !== '全部') add('cat', boardState.cat);
+                add('inc', boardState.inc.join(','));
+                add('exc', boardState.exc.join(','));
+                if (boardState.n) add('n', String(boardState.n));
+                add('sort', boardState.sort);
+                if (boardState.fav) add('fav', '1');
+            } else if (tab === 'roles') {
+                add('q', roleQuery());
+                if (roleState.camp !== 'all') add('camp', roleState.camp);
+                if (roleState.trait !== 'all') add('trait', roleState.trait);
+                if (roleState.fav) add('fav', '1');
+            } else if (tab === 'terms') {
+                var tq = document.getElementById('term-search');
+                add('q', tq ? tq.value.trim() : '');
+                if (currentCategory !== 'all') add('cat', currentCategory);
+            }
+            return '#' + (tab || 'home') + (p.length ? '?' + p.join('&') : '');
         }
-        function setHash(h) { try { if (window.history && window.history.replaceState) window.history.replaceState(null, '', h); } catch (e) {} }
+        function roleList(v) {
+            var out = [];
+            String(v || '').split(',').forEach(function (n) { n = canonRole(n.trim()); if (n && roleIndex[n] !== undefined && out.indexOf(n) === -1) out.push(n); });
+            return out;
+        }
+        function setInput(id, v) { var el = document.getElementById(id); if (el && el.value !== v) el.value = v; }
+        // 從網址參數還原篩選狀態（不認得的值就用預設）
+        function applyParams(tab, p) {
+            if (tab === 'boards') {
+                setInput('board-search', p.q || '');
+                boardState.cat = (BOARD_CATEGORIES.indexOf(p.cat) > 0 || seasonOf(p.cat)) ? p.cat : '全部';
+                boardState.inc = roleList(p.inc);
+                boardState.exc = roleList(p.exc).filter(function (n) { return boardState.inc.indexOf(n) === -1; });
+                boardState.n = parseInt(p.n, 10) || 0;
+                boardState.sort = BOARD_SORTS.some(function (o) { return o[0] === p.sort; }) ? p.sort : '';
+                boardState.fav = p.fav === '1';
+            } else if (tab === 'roles') {
+                setInput('role-search', p.q || '');
+                roleState.camp = CAMP_KEYS.indexOf(p.camp) !== -1 ? p.camp : 'all';
+                roleState.trait = roleState.camp === 'wolf' && ROLE_TRAIT_FILTERS.indexOf(p.trait) !== -1 ? p.trait : 'all';
+                roleState.fav = p.fav === '1';
+            } else if (tab === 'terms') {
+                setInput('term-search', p.q || '');
+                currentCategory = termCatIds().indexOf(p.cat) !== -1 ? p.cat : 'all';
+            }
+        }
+        function go(hash, replace) {
+            var cur = history.state || {};
+            var r = parseHash(hash), curDetail = isDetailRoute(parseHash(location.hash));
+            if (!replace && hash === location.hash) replace = true;
+            var dd = isDetailRoute(r) ? (replace ? (cur.dd || 1) : (curDetail ? (cur.dd || 1) + 1 : 1)) : 0;
+            try { history[replace ? 'replaceState' : 'pushState']({ dd: dd, ww: 1 }, '', hash); }
+            catch (e) { location.hash = hash; return; }
+            applyRoute();
+        }
+        // 打字搜尋時只更新網址，不新增瀏覽紀錄
+        function syncListHash(tab) {
+            if (currentTab !== tab || isDetailRoute(parseHash(location.hash))) return;
+            var h = listHash(tab);
+            if (h !== location.hash) { try { history.replaceState(history.state || { dd: 0, ww: 1 }, '', h); } catch (e) {} }
+        }
+        function switchTab(tab) { go(LIST_TABS.indexOf(tab) !== -1 ? listHash(tab) : '#' + tab); }
+        function renderList(tab) {
+            if (tab === 'boards') renderBoards();
+            else if (tab === 'roles') renderRoles();
+            else if (tab === 'terms') filterTerms();
+            else if (tab === 'home') renderHome();
+        }
+        function applyRoute() {
+            var r = parseHash(location.hash);
+            if (!isDetailRoute(r)) {
+                var tab = tabs.indexOf(r.tab) !== -1 ? r.tab : 'home';
+                if (LIST_TABS.indexOf(tab) !== -1) applyParams(tab, r.params);
+                var changed = tab !== currentTab, first = currentTab === null;
+                currentTab = tab;
+                showTab(tab, changed && !first);
+                renderList(tab);
+                if (tab === 'league') loadLeague();
+                hideSheet();
+                hideDetail();
+                hideCompare();
+                renderCompareTray();
+                return;
+            }
+            if (r.tab === 'compare') {
+                if (currentTab === null) { currentTab = 'boards'; showTab('boards', false); renderList('boards'); }
+                hideSheet(); hideDetail();
+                showCompare(compareListFromParams(r.params));
+                return;
+            }
+            hideCompare();
+            // 詳情：底下的分頁維持原樣（保留捲動位置）；直接打開連結時才切到對應分頁
+            if (currentTab === null) { currentTab = r.tab; showTab(r.tab, false); renderList(r.tab); }
+            var idx = r.tab === 'boards' ? boardIdxByName(r.name) : roleIdxOf(r.name);
+            if (idx === undefined || idx < 0) { console.warn('[手冊] 找不到「' + r.name + '」'); go(listHash(currentTab), true); return; }
+            showDetail(r.tab, idx);
+            if (r.tab === 'boards' && r.sub === 'sheet') showSheet(idx); else hideSheet();
+            renderCompareTray();
+        }
+        function initRoute() {
+            var r = parseHash(location.hash);
+            try {
+                if (r.tab === 'compare') {
+                    var cmpHash = location.hash;
+                    history.replaceState({ dd: 0, ww: 1 }, '', '#boards');
+                    history.pushState({ dd: 1, ww: 1 }, '', cmpHash);
+                } else if (isDetailRoute(r)) {
+                    // 直接打開詳情連結：先墊一層列表，關閉或上一頁時回到列表，不會離開網站
+                    var detail = '#' + r.tab + '/' + encodeURIComponent(r.name);
+                    history.replaceState({ dd: 0, ww: 1 }, '', '#' + r.tab);
+                    history.pushState({ dd: 1, ww: 1 }, '', detail);
+                    if (r.sub === 'sheet') history.pushState({ dd: 2, ww: 1 }, '', detail + '/sheet');
+                } else {
+                    history.replaceState({ dd: 0, ww: 1 }, '', location.hash || '#home');
+                }
+            } catch (e) {}
+            applyRoute();
+        }
+        window.addEventListener('popstate', applyRoute);
+        window.addEventListener('hashchange', applyRoute);
+
+        /* ---------- 共用詳情面板（版型 / 角色） ---------- */
+        function openBoard(i) { if (!boardsData[i]) return; go('#boards/' + encodeURIComponent(boardsData[i].name)); }
+        function openRole(i) { if (!rolesData[i]) return; go('#roles/' + encodeURIComponent(rolesData[i].name)); }
+        function openBoardSheet(i) { if (!boardsData[i]) return; go('#boards/' + encodeURIComponent(boardsData[i].name) + '/sheet'); }
+        function detailBack() { history.back(); }
+        function closeDetail() {
+            var st = history.state || {};
+            if (st.ww && st.dd > 0) { history.go(-st.dd); return; }
+            go(listHash(currentTab || 'home'), true);
+        }
+        function currentTabId() { return currentTab || 'home'; }
         function detailLink() {
-            var top = detailStack[detailStack.length - 1];
-            if (!top) return location.href.split('#')[0];
-            var name = top.type === 'board' ? boardsData[top.id].name : rolesData[top.id].name;
-            return location.href.split('#')[0] + '#' + (top.type === 'board' ? 'boards' : 'roles') + '/' + encodeURIComponent(name);
+            var r = parseHash(location.hash);
+            var base = location.href.split('#')[0];
+            return isDetailRoute(r) ? base + '#' + r.tab + '/' + encodeURIComponent(r.name) : base + location.hash;
         }
         function copyDetailLink() {
             var url = detailLink(), btn = document.getElementById('detail-copy');
@@ -2350,24 +2662,33 @@
             try { navigator.clipboard.writeText(url).then(done, function () { window.prompt('複製此連結：', url); }); }
             catch (e) { window.prompt('複製此連結：', url); }
         }
-        function openFromHash(h) {
-            var parts = decodeURIComponent(String(h || '').replace('#', '')).split('/');
-            if (parts.length < 2 || !parts[1]) return;
-            if (parts[0] === 'roles' && roleIdxOf(parts[1]) !== undefined) { switchTab('roles'); openRole(roleIdxOf(parts[1])); }
-            if (parts[0] === 'boards') { var bi = boardsData.findIndex(function (b) { return b.name === parts[1]; }); if (bi !== -1) { switchTab('boards'); openBoard(bi); } }
-        }
-        var detailReturnFocus = null;
-        var detailHistory = false;
-        function closeDetail(fromPopstate) {
-            var wasOpen = detailStack.length > 0;
-            if (detailHistory && fromPopstate !== true) { detailHistory = false; try { window.history.back(); } catch (e) {} }
-            detailStack = [];
-            if (wasOpen) setHash('#' + currentTabId());
-            if (wasOpen && detailReturnFocus && document.body.contains(detailReturnFocus)) { try { detailReturnFocus.focus(); } catch (e) {} }
-            detailReturnFocus = null;
+        function showDetail(type, idx) {
             var m = document.getElementById('detail-modal');
-            if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+            var body = document.getElementById('detail-body');
+            if (!m || !body) return;
+            TERM_SEEN = {};
+            body.innerHTML = (type === 'boards' ? renderBoardDetail(idx) : renderRoleDetail(idx)) + reportLinkHtml((type === 'boards' ? '版型：' + boardsData[idx].name : '角色：' + rolesData[idx].name));
+            TERM_SEEN = null;
+            document.getElementById('detail-kind').textContent = type === 'boards' ? '版型詳情' : '角色介紹';
+            var st = history.state || {};
+            document.getElementById('detail-back').classList.toggle('invisible', !(st.dd > 1));
+            var name = type === 'boards' ? boardsData[idx].name : rolesData[idx].name;
+            updateFavButton(type, name);
+            addRecent(type, name);
+            var firstOpen = m.classList.contains('hidden');
+            if (firstOpen) detailReturnFocus = document.activeElement;
+            m.classList.remove('hidden'); m.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+            if (body.parentElement) body.parentElement.scrollTop = 0;
+            if (firstOpen) { var cb = document.getElementById('detail-close'); if (cb) cb.focus(); }
+        }
+        function hideDetail() {
+            var m = document.getElementById('detail-modal');
+            if (!m || m.classList.contains('hidden')) return;
+            m.classList.add('hidden'); m.classList.remove('flex');
             document.body.style.overflow = '';
+            if (detailReturnFocus && document.body.contains(detailReturnFocus)) { try { detailReturnFocus.focus({ preventScroll: true }); } catch (e) {} }
+            detailReturnFocus = null;
         }
 
         // 補充說明：超過 limit 條時，其餘收進可展開區塊
@@ -2436,7 +2757,9 @@
             var b = boardsData[i];
             var html = '<div class="space-y-2"><div class="flex flex-wrap items-center gap-2">' + seasonBadges(b) + catBadges(b) + '<span class="text-xs text-slate-500">' + boardPlayers(b) + ' 人局</span>'
                 // 帶著版型名稱打開輔助程式，開房後會自動選好這個版型
-                + '<a href="' + HELPER_URL + '?board=' + encodeURIComponent(b.name) + '" target="_blank" rel="noopener noreferrer" class="ml-auto text-xs font-bold text-blue-400 hover:text-blue-300 border border-blue-500/40 rounded-full px-3 py-1">用這個版型開局 ↗</a></div>'
+                + '<a href="' + HELPER_URL + '?board=' + encodeURIComponent(b.name) + '" target="_blank" rel="noopener noreferrer" class="ml-auto text-xs font-bold text-blue-400 hover:text-blue-300 border border-blue-500/40 rounded-full px-3 py-1">用這個版型開局 ↗</a>'
+                + '<button type="button" onclick="openBoardSheet(' + i + ')" class="text-xs font-bold text-amber-300 hover:text-amber-200 border border-amber-500/40 rounded-full px-3 py-1">法官小抄 ⎙</button>'
+                + '<button type="button" id="detail-compare" onclick="toggleCompare(' + jsStr(b.name) + ')" aria-pressed="' + (isComparing(b.name) ? 'true' : 'false') + '" class="text-xs font-bold text-sky-300 hover:text-sky-200 border border-sky-500/40 rounded-full px-3 py-1">' + (isComparing(b.name) ? '✓ 已加入比較' : '⇄ 加入比較') + '</button></div>'
                 + '<h2 class="text-2xl sm:text-3xl font-extrabold text-white">' + esc(b.name) + '</h2>'
                 + (b.aliases && b.aliases.length ? '<p class="text-xs text-slate-500">又稱「' + b.aliases.map(esc).join('」、「') + '」</p>' : '')
                 + '</div>';
@@ -2508,41 +2831,6 @@
             return html;
         }
 
-        function renderDetail() {
-            var m = document.getElementById('detail-modal');
-            var body = document.getElementById('detail-body');
-            var top = detailStack[detailStack.length - 1];
-            if (!m || !body || !top) { closeDetail(); return; }
-            body.innerHTML = top.type === 'board' ? renderBoardDetail(top.id) : renderRoleDetail(top.id);
-            document.getElementById('detail-kind').textContent = top.type === 'board' ? '版型詳情' : '角色介紹';
-            document.getElementById('detail-back').classList.toggle('invisible', detailStack.length < 2);
-            var firstOpen = m.classList.contains('hidden');
-            if (firstOpen) detailReturnFocus = document.activeElement;
-            m.classList.remove('hidden'); m.classList.add('flex');
-            document.body.style.overflow = 'hidden';
-            if (body.parentElement) body.parentElement.scrollTop = 0;
-            setHash(detailLink().slice(detailLink().indexOf('#')));
-            if (firstOpen) {
-                try { if (window.history && window.history.pushState) { window.history.pushState({ wwDetail: 1 }, '', location.href); detailHistory = true; } } catch (e) {}
-                var cb = document.getElementById('detail-close'); if (cb) cb.focus();
-            }
-        }
-        // 手機「返回」鍵：有上一層時回上一層，否則關閉詳情
-        window.addEventListener('popstate', function () {
-            if (!detailHistory) {
-                var md = document.getElementById('detail-modal');
-                if (md && md.classList.contains('hidden')) setHash('#' + currentTabId());
-                return;
-            }
-            detailHistory = false;
-            if (detailStack.length > 1) {
-                detailStack.pop(); renderDetail();
-                try { window.history.pushState({ wwDetail: 1 }, '', location.href); detailHistory = true; } catch (e) {}
-            } else {
-                closeDetail(true);
-            }
-        });
-
         function toggleRoleBoards(btn) {
             var list = btn && btn.parentElement && btn.parentElement.parentElement ? btn.parentElement.parentElement.querySelector('.rb-list') : null;
             if (!list) return;
@@ -2551,14 +2839,13 @@
             var a = btn.querySelector('.rb-arrow'); if (a) a.textContent = open ? '收合 ▴' : '展開 ▾';
         }
 
+        // 角色頁「在版型介紹中篩選」：帶入「包含此角色」的條件
         function filterBoardsByRole(i) {
             var r = rolesData[i];
             if (!r) return;
-            closeDetail();
-            boardState.role = r.name; boardState.cat = '全部';
+            resetBoardFilters(); boardState.inc = [r.name];
             var el = document.getElementById('board-search'); if (el) el.value = '';
-            renderBoards();
-            switchTab('boards');
+            go(listHash('boards'));
         }
 
         /* ---------- 規則頁：快速跳轉與術語連動 ---------- */
@@ -2566,15 +2853,16 @@
             var el = document.getElementById(id);
             if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
-        // 依關鍵字找術語（忽略空白與「/」別名），回傳顯示名稱；找不到回傳 null
         // 從其他分頁跳到規則頁的指定段落（避免與切換分頁時的捲動互相干擾）
         function goRuleSection(id) {
+            closeTermPop();
             switchTab('rules');
             setTimeout(function () {
                 var el = document.getElementById(id);
                 if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.pageYOffset - 150, behavior: 'auto' });
             }, 60);
         }
+        // 依關鍵字找術語（忽略空白與「/」別名），回傳顯示名稱；找不到回傳 null
         function findTerm(keyword) {
             var k = String(keyword || '').replace(/\s/g, '');
             for (var c = 0; c < termsData.length; c++) {
@@ -2586,11 +2874,12 @@
             }
             return null;
         }
+        // 到術語表搜尋這個術語
         function openTerm(keyword) {
-            switchTab('terms');
-            setTermCategory('all');
-            var input = document.getElementById('term-search');
-            if (input) { input.value = keyword; filterTerms(); }
+            closeTermPop();
+            setInput('term-search', keyword);
+            currentCategory = 'all';
+            go(listHash('terms'));
         }
         function renderRuleTerms() {
             var boxes = document.querySelectorAll('.rule-terms');
@@ -2600,35 +2889,651 @@
                 list.forEach(function (k) {
                     var name = findTerm(k);
                     if (!name) return;
-                    html += '<button type="button" onclick="openTerm(\'' + esc(name) + '\')" class="text-xs px-2 py-0.5 rounded-md bg-slate-950/60 border border-slate-800 text-slate-300 hover:border-rose-500 hover:text-white transition">' + esc(k.trim()) + '</button>';
+                    html += '<button type="button" data-term="' + esc(name) + '" class="text-xs px-2 py-0.5 rounded-md bg-slate-950/60 border border-slate-800 text-slate-300 hover:border-rose-500 hover:text-white transition">' + esc(k.trim()) + '</button>';
                 });
                 boxes[b].innerHTML = html ? '<span class="text-xs text-slate-500 mr-1">相關術語</span>' + html : '';
                 if (!html) boxes[b].classList.add('hidden');
             }
         }
 
-        document.addEventListener('keydown', function (e) {
-            if (e.key === 'Escape') {
-                var m = document.getElementById('detail-modal');
-                if (m && !m.classList.contains('hidden')) closeDetail();
+        /* ---------- 搜尋：多個關鍵字（空格分開）都要符合；簡體字、異體字視為相同 ---------- */
+        var VARIANT_MAP = (function () {
+            var pairs = '预預猎獵卫衛骑騎恶惡灵靈梦夢摄攝魇魘机機术術师師盗盜宝寶儿兒号號长長杀殺药藥验驗护護乌烏鸦鴉隐隱枪槍觉覺时時间間为為们們个個发發后後对對换換变變与與见見体體识識戏戲规規则則语語话話说說让讓种種红紅图圖书書馆館员員骇駭弃棄恋戀爱愛丽麗剑劍斗鬥决決审審灯燈齐齊结結证證礼禮贼賊风風声聲谍諜云雲龙龍凤鳳将將军軍战戰胜勝负負败敗输輸赢贏边邊选選举舉归歸鹅鵝猫貓会會昼晝学學导導静靜蚀蝕绅紳贵貴仆僕继繼权權惊驚吓嚇惧懼独獨双雙装裝雾霧纯純净淨诅詛狱獄诡詭轮輪献獻圣聖阴陰阳陽极極亲親传傳赠贈迹跡场場运運剧劇线線连連锁鎖链鏈绑綁阵陣营營职職遗遺闭閉睁睜开開关關带帶动動态態状狀击擊复復仇仇读讀页頁庄莊点點误誤闯闖钟鐘铃鈴银銀铁鐵钢鋼爷爺奶奶预預狮獅虎虎蝎蠍狈狽鲸鯨鲨鯊鹰鷹鸟鳥鱼魚兽獸';
+            var m = {};
+            for (var i = 0; i + 1 < pairs.length; i += 2) m[pairs[i]] = pairs[i + 1];
+            m['癡'] = '痴';
+            return m;
+        })();
+        function norm(s) {
+            s = String(s || '').toLowerCase().replace(/身份/g, '身分').replace(/　/g, ' ');
+            var out = '';
+            for (var i = 0; i < s.length; i++) out += VARIANT_MAP[s[i]] || s[i];
+            return out;
+        }
+        function matchQ(text, q) {
+            var words = norm(q).trim().split(/\s+/).filter(Boolean);
+            if (!words.length) return true;
+            var t = norm(text);
+            return words.every(function (w) { return t.indexOf(w) !== -1; });
+        }
+
+        /* ---------- 術語：說明文字裡的術語自動加連結，點了在原地彈出小卡 ---------- */
+        var TERM_INDEX = {}, TERM_RE = null, ROLE_PROTECT_RE = null, TERM_SEEN = null;
+        function reEsc(s) { return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+        function buildTermIndex() {
+            TERM_INDEX = {};
+            termsData.forEach(function (sec) {
+                (sec.items || []).forEach(function (it) {
+                    var names = String(it[0]).split('/').map(function (x) { return x.trim(); }).filter(Boolean);
+                    var info = { name: names[0], all: String(it[0]), def: it[1], cat: sec.category, sub: sec.sub };
+                    names.forEach(function (n) { if (!TERM_INDEX[n]) TERM_INDEX[n] = info; });
+                });
+            });
+            var roleNames = {};
+            rolesData.forEach(function (r) { roleNames[r.name] = 1; (r.aliases || []).forEach(function (a) { roleNames[a] = 1; }); });
+            var linkable = Object.keys(TERM_INDEX).filter(function (n) { return n.length >= 2 && !roleNames[n]; }).sort(function (a, b) { return b.length - a.length; });
+            TERM_RE = linkable.length ? new RegExp(linkable.map(reEsc).join('|'), 'g') : null;
+            var protect = Object.keys(roleNames).filter(function (n) { return n.length >= 2; }).sort(function (a, b) { return b.length - a.length; });
+            ROLE_PROTECT_RE = protect.length ? new RegExp(protect.map(reEsc).join('|'), 'g') : null;
+        }
+        // 每個詳情畫面裡，同一個術語只在第一次出現時加連結；角色名稱裡的字（例如「鐵好人」的「鐵好」）不加
+        function linkTerms(seg) {
+            if (!TERM_RE || !TERM_SEEN) return seg;
+            var protect = [], m;
+            if (ROLE_PROTECT_RE) { ROLE_PROTECT_RE.lastIndex = 0; while ((m = ROLE_PROTECT_RE.exec(seg)) !== null) protect.push([m.index, m.index + m[0].length]); }
+            TERM_RE.lastIndex = 0;
+            return seg.replace(TERM_RE, function (t, off) {
+                if (TERM_SEEN[t]) return t;
+                for (var k = 0; k < protect.length; k++) { if (off < protect[k][1] && off + t.length > protect[k][0]) return t; }
+                TERM_SEEN[t] = 1;
+                return '<button type="button" data-term="' + esc(t) + '" class="underline decoration-dotted decoration-slate-500 underline-offset-4 hover:text-white cursor-help">' + t + '</button>';
+            });
+        }
+        function termify(h) {
+            if (!TERM_RE || !TERM_SEEN) return h;
+            return h.split(/(<button[\s\S]*?<\/button>|<[^>]+>)/).map(function (part, k) { return k % 2 ? part : linkTerms(part); }).join('');
+        }
+        var termPopReturnFocus = null;
+        function openTermPop(name) {
+            var info = TERM_INDEX[name] || TERM_INDEX[findTerm(name) || ''];
+            if (!info) { openTerm(name); return; }
+            var pop = document.getElementById('term-pop');
+            if (!pop) return;
+            document.getElementById('term-pop-cat').textContent = info.cat.replace(/^[一二三四五六七八九十]+、/, '') + ' · ' + info.sub;
+            document.getElementById('term-pop-name').textContent = info.all;
+            document.getElementById('term-pop-def').innerHTML = esc(info.def).replace('詳見規則頁面', '<button type="button" onclick="goRuleSection(\'flow-election\')" class="text-rose-400 hover:text-rose-300 underline underline-offset-2">詳見規則頁面</button>');
+            document.getElementById('term-pop-more').onclick = function () { openTerm(info.name); };
+            if (pop.classList.contains('hidden')) termPopReturnFocus = document.activeElement;
+            pop.classList.remove('hidden'); pop.classList.add('flex');
+            var c = pop.querySelector('button'); if (c) c.focus();
+        }
+        function closeTermPop() {
+            var pop = document.getElementById('term-pop');
+            if (!pop || pop.classList.contains('hidden')) return;
+            pop.classList.add('hidden'); pop.classList.remove('flex');
+            if (termPopReturnFocus && document.body.contains(termPopReturnFocus)) { try { termPopReturnFocus.focus({ preventScroll: true }); } catch (e) {} }
+            termPopReturnFocus = null;
+        }
+        document.addEventListener('click', function (e) {
+            var t = e.target && e.target.closest ? e.target.closest('[data-term]') : null;
+            if (!t) return;
+            e.preventDefault(); e.stopPropagation();
+            openTermPop(t.getAttribute('data-term'));
+        });
+
+        /* ---------- 個人設定：收藏、最近看過、主題（只存在這台裝置） ---------- */
+        function loadJSON(key, def) { try { var v = JSON.parse(localStorage.getItem(key) || 'null'); return v === null ? def : v; } catch (e) { return def; } }
+        function saveJSON(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) {} }
+        var FAV = { boards: [], roles: [] }, RECENT = [];
+        function loadPrefs() {
+            var f = loadJSON('ww-fav', null);
+            FAV = { boards: f && Array.isArray(f.boards) ? f.boards : [], roles: f && Array.isArray(f.roles) ? f.roles : [] };
+            var r = loadJSON('ww-recent', []);
+            RECENT = Array.isArray(r) ? r.filter(function (x) { return x && (x.t === 'boards' || x.t === 'roles') && x.n; }) : [];
+        }
+        function isFav(kind, name) { return (FAV[kind] || []).indexOf(name) !== -1; }
+        function toggleFav(kind, name) {
+            var list = FAV[kind], i = list.indexOf(name);
+            if (i === -1) list.unshift(name); else list.splice(i, 1);
+            saveJSON('ww-fav', FAV);
+            updateFavButton(kind, name);
+            renderList(currentTab);
+        }
+        function toggleFavCurrent() { var r = parseHash(location.hash); if (isDetailRoute(r)) toggleFav(r.tab, r.tab === 'roles' ? canonRole(r.name) : r.name); }
+        function updateFavButton(kind, name) {
+            var btn = document.getElementById('detail-fav');
+            if (!btn) return;
+            var on = isFav(kind, name);
+            btn.textContent = on ? '★ 已收藏' : '☆ 收藏';
+            btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+            btn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-semibold transition ' + (on ? 'text-amber-300 bg-amber-950/60 hover:bg-amber-900/60' : 'text-slate-400 hover:text-amber-300 hover:bg-slate-800');
+        }
+        function addRecent(kind, name) {
+            RECENT = [{ t: kind, n: name }].concat(RECENT.filter(function (x) { return !(x.t === kind && x.n === name); })).slice(0, 12);
+            saveJSON('ww-recent', RECENT);
+        }
+        function clearRecent() { RECENT = []; saveJSON('ww-recent', RECENT); renderHome(); }
+
+        /* ---------- 回報問題：Google 表單（社長個人帳號建立，共用給社團帳號編輯）；按鈕會帶入正在看的版型、角色或分頁 ---------- */
+        var FEEDBACK_FORM = { url: 'https://docs.google.com/forms/d/e/1FAIpQLScoyp0Qph708lRQJRRY_Uw3KWe3Lr8ndnNyhiB2pI1WhNeRJQ/viewform', pageEntry: 'entry.2044167791' };
+        function feedbackLink(label) { return FEEDBACK_FORM.url + '?usp=pp_url&' + FEEDBACK_FORM.pageEntry + '=' + encodeURIComponent(label || ''); }
+        var TAB_LABELS = { home: '首頁', rules: '規則介紹', roles: '角色介紹', boards: '版型介紹', terms: '術語介紹', league: '暗月聯賽', others: '其他' };
+        function currentPageLabel() {
+            var r = parseHash(location.hash);
+            if (r.tab === 'boards' && r.name) return '版型：' + r.name;
+            if (r.tab === 'roles' && r.name) return '角色：' + canonRole(r.name);
+            if (r.tab === 'compare') return '版型比較';
+            return '網頁：' + (TAB_LABELS[currentTab] || '首頁');
+        }
+        function reportLinkHtml(label) {
+            return '<div class="pt-2 border-t border-slate-800/80 text-right"><a href="' + esc(feedbackLink(label)) + '" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 hover:text-rose-300">內容有錯或看不懂？回報問題 ↗</a></div>';
+        }
+
+        /* ---------- 最近新增：新增版型時在最前面加一筆（只寫版型名稱，新角色會自動算出） ---------- */
+        var UPDATE_LOG = [
+            { date: '2026-12-15', boards: ['禁言長老潛行者', '預女獵禁', '預女獵禁混', '自爆愚言家', '吸血鬼騎士', '殭屍魔術師', '吹笛人魔術師', '千年之戀', '狼兄狼弟超級黑市商人', '影子復仇者', '花蝴蝶潛行者', '隱狼野孩子', '動物園', '九尾妖狐', '狼外婆小紅帽', '胡夫地平線', '道士幽靈狼', '圖書館'] },
+            { date: '2026-12-07', boards: ['交換人生', '天眼祈求者', '種狼隱狼', '機械狼魔術師', '狼女孩', '迷霧裝甲'] }
+        ];
+        var NEW_DAYS = 45;   // 最新一批在幾天內顯示 NEW
+        function newRolesOf(entry) {
+            return rolesData.filter(function (r) {
+                if (!r.boards.length) return false;
+                var first = Math.min.apply(null, r.boards);
+                return entry.boards.indexOf(boardsData[first].name) !== -1;
+            }).map(function (r) { return r.name; });
+        }
+        function latestIsFresh() {
+            var e = UPDATE_LOG[0];
+            if (!e) return false;
+            var d = new Date(e.date + 'T00:00:00+08:00').getTime();
+            return !isNaN(d) && (Date.now() - d) <= NEW_DAYS * 864e5;
+        }
+        var NEW_ROLE_CACHE = null;
+        function isNewBoard(name) { return latestIsFresh() && UPDATE_LOG[0].boards.indexOf(name) !== -1; }
+        function isNewRole(name) {
+            if (!latestIsFresh()) return false;
+            if (!NEW_ROLE_CACHE) NEW_ROLE_CACHE = newRolesOf(UPDATE_LOG[0]);
+            return NEW_ROLE_CACHE.indexOf(name) !== -1;
+        }
+        function homeChip(onclick, label, extra) {
+            return '<button type="button" onclick="' + onclick + '" class="text-xs sm:text-sm px-2.5 py-1 rounded-lg bg-slate-950/50 border border-slate-800 text-slate-200 hover:border-rose-500 hover:text-white transition ' + (extra || '') + '">' + label + '</button>';
+        }
+        function renderHome() {
+            var up = document.getElementById('home-updates');
+            if (up) {
+                up.innerHTML = UPDATE_LOG.length ? '<section class="space-y-4"><div class="flex items-center gap-3"><div class="w-2 h-6 bg-emerald-500 rounded-full"></div><h2 class="text-xl sm:text-2xl font-bold text-white">最近新增</h2></div><div class="grid grid-cols-1 md:grid-cols-2 gap-4">'
+                    + UPDATE_LOG.slice(0, 2).map(function (e) {
+                        var boards = e.boards.filter(function (n) { return boardIdxByName(n) >= 0; });
+                        var roles = newRolesOf(e);
+                        return '<div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-5 space-y-3"><p class="text-sm font-bold text-emerald-300">' + esc(e.date) + '<span class="ml-2 text-xs font-normal text-slate-500">' + boards.length + ' 個版型' + (roles.length ? '、' + roles.length + ' 個新角色' : '') + '</span></p>'
+                            + '<div class="flex flex-wrap gap-1.5">' + boards.map(function (n) { return homeChip('openBoard(' + boardIdxByName(n) + ')', esc(n)); }).join('') + '</div>'
+                            + (roles.length ? '<details class="group"><summary class="cursor-pointer select-none list-none text-xs font-semibold text-slate-400 hover:text-white"><span class="group-open:hidden">看新角色 ▾</span><span class="hidden group-open:inline">收合新角色 ▴</span></summary><div class="mt-2 flex flex-wrap gap-1.5">' + roles.map(function (n) { return homeChip('openRole(' + roleIndex[n] + ')', esc(n)); }).join('') + '</div></details>' : '')
+                            + '</div>';
+                    }).join('') + '</div></section>' : '';
             }
+            var rc = document.getElementById('home-recent');
+            if (rc) {
+                var items = RECENT.filter(function (x) { return x.t === 'boards' ? boardIdxByName(x.n) >= 0 : roleIdxOf(x.n) !== undefined; });
+                rc.innerHTML = items.length ? '<section class="space-y-4"><div class="flex items-center justify-between gap-3"><div class="flex items-center gap-3"><div class="w-2 h-6 bg-slate-500 rounded-full"></div><h2 class="text-xl sm:text-2xl font-bold text-white">最近看過</h2></div><button type="button" onclick="clearRecent()" class="text-xs font-semibold text-slate-500 hover:text-white">清除紀錄</button></div><div class="flex flex-wrap gap-1.5">'
+                    + items.map(function (x) {
+                        return x.t === 'boards' ? homeChip('openBoard(' + boardIdxByName(x.n) + ')', '<span class="text-slate-500 mr-1">版型</span>' + esc(x.n)) : homeChip('openRole(' + roleIdxOf(x.n) + ')', '<span class="text-slate-500 mr-1">角色</span>' + esc(x.n));
+                    }).join('') + '</div><p class="text-xs text-slate-500">只存在這台裝置。</p></section>' : '';
+            }
+        }
+
+        /* ---------- 主題：深色 → 護眼灰 → 淺色 ---------- */
+        var THEMES = {
+            dark: { label: '深色', color: '#0b0f19', icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>' },
+            gray: { label: '護眼灰', color: '#1c1c1f', icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>' },
+            light: { label: '淺色', color: '#eef2f7', icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>' }
+        };
+        var THEME_ORDER = ['dark', 'gray', 'light'];
+        function currentTheme() { var c = document.documentElement.classList; return c.contains('theme-light') ? 'light' : c.contains('theme-gray') ? 'gray' : 'dark'; }
+        function setTheme(t, silent) {
+            if (!THEMES[t]) t = 'dark';
+            var c = document.documentElement.classList;
+            c.remove('theme-light', 'theme-gray');
+            if (t !== 'dark') c.add('theme-' + t);
+            if (!silent) { try { localStorage.setItem('ww-theme', t); } catch (e) {} }
+            var meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.setAttribute('content', THEMES[t].color);
+            var btn = document.getElementById('theme-btn');
+            if (btn) {
+                var next = THEMES[THEME_ORDER[(THEME_ORDER.indexOf(t) + 1) % THEME_ORDER.length]].label;
+                btn.innerHTML = '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">' + THEMES[t].icon + '</svg>';
+                btn.setAttribute('aria-label', '主題：' + THEMES[t].label + '，點一下換成' + next);
+                btn.title = '主題：' + THEMES[t].label + '（點一下換成' + next + '）';
+            }
+        }
+        function cycleTheme() { setTheme(THEME_ORDER[(THEME_ORDER.indexOf(currentTheme()) + 1) % THEME_ORDER.length]); }
+
+        /* ---------- 全站搜尋：角色、版型、術語一起找 ---------- */
+        var searchReturnFocus = null, searchFirst = null;
+        function openSearch() {
+            var o = document.getElementById('gsearch');
+            if (!o) return;
+            if (o.classList.contains('hidden')) searchReturnFocus = document.activeElement;
+            o.classList.remove('hidden'); o.classList.add('flex');
+            var input = document.getElementById('gsearch-input');
+            renderSearch();
+            if (input) { input.focus(); input.select(); }
+        }
+        function closeSearch() {
+            var o = document.getElementById('gsearch');
+            if (!o || o.classList.contains('hidden')) return;
+            o.classList.add('hidden'); o.classList.remove('flex');
+            if (searchReturnFocus && document.body.contains(searchReturnFocus)) { try { searchReturnFocus.focus({ preventScroll: true }); } catch (e) {} }
+            searchReturnFocus = null;
+        }
+        function rankBy(name, q) { var n = norm(name), w = norm(q).trim().split(/\s+/)[0] || ''; return n === w ? 0 : n.indexOf(w) === 0 ? 1 : n.indexOf(w) !== -1 ? 2 : 3; }
+        function searchResultBtn(onclick, title, sub, badge) {
+            return '<button type="button" onclick="' + onclick + '" class="gs-item w-full text-left flex items-start gap-3 rounded-xl px-3 py-2.5 hover:bg-slate-800/70 focus:bg-slate-800/70 focus:outline-none transition">'
+                + '<span class="min-w-0 flex-1"><span class="flex items-center gap-2"><span class="font-semibold text-white truncate">' + title + '</span>' + (badge || '') + '</span>'
+                + (sub ? '<span class="block text-xs text-slate-400 truncate mt-0.5">' + sub + '</span>' : '') + '</span></button>';
+        }
+        function renderSearch() {
+            var box = document.getElementById('gsearch-results');
+            if (!box) return;
+            var q = (document.getElementById('gsearch-input') || {}).value || '';
+            searchFirst = null;
+            if (!q.trim()) {
+                var tip = '<p class="text-sm text-slate-400 px-1">輸入角色、版型或術語，例如「守衛」「狼美人 騎士」「金水」。空格分開的每個詞都要符合。</p>';
+                var rec = RECENT.slice(0, 6).filter(function (x) { return x.t === 'boards' ? boardIdxByName(x.n) >= 0 : roleIdxOf(x.n) !== undefined; });
+                box.innerHTML = tip + (rec.length ? '<div class="space-y-1"><p class="text-xs font-bold text-slate-500 px-1">最近看過</p>' + rec.map(function (x) {
+                    return x.t === 'boards' ? searchResultBtn('closeSearch();openBoard(' + boardIdxByName(x.n) + ')', esc(x.n), '', '<span class="text-[10px] text-slate-500">版型</span>') : searchResultBtn('closeSearch();openRole(' + roleIdxOf(x.n) + ')', esc(x.n), '', '<span class="text-[10px] text-slate-500">角色</span>');
+                }).join('') + '</div>' : '');
+                return;
+            }
+            var roles = rolesData.map(function (r, i) { return i; }).filter(function (i) { return matchQ(roleSearchText(rolesData[i]), q); })
+                .sort(function (a, b) { return rankBy(rolesData[a].name, q) - rankBy(rolesData[b].name, q) || a - b; });
+            var boards = boardsData.map(function (b, i) { return i; }).filter(function (i) { return matchQ(boardSearchText(boardsData[i]), q); })
+                .sort(function (a, b) { return rankBy(boardsData[a].name, q) - rankBy(boardsData[b].name, q) || a - b; });
+            var terms = [];
+            termsData.forEach(function (sec) { (sec.items || []).forEach(function (it) { if (matchQ(it[0] + ' ' + it[1], q)) terms.push({ all: String(it[0]), name: String(it[0]).split('/')[0].trim(), def: it[1] }); }); });
+            terms.sort(function (a, b) { return rankBy(a.all, q) - rankBy(b.all, q); });
+            var LIMIT = 6, html = '';
+            var group = function (title, n, items, more) {
+                if (!n) return '';
+                return '<div class="space-y-1"><div class="flex items-center justify-between px-1"><p class="text-xs font-bold text-slate-500">' + title + '<span class="ml-1.5 font-normal">' + n + '</span></p>'
+                    + (n > LIMIT ? '<button type="button" onclick="' + more + '" class="text-xs font-semibold text-rose-400 hover:text-rose-300">查看全部 ' + n + ' 個 →</button>' : '') + '</div>' + items + '</div>';
+            };
+            html += group('角色', roles.length, roles.slice(0, LIMIT).map(function (i) {
+                var r = rolesData[i], camp = campOf(r.camp);
+                return searchResultBtn('closeSearch();openRole(' + i + ')', esc(r.name), esc(plain(r.text)).slice(0, 80), '<span class="shrink-0 px-1.5 py-px rounded ' + camp.badge + ' text-[10px] font-bold">' + camp.short + '</span>');
+            }).join(''), 'searchAll(\'roles\')');
+            html += group('版型', boards.length, boards.slice(0, LIMIT).map(function (i) {
+                var b = boardsData[i];
+                var roleNames = [];
+                CAMP_KEYS.forEach(function (k) { ((b.config || {})[k] || []).forEach(function (r) { if (['狼人', '平民'].indexOf(r[0]) === -1) roleNames.push(r[0]); }); });
+                return searchResultBtn('closeSearch();openBoard(' + i + ')', esc(b.name), esc(roleNames.join('、')), catBadges(b, 'sm'));
+            }).join(''), 'searchAll(\'boards\')');
+            html += group('術語', terms.length, terms.slice(0, LIMIT).map(function (t) {
+                return searchResultBtn('closeSearch();openTermPop(' + jsStr(t.name) + ')', esc(t.all), esc(t.def).slice(0, 80));
+            }).join(''), 'searchAll(\'terms\')');
+            box.innerHTML = html || '<p class="text-center text-sm text-slate-400 py-8">找不到符合「' + esc(q) + '」的角色、版型或術語</p>';
+            searchFirst = box.querySelector('.gs-item');
+        }
+        // 「查看全部」：帶著關鍵字到該分頁，其他篩選清空
+        function searchAll(tab) {
+            var q = (document.getElementById('gsearch-input') || {}).value || '';
+            closeSearch();
+            if (tab === 'boards') { resetBoardFilters(); setInput('board-search', q.trim()); }
+            if (tab === 'roles') { roleState.camp = 'all'; roleState.trait = 'all'; roleState.fav = false; setInput('role-search', q.trim()); }
+            if (tab === 'terms') { currentCategory = 'all'; setInput('term-search', q.trim()); }
+            go(listHash(tab));
+        }
+
+        /* ---------- 版型比較：2～4 個版型並排，標出不同的角色 ----------
+           網址：#compare?b=版型A,版型B；比較清單也存在這台裝置（ww-compare），在版型詳情按「加入比較」 */
+        var COMPARE_MAX = 4;
+        var COMPARE_COLORS = ['bg-rose-500', 'bg-sky-500', 'bg-emerald-500', 'bg-amber-500'];
+        var COMPARE = [];
+        function loadCompare() {
+            var v = loadJSON('ww-compare', []);
+            COMPARE = Array.isArray(v) ? v.filter(function (n) { return boardIdxByName(n) >= 0; }).slice(0, COMPARE_MAX) : [];
+        }
+        function saveCompare() { saveJSON('ww-compare', COMPARE); renderCompareTray(); }
+        function compareHash(list) { return '#compare' + (list.length ? '?b=' + encodeURIComponent(list.join(',')) : ''); }
+        function compareListFromParams(p) {
+            var out = [];
+            String(p.b || '').split(',').forEach(function (n) { n = n.trim(); if (n && boardIdxByName(n) >= 0 && out.indexOf(n) === -1 && out.length < COMPARE_MAX) out.push(n); });
+            return out;
+        }
+        function isComparing(name) { return COMPARE.indexOf(name) !== -1; }
+        function toggleCompare(name) {
+            var i = COMPARE.indexOf(name);
+            if (i !== -1) COMPARE.splice(i, 1);
+            else {
+                if (COMPARE.length >= COMPARE_MAX) { showToast('最多同時比較 ' + COMPARE_MAX + ' 個版型，請先移除一個'); return; }
+                COMPARE.push(name);
+            }
+            saveCompare();
+            updateCompareButton(name);
+            if (i === -1 && COMPARE.length === 1) showToast('已加入比較；再加一個版型就能開始比較');
+        }
+        function updateCompareButton(name) {
+            var btn = document.getElementById('detail-compare');
+            if (!btn) return;
+            var on = isComparing(name);
+            btn.textContent = on ? '✓ 已加入比較' : '⇄ 加入比較';
+            btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        }
+        function openCompare(list) { go(compareHash(list || COMPARE)); }
+        function clearCompare() { COMPARE = []; saveCompare(); }
+        // 比較畫面裡的加入／移除：網址和清單一起改，不新增瀏覽紀錄
+        function compareSet(list) { COMPARE = list.slice(0, COMPARE_MAX); saveCompare(); go(compareHash(COMPARE), true); }
+        function compareAdd(name) {
+            if (!name || boardIdxByName(name) < 0) return;
+            var list = compareListFromParams(parseHash(location.hash).params);
+            if (list.indexOf(name) !== -1) return;
+            if (list.length >= COMPARE_MAX) { showToast('最多同時比較 ' + COMPARE_MAX + ' 個版型'); return; }
+            compareSet(list.concat([name]));
+        }
+        function compareRemove(name) { compareSet(compareListFromParams(parseHash(location.hash).params).filter(function (n) { return n !== name; })); }
+
+        // 版型的角色組成：key＝正式角色名稱（含其他版本），值＝張數
+        function boardRoleMap(b) {
+            var m = {};
+            CAMP_KEYS.forEach(function (k) {
+                ((b.config || {})[k] || []).forEach(function (r) {
+                    var key = canonRole(r[0]) + (r[2] ? '（' + r[2] + '）' : '');
+                    m[key] = (m[key] || 0) + (r[1] || 0);
+                });
+            });
+            return m;
+        }
+        function renderCompare(list) {
+            var boards = list.map(function (n) { return boardsData[boardIdxByName(n)]; });
+            var maps = boards.map(boardRoleMap);
+            var sameEverywhere = function (key) { var c = maps[0] ? maps[0][key] : 0; return maps.length > 1 && maps.every(function (m) { return m[key] === c; }); };
+            var n = boards.length;
+            var options = boardsData.filter(function (b) { return list.indexOf(b.name) === -1; }).map(function (b) { return '<option value="' + esc(b.name) + '">' + esc(b.name) + '（' + catsOf(b).join('・') + '）</option>'; }).join('');
+            var adder = n < COMPARE_MAX ? '<label class="sr-only" for="compare-add">加入版型</label><select id="compare-add" onchange="compareAdd(this.value)" class="text-sm font-semibold pl-3 pr-8 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-200 focus:outline-none focus:ring-2 focus:ring-rose-500"><option value="">＋ 加入版型…</option>' + options + '</select>' : '<span class="text-xs text-slate-500">最多 ' + COMPARE_MAX + ' 個版型</span>';
+            var h = '<div class="flex flex-wrap items-center gap-2">' + adder + (n ? '<button type="button" onclick="compareSet([])" class="text-xs font-semibold px-3 py-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800">全部移除</button>' : '') + '</div>';
+            if (n < 2) {
+                return h + '<div class="rounded-2xl border border-dashed border-slate-700 p-8 text-center space-y-2"><p class="text-white font-bold">' + (n ? '再加入一個版型就能比較' : '選兩個以上的版型來比較') + '</p><p class="text-sm text-slate-400">用上面的選單加入，或在版型詳情按「⇄ 加入比較」。最多 ' + COMPARE_MAX + ' 個。</p>'
+                    + (n ? '<p class="text-sm text-slate-300 pt-2">目前：' + esc(list[0]) + '</p>' : '') + '</div>';
+            }
+            // 共同角色與各版型獨有的角色
+            var allKeys = [];
+            maps.forEach(function (m) { Object.keys(m).forEach(function (k) { if (allKeys.indexOf(k) === -1) allKeys.push(k); }); });
+            var common = allKeys.filter(sameEverywhere);
+            h += '<div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 text-sm leading-relaxed"><span class="font-bold text-white mr-2">相同的部分</span>'
+                + (common.length ? common.map(function (k) { return esc(k) + (maps[0][k] > 1 ? ' ×' + maps[0][k] : ''); }).join('、') : '<span class="text-slate-500">沒有完全相同的角色配置</span>')
+                + '<p class="text-xs text-slate-500 mt-2">下方以<span class="mx-1 px-1.5 rounded border border-amber-500/70 text-amber-300">框線</span>標出不是每個版型都有、或張數不同的角色。</p></div>';
+
+            var grid = function (cells) {
+                return '<div class="grid gap-3" style="grid-template-columns: repeat(' + n + ', minmax(9.75rem, 1fr))">' + cells.join('') + '</div>';
+            };
+            var section = function (title, cells) {
+                return '<section class="space-y-2"><h3 class="text-sm font-bold text-slate-300 flex items-center gap-2"><span class="w-1.5 h-4 bg-rose-600 rounded-full"></span>' + title + '</h3>' + grid(cells) + '</section>';
+            };
+            var cell = function (inner) { return '<div class="rounded-xl border border-slate-800 bg-slate-900/50 p-3 text-sm min-w-0">' + inner + '</div>'; };
+
+            var rows = [];
+            rows.push(grid(boards.map(function (b, i) {
+                var bi = boardIdxByName(b.name);
+                return '<div class="rounded-xl border border-slate-700 bg-slate-900 p-3 space-y-2 min-w-0">'
+                    + '<div class="flex items-start justify-between gap-2"><button type="button" onclick="openBoard(' + bi + ')" class="text-left font-bold text-white hover:text-rose-300 flex items-center gap-2 min-w-0"><span class="w-2.5 h-2.5 rounded-full shrink-0 ' + COMPARE_COLORS[i] + '"></span><span class="truncate">' + esc(b.name) + '</span></button>'
+                    + '<button type="button" onclick="compareRemove(' + jsStr(b.name) + ')" aria-label="從比較中移除' + esc(b.name) + '" class="shrink-0 w-7 h-7 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">✕</button></div>'
+                    + '<div class="flex flex-wrap items-center gap-1.5">' + catBadges(b, 'sm') + '<span class="text-xs text-slate-400">' + boardPlayers(b) + ' 人局</span></div>'
+                    + '<div class="flex flex-wrap gap-1.5 pt-1"><button type="button" onclick="openBoard(' + bi + ')" class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-800 text-slate-300 hover:text-white">詳情</button><button type="button" onclick="openBoardSheet(' + bi + ')" class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-800 text-slate-300 hover:text-white">法官小抄</button></div>'
+                    + '</div>';
+            })));
+            rows.push(section('不同的角色', boards.map(function (b, i) {
+                var diff = Object.keys(maps[i]).filter(function (k) { return !sameEverywhere(k); });
+                return cell(diff.length ? '<div class="flex flex-wrap gap-1.5">' + diff.map(function (k) { return '<span class="px-2 py-0.5 rounded-md border border-amber-500/70 text-amber-200 text-xs">' + esc(k) + (maps[i][k] > 1 ? ' ×' + maps[i][k] : '') + '</span>'; }).join('') + '</div>' : '<span class="text-slate-500 text-xs">無</span>');
+            })));
+            CAMPS.forEach(function (camp) {
+                if (!boards.some(function (b) { return ((b.config || {})[camp.key] || []).length; })) return;
+                rows.push(section(camp.full, boards.map(function (b) {
+                    var list = (b.config || {})[camp.key] || [];
+                    if (!list.length) return cell('<span class="text-slate-500 text-xs">無</span>');
+                    return cell('<div class="flex flex-wrap gap-1.5">' + list.map(function (r) {
+                        var key = canonRole(r[0]) + (r[2] ? '（' + r[2] + '）' : '');
+                        var idx = roleIdxOf(r[0]);
+                        var diff = !sameEverywhere(key);
+                        var label = esc(r[0]) + (r[2] ? '<span class="text-[10px] opacity-70">（' + esc(r[2]) + '）</span>' : '') + (r[1] > 1 ? ' ×' + r[1] : '');
+                        var cls = 'text-xs px-2 py-0.5 rounded-md border transition ' + (diff ? 'border-amber-500/70 text-amber-200 bg-amber-950/30 hover:bg-amber-900/40' : 'border-slate-700 text-slate-300 bg-slate-950/40 hover:text-white');
+                        return idx === undefined ? '<span class="' + cls + '">' + label + '</span>' : '<button type="button" onclick="openRole(' + idx + ')" class="' + cls + '">' + label + '</button>';
+                    }).join('') + '</div>');
+                })));
+            });
+            rows.push(section('夜間順序', boards.map(function (b) {
+                if (!b.night || !b.night.length) return cell('<span class="text-slate-500 text-xs">無</span>');
+                return cell(b.night.map(function (nt) {
+                    return '<p class="text-xs font-bold text-slate-400 mt-1 first:mt-0">' + esc(nt.label || '每晚') + '</p><ol class="list-decimal pl-5 text-slate-300 text-xs leading-6">' + (nt.steps || []).map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>';
+                }).join(''));
+            })));
+            rows.push(section('注意事項', boards.map(function (b) {
+                var ns = b.notices || [];
+                return cell(ns.length ? '<ul class="list-disc pl-4 space-y-1 text-xs text-slate-300 leading-relaxed">' + ns.map(function (x) { return '<li>' + esc(noteText(x).replace(/\*\*/g, '')) + '</li>'; }).join('') + '</ul>' : '<span class="text-slate-500 text-xs">無</span>');
+            })));
+            rows.push(section('本版型的角色互動', boards.map(function (b) {
+                var items = [];
+                rolesData.forEach(function (r) {
+                    if (!boardHasRole(b, r.name, true)) return;
+                    (r.special || []).forEach(function (s) { if (withSatisfied(b, s.with)) items.push('<li><span class="font-semibold text-slate-200">' + esc(r.name) + '</span>：' + esc(String(s.text).replace(/\*\*/g, '')) + '</li>'); });
+                });
+                return cell(items.length ? '<details class="group"><summary class="cursor-pointer select-none list-none text-xs font-semibold text-rose-300 hover:text-rose-200">' + items.length + ' 條 <span class="group-open:hidden">展開 ▾</span><span class="hidden group-open:inline">收合 ▴</span></summary><ul class="mt-2 list-disc pl-4 space-y-1 text-xs text-slate-300 leading-relaxed">' + items.join('') + '</ul></details>' : '<span class="text-slate-500 text-xs">無</span>');
+            })));
+            return h + '<div class="overflow-x-auto overscroll-x-contain -mx-4 px-4 sm:mx-0 sm:px-0 pb-2"><div class="space-y-5 min-w-max sm:min-w-0">' + rows.join('') + '</div></div>';
+        }
+        function showCompare(list) {
+            var v = document.getElementById('compare-view'), body = document.getElementById('compare-body');
+            if (!v || !body) return;
+            COMPARE = list.slice(); saveCompare();
+            body.innerHTML = renderCompare(list);
+            var first = v.classList.contains('hidden');
+            v.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            if (first) { v.scrollTop = 0; var c = document.getElementById('compare-close'); if (c) c.focus(); }
+            renderCompareTray();
+        }
+        function hideCompare() {
+            var v = document.getElementById('compare-view');
+            if (!v || v.classList.contains('hidden')) return;
+            v.classList.add('hidden');
+            var m = document.getElementById('detail-modal');
+            if (!m || m.classList.contains('hidden')) document.body.style.overflow = '';
+            renderCompareTray();
+        }
+        // 畫面底部的比較清單（有加入版型、而且沒開任何視窗時才出現）
+        function renderCompareTray() {
+            var t = document.getElementById('compare-tray');
+            if (!t) return;
+            var r = parseHash(location.hash);
+            var show = COMPARE.length > 0 && !isDetailRoute(r);
+            t.classList.toggle('hidden', !show);
+            document.body.style.paddingBottom = show ? '5.5rem' : '';
+            if (!show) return;
+            t.innerHTML = '<div class="max-w-4xl mx-auto flex items-center gap-2 rounded-2xl border border-slate-700 bg-panel/95 backdrop-blur shadow-2xl p-2 pl-4">'
+                + '<span class="text-xs font-bold text-slate-400 shrink-0">比較</span>'
+                + '<div class="flex gap-1.5 overflow-x-auto no-scrollbar min-w-0 flex-1">' + COMPARE.map(function (n, i) {
+                    return '<span class="inline-flex items-center gap-1.5 shrink-0 text-xs pl-2 pr-1 py-1 rounded-lg bg-slate-800 text-slate-200"><span class="w-2 h-2 rounded-full ' + COMPARE_COLORS[i] + '"></span>' + esc(n) + '<button type="button" onclick="toggleCompare(' + jsStr(n) + ')" aria-label="移除' + esc(n) + '" class="w-5 h-5 rounded text-slate-400 hover:text-white hover:bg-slate-700">✕</button></span>';
+                }).join('') + '</div>'
+                + '<button type="button" onclick="clearCompare()" class="shrink-0 text-xs font-semibold px-2.5 py-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">清空</button>'
+                + '<button type="button" onclick="openCompare()" ' + (COMPARE.length < 2 ? 'disabled ' : '') + 'class="shrink-0 text-xs font-bold px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white disabled:opacity-40 disabled:hover:bg-rose-600">開始比較</button>'
+                + '</div>';
+        }
+        var toastTimer = null;
+        function showToast(msg) {
+            var t = document.getElementById('toast');
+            if (!t) return;
+            t.textContent = msg;
+            t.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(function () { t.classList.add('hidden'); }, 2600);
+        }
+
+        /* ---------- 法官小抄：一頁看完配置、夜間順序、注意事項、技能與互動，可列印或存 PDF ---------- */
+        function sheetText(s) { return esc(String(s || '').replace(/\*\*/g, '')); }
+        function renderSheet(i) {
+            var b = boardsData[i];
+            var h = '<header class="sheet-head"><h1>' + esc(b.name) + '</h1><p class="meta">' + catsOf(b).concat(boardSeasons(b)).map(esc).join('・') + '　' + boardPlayers(b) + ' 人局</p></header>';
+            h += '<h2>配置</h2><table>' + CAMPS.map(function (camp) {
+                var list = (b.config || {})[camp.key] || [];
+                if (!list.length) return '';
+                return '<tr><th>' + camp.full + '</th><td>' + list.map(function (r) { return esc(r[0]) + (r[2] ? '（' + esc(r[2]) + '）' : '') + (r[1] > 1 ? ' ×' + r[1] : ''); }).join('、') + '</td></tr>';
+            }).join('') + '</table>';
+            if (b.night && b.night.length) {
+                h += '<h2>夜間順序</h2><div class="night">' + b.night.map(function (n) {
+                    return '<div><p class="sk">' + esc(n.label || '每晚') + '</p><ol>' + (n.steps || []).map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol></div>';
+                }).join('') + '</div>';
+            }
+            var noteLi = function (n) { return '<li>' + (n && typeof n === 'object' ? sheetText(n.t) + (n.sub && n.sub.length ? '<ul>' + n.sub.map(function (x) { return '<li>' + sheetText(x) + '</li>'; }).join('') + '</ul>' : '') : sheetText(n)) + '</li>'; };
+            if (b.notices && b.notices.length) h += '<h2>注意事項</h2><ul>' + b.notices.map(noteLi).join('') + '</ul>';
+            var seen = {}, roleHtml = '';
+            CAMP_KEYS.forEach(function (k) {
+                ((b.config || {})[k] || []).forEach(function (cfg) {
+                    var name = canonRole(cfg[0]);
+                    if (seen[name + (cfg[2] || '')] || name === '平民') return;
+                    seen[name + (cfg[2] || '')] = 1;
+                    var idx = roleIdxOf(name); if (idx === undefined) return;
+                    var r = rolesData[idx], text = r.text, notes = r.notes || [];
+                    if (cfg[2]) { var v = (r.versions || []).filter(function (x) { return x.label === cfg[2]; })[0]; if (v) { text = v.text; notes = v.notes || []; } }
+                    var sk = parseSkills(text);
+                    roleHtml += '<div class="role"><p><b>' + esc(cfg[0]) + (cfg[2] ? '（' + esc(cfg[2]) + '）' : '') + '</b>' + (sk.intro ? '：' + sheetText(sk.intro) : '') + '</p>'
+                        + sk.parts.map(function (p) { return '<p class="skill"><span class="sk">【' + esc(p.type) + '：' + esc(p.name) + '】</span>' + sheetText(p.text) + '</p>'; }).join('')
+                        + (notes.length ? '<ul>' + notes.map(noteLi).join('') + '</ul>' : '') + '</div>';
+                });
+            });
+            if (roleHtml) h += '<h2>角色技能</h2>' + roleHtml;
+            var bSpecial = [];
+            rolesData.forEach(function (r) {
+                if (!boardHasRole(b, r.name, true)) return;
+                (r.special || []).forEach(function (s) { if (withSatisfied(b, s.with)) bSpecial.push('<li><b>' + esc(r.name) + '</b>：' + sheetText(s.text) + '</li>'); });
+            });
+            if (bSpecial.length) h += '<h2>本版型的角色互動</h2><ul>' + bSpecial.join('') + '</ul>';
+            h += '<p class="foot">師大狼人殺社內手冊・' + esc(location.href.split('#')[0]) + '</p>';
+            return h;
+        }
+        function showSheet(i) {
+            var v = document.getElementById('sheet-view'), body = document.getElementById('sheet-body');
+            if (!v || !body) return;
+            body.innerHTML = renderSheet(i);
+            v.classList.remove('hidden');
+            v.scrollTop = 0;
+            document.body.style.overflow = 'hidden';
+            var btn = v.querySelector('.sheet-bar button'); if (btn) btn.focus();
+        }
+        function hideSheet() {
+            var v = document.getElementById('sheet-view');
+            if (!v || v.classList.contains('hidden')) return;
+            v.classList.add('hidden');
+            var m = document.getElementById('detail-modal');
+            if (!m || m.classList.contains('hidden')) document.body.style.overflow = '';
+        }
+
+        /* ---------- 聯賽：點進分頁才載入（電腦版），平常不會連到聯賽資料庫 ---------- */
+        function loadLeague() {
+            var f = document.getElementById('league-iframe');
+            if (!f || f.getAttribute('src') || window.innerWidth < 768) return;
+            f.setAttribute('src', f.getAttribute('data-src') || 'league.html');
+        }
+        window.addEventListener('resize', function () { if (currentTab === 'league') loadLeague(); });
+
+        /* ---------- 載入時自我檢查：有問題只在 console 警告，畫面照常顯示 ---------- */
+        function selfCheck() {
+            var n = 0;
+            var warn = function (m) { n++; try { console.warn('[手冊自我檢查] ' + m); } catch (e) {} };
+            try {
+                var names = {};
+                boardsData.forEach(function (b) {
+                    if (names[b.name]) warn('版型名稱重複：「' + b.name + '」');
+                    names[b.name] = 1;
+                    var raw = Array.isArray(b.category) ? b.category : (b.category ? [b.category] : []);
+                    raw.forEach(function (c) { if (BOARD_CATEGORIES.indexOf(c) <= 0) warn('版型「' + b.name + '」的分類「' + c + '」不在分類清單（BOARD_CATEGORIES），已略過'); });
+                    Object.keys(b.config || {}).forEach(function (k) { if (CAMP_KEYS.indexOf(k) === -1) warn('版型「' + b.name + '」的陣營「' + k + '」不認得，已略過'); });
+                    CAMP_KEYS.forEach(function (k) {
+                        ((b.config || {})[k] || []).forEach(function (r) { if (!r || !r[0] || typeof r[1] !== 'number') warn('版型「' + b.name + '」的配置格式不正確：' + JSON.stringify(r)); });
+                    });
+                    (b.skills || []).forEach(function (s) { if (roleIdxOf(s.role) === undefined) warn('版型「' + b.name + '」的技能說明寫了不存在的角色「' + s.role + '」'); });
+                    (b.related || []).forEach(function (x) { if (roleIdxOf(x) === undefined) warn('版型「' + b.name + '」的相關角色「' + x + '」不存在'); });
+                });
+                SPECIAL_RULES.forEach(function (s) {
+                    if (roleIdxOf(s.role) === undefined) warn('互動判定的角色「' + s.role + '」不存在');
+                    withNames(s.with).forEach(function (x) { if (roleIdxOf(x) === undefined) warn('「' + s.role + '」的互動對象「' + x + '」不存在'); });
+                });
+                Object.keys(ROLE_ALIASES).forEach(function (k) { if (roleIndex[k] === undefined) warn('別名清單的角色「' + k + '」不存在'); });
+                Object.keys(ROLE_VERSIONS).forEach(function (k) { if (roleIndex[k] === undefined) warn('其他版本的角色「' + k + '」不存在'); });
+                LEAGUE_SEASONS.forEach(function (s) { (s.boards || []).forEach(function (x) { if (boardIdxByName(x) < 0) warn(s.name + '的版型「' + x + '」不存在'); }); });
+                UPDATE_LOG.forEach(function (e) { (e.boards || []).forEach(function (x) { if (boardIdxByName(x) < 0) warn('最近新增（' + e.date + '）的版型「' + x + '」不存在'); }); });
+                document.querySelectorAll('.rule-terms').forEach(function (box) {
+                    (box.getAttribute('data-terms') || '').split(',').forEach(function (k) { if (k.trim() && !findTerm(k)) warn('規則頁的相關術語「' + k.trim() + '」在術語表找不到'); });
+                });
+            } catch (e) { warn('自我檢查中斷：' + e.message); }
+            return n;
+        }
+
+        /* ---------- 鍵盤 ---------- */
+        // 收起來的 <details> 裡的按鈕按 Tab 到不了，不算在內
+        function inClosedDetails(x) {
+            var d = x.parentElement ? x.parentElement.closest('details') : null;
+            while (d) {
+                if (!d.open) { var sm = d.querySelector(':scope > summary'); if (!(sm && sm.contains(x))) return true; }
+                d = d.parentElement ? d.parentElement.closest('details') : null;
+            }
+            return false;
+        }
+        function openLayer() {
+            var ids = ['term-pop', 'gsearch', 'sheet-view', 'detail-modal', 'compare-view'];
+            for (var i = 0; i < ids.length; i++) { var el = document.getElementById(ids[i]); if (el && !el.classList.contains('hidden')) return el; }
+            return null;
+        }
+        document.addEventListener('keydown', function (e) {
+            var layer = openLayer();
+            if (e.key === 'Escape') {
+                if (!layer) { var menu = document.getElementById('mobile-menu'); if (menu && !menu.classList.contains('hidden')) toggleMobileMenu(); return; }
+                if (layer.id === 'term-pop') closeTermPop();
+                else if (layer.id === 'gsearch') closeSearch();
+                else if (layer.id === 'sheet-view') history.back();
+                else closeDetail();
+                return;
+            }
+            // 視窗開著時，Tab 只在視窗裡面移動
+            if (e.key === 'Tab' && layer) {
+                var f = Array.prototype.filter.call(layer.querySelectorAll('button, a[href], input, select, textarea, summary, [tabindex]:not([tabindex="-1"])'), function (x) { return !x.disabled && x.getClientRects().length > 0 && !inClosedDetails(x); });
+                if (!f.length) return;
+                var first = f[0], last = f[f.length - 1];
+                if (!layer.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+                else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+                else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+                return;
+            }
+            var typing = /^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || '') || (e.target && e.target.isContentEditable);
+            if (!layer && !typing && (e.key === '/' || ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')))) { e.preventDefault(); openSearch(); return; }
+            if (layer && layer.id === 'gsearch' && e.key === 'Enter' && e.target && e.target.id === 'gsearch-input' && searchFirst) { e.preventDefault(); searchFirst.click(); return; }
+            // 可點擊的卡片支援 Enter／空白鍵
+            var el = e.target;
+            if ((e.key === 'Enter' || e.key === ' ') && el && el.getAttribute && el.getAttribute('role') === 'button' && el.tagName !== 'BUTTON') { e.preventDefault(); el.click(); }
+        });
+        // 手機選單：點選單外面就關閉
+        document.addEventListener('click', function (e) {
+            var menu = document.getElementById('mobile-menu'), btn = document.getElementById('mobile-menu-btn');
+            if (!menu || menu.classList.contains('hidden')) return;
+            if (menu.contains(e.target) || (btn && btn.contains(e.target))) return;
+            toggleMobileMenu();
         });
 
         window.addEventListener('DOMContentLoaded', function () {
             buildRoles();
-            renderBoards();
-            renderRoles();
+            buildTermIndex();
+            loadPrefs();
+            loadCompare();
+            setTheme(currentTheme(), true);
             renderRuleTerms();
-            if (typeof INITIAL_HASH === 'string') openFromHash(INITIAL_HASH);
+            selfCheck();
             document.querySelectorAll('[data-stat]').forEach(function (el) {
                 var k = el.getAttribute('data-stat');
                 el.textContent = k === 'boards' ? boardsData.length : k === 'roles' ? rolesData.length : termsData.reduce(function (a, s) { return a + (s.items || []).length; }, 0);
             });
-        });
-        // 鍵盤：可點擊的卡片支援 Enter／空白鍵
-        document.addEventListener('keydown', function (e) {
-            var el = e.target;
-            if ((e.key === 'Enter' || e.key === ' ') && el && el.getAttribute && el.getAttribute('role') === 'button' && el.tagName !== 'BUTTON') { e.preventDefault(); el.click(); }
+            var fu = document.getElementById('footer-updated');
+            if (fu && UPDATE_LOG[0]) fu.textContent = ' · 版型更新：' + UPDATE_LOG[0].date;
+            initRoute();
+            // 離線可用：只在正式網站（https）註冊
+            if ('serviceWorker' in navigator && location.protocol === 'https:') {
+                window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js').catch(function () {}); });
+            }
         });
     </script>
 </body>
