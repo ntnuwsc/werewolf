@@ -1080,6 +1080,7 @@ async function connectFirebase(input, options = {}) {
     }
   }
 
+  const isFreshAccount = (account) => Math.abs(Date.parse(account?.metadata?.lastSignInTime) - Date.parse(account?.metadata?.creationTime)) < 5000;
   const googleProvider = () => { const provider = new authSdk.GoogleAuthProvider(); provider.setCustomParameters({ prompt: 'select_account' }); return provider; };
 
   return {
@@ -1175,7 +1176,8 @@ async function connectFirebase(input, options = {}) {
     async discardNewAccount() {
       ensureOpen();
       const current = auth.currentUser;
-      if (!current || canEdit || isMember || current.providerData.some((p) => p.providerId === 'password')) throw fail('not-allowed', '這個帳號不能移除。');
+      // 一定要是剛建立的帳號才能刪。舊帳號直接按 Google 時密碼會消失，看起來也只有 Google，但不能刪。
+      if (!current || canEdit || isMember || !isFreshAccount(current) || current.providerData.some((p) => p.providerId === 'password')) throw fail('not-allowed', '這個帳號不能移除。');
       try {
         if (claim) await dbSdk.runTransaction(db, async (transaction) => { transaction.delete(claimRef(current.uid)); });
         await authSdk.deleteUser(current);
@@ -1427,9 +1429,11 @@ function accessPanel(){
  if(!accessReady)return box('正在確認資格…','<p>請稍候。</p>');
  if(claim)return box('申請已送出，等待審核',`<p>你填的名字：<b>${esc(claim.name)}</b><br>管理者同意後，這個畫面會自動換成完整的聯賽。</p><div class="actions">${button('撤回申請','claim-withdraw')}</div>`);
  if(!hasProvider('google.com'))return box('這個帳號還沒有綁定玩家',`<p>請先連結 Google，再送出申請。連結後可以直接用 Google 登入。</p><div class="actions">${button('連結 Google','google-link',true)}</div>`);
- return box('申請加入聯賽',`<p>填你在社團用的名字，管理者確認後就會開通。以前打過聯賽的人，成績會接續。</p><p class="note">現在登入的是 ${esc(cloudUser.email||'')}。建議用自己的 Google 帳號，不要用學校信箱，畢業後學校帳號可能會停用。</p><form id="claim-form"><div class="field"><label for="claim-name">你的名字</label><input id="claim-name" maxlength="40" required autocomplete="off" placeholder="名字，可以加暱稱" value="${esc(claimDraft)}"></div><button class="btn primary" type="submit">送出申請</button><div class="form-error" id="claim-error" role="alert"></div></form>${hasProvider('password')?'':`<div class="note-block note">以前用 Email 登入過聯賽？不用重新申請，改成連結原本的帳號就好。<br><button type="button" class="text-button" data-action="switch-email">我以前用 Email 登入過 ↗</button></div>`}<button type="button" class="text-button" data-action="privacy">申請會存哪些資料？看隱私權說明</button>`);
+ return box('申請加入聯賽',`<p>填你在社團用的名字，管理者確認後就會開通。以前打過聯賽的人，成績會接續。</p><p class="note">現在登入的是 ${esc(cloudUser.email||'')}。建議用自己的 Google 帳號，不要用學校信箱，畢業後學校帳號可能會停用。</p><form id="claim-form"><div class="field"><label for="claim-name">你的名字</label><input id="claim-name" maxlength="40" required autocomplete="off" placeholder="名字，可以加暱稱" value="${esc(claimDraft)}"></div><button class="btn primary" type="submit">送出申請</button><div class="form-error" id="claim-error" role="alert"></div></form>${hasProvider('password')||!isFreshLogin()?'':`<div class="note-block note">以前用 Email 登入過聯賽？不用重新申請，改成連結原本的帳號就好。<br><button type="button" class="text-button" data-action="switch-email">我以前用 Email 登入過 ↗</button></div>`}<button type="button" class="text-button" data-action="privacy">申請會存哪些資料？看隱私權說明</button>`);
 }
 let claimDraft='';
+// 這個帳號是不是剛剛第一次登入才建立的（建立時間和最近登入時間相同）
+const isFreshLogin=()=>Math.abs(Date.parse(cloudUser?.metadata?.lastSignInTime)-Date.parse(cloudUser?.metadata?.creationTime))<5000;
 function renderVisitor(){
  const s=summary,rate=(n,t)=>t?Math.round(n/t*100)+'%':'—';
  const body=!s?`<section class="panel empty">${summaryState==='loading'?'正在載入公開摘要…':summaryState==='error'?'目前連不上聯賽資料，請稍後再試。':'公開摘要還沒產生。'}</section>`:
