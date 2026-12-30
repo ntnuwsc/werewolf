@@ -676,7 +676,7 @@ function serializeLeague(data) {
 
 function firebaseError(error) {
   if (error?.code && !error.code.startsWith('auth/') && !error.code.startsWith('firestore/')) {
-    if (['conflict', 'data/invalid', 'data/too-large', 'not-initialized', 'already-exists', 'not-admin', 'disconnected'].includes(error.code)) return error;
+    if (['conflict', 'data/invalid', 'data/too-large', 'not-initialized', 'already-exists', 'not-admin', 'disconnected', 'not-allowed'].includes(error.code)) return error;
   }
   const code = error?.code || 'firebase/unknown';
   const messages = {
@@ -694,7 +694,7 @@ function firebaseError(error) {
     'auth/web-storage-unsupported': '這個瀏覽器不支援登入，請改用 Chrome 或 Safari 開啟。',
     'auth/operation-not-supported-in-this-environment': '這個瀏覽器不支援 Google 登入，請改用 Chrome 或 Safari 開啟。',
     'auth/account-exists-with-different-credential': '這個信箱已經有 Email 帳號。請先用 Email 登入，再到「帳號」按「連結 Google」。',
-    'auth/credential-already-in-use': '這個 Google 帳號已經單獨登入過聯賽。請先登出，改用 Google 登入，再按「我以前用 Email 登入過」。',
+    'auth/credential-already-in-use': '這個 Google 帳號已經單獨登入過聯賽。請先登出，直接用 Google 登入，再填名字送出申請，管理者會幫你接回原本的成績。',
     'auth/provider-already-linked': '這個帳號已經連結過 Google。',
     'auth/missing-password': '請輸入密碼。',
     'auth/requires-recent-login': '為了安全，請先登出再重新登入，然後立刻更改密碼。',
@@ -1179,6 +1179,11 @@ async function connectFirebase(input, options = {}) {
       // 一定要是剛建立的帳號才能刪。舊帳號直接按 Google 時密碼會消失，看起來也只有 Google，但不能刪。
       if (!current || canEdit || isMember || !isFreshAccount(current) || current.providerData.some((p) => p.providerId === 'password')) throw fail('not-allowed', '這個帳號不能移除。');
       try {
+        // 測試版和正式聯賽共用帳號：在任何一邊已經核准的帳號都不能刪。
+        for (const id of new Set(['darkmoon', 'darkmoon-test', leagueId])) {
+          const approved = await dbSdk.runTransaction(db, async (transaction) => (await transaction.get(dbSdk.doc(db, 'leagues', id, 'members', current.uid))).exists());
+          if (approved) throw fail('not-allowed', '這個帳號已經在聯賽使用中，不能移除。請直接送出申請。');
+        }
         if (claim) await dbSdk.runTransaction(db, async (transaction) => { transaction.delete(claimRef(current.uid)); });
         await authSdk.deleteUser(current);
       } catch (error) { throw firebaseError(error); }
@@ -1407,7 +1412,9 @@ document.addEventListener('compositionend',event=>{
  render();const again=find&&$(find);if(again&&again!==box){again.focus();again.setSelectionRange?.(pos,pos);}
 });
 function render(){
- if(composing){renderLater=true;return;}
+ // 組字中的輸入框還在畫面上才延後，避免組字被中斷後畫面不再更新
+ if(composing&&document.activeElement?.matches?.('input,textarea')){renderLater=true;return;}
+ composing=false;
 
  if(!allowedRoutes(roleState()).includes(route))route='overview';
  const nav=Object.entries(labels).filter(([key])=>allowedRoutes(roleState()).includes(key)).map(([key,label])=>`<button class="nav-btn ${route===key?'active':''}" data-route="${key}" ${route===key?'aria-current="page"':''}>${icon(key)}${label}${key==='requests'&&claims.length?` <b class="num">${claims.length}</b>`:''}</button>`).join('');
