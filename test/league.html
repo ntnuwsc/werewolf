@@ -147,6 +147,7 @@ tr.is-me td{background:var(--c-302b40)}
 .vote-candidate:has(input:checked){color:var(--accent)}
 .more-list{display:grid;gap:4px}.more-list button{display:flex;align-items:center;gap:14px;min-height:52px;padding:0 14px;border-radius:8px;background:transparent;color:var(--text);font-size:15px;text-align:left}.more-list button.active{background:var(--c-55252d);color:var(--c-ffd6cd)}.more-list b{margin-left:auto;color:var(--accent)}
 #match-form fieldset{min-width:0}
+.changelog section+section{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}.changelog h3{font-size:16px;margin:0 0 4px}.changelog h4{margin:14px 0 4px;font-size:13px;color:var(--accent)}.changelog ul{margin:0;padding-left:20px;font-size:14px;line-height:1.75}.footer .text-button{font-size:inherit}
 @media(max-width:800px){
  :root{--tabbar:calc(60px + env(safe-area-inset-bottom))}
  .sidebar{display:none}
@@ -1352,7 +1353,7 @@ const accessModule=(()=>{
 const VISITOR_ROUTES = ['overview', 'rules'];
 const PARTICIPANT_ROUTES = ['overview', 'rank', 'me', 'voting', 'rules'];
 const MANAGER_ROUTES = ['overview', 'rank', 'me', 'voting', 'matches', 'players', 'requests', 'rules', 'trial', 'settings'];
-const ACCOUNT_ACTIONS = ['theme', 'more', 'privacy', 'google-login', 'google-link', 'claim-withdraw', 'switch-email', 'account', 'logout', 'close-dialog', 'cast-vote', 'cast-god-vote', 'reset-password', 'player-detail'];
+const ACCOUNT_ACTIONS = ['changelog', 'theme', 'more', 'privacy', 'google-login', 'google-link', 'claim-withdraw', 'switch-email', 'account', 'logout', 'close-dialog', 'cast-vote', 'cast-god-vote', 'reset-password', 'player-detail'];
 const MANAGEMENT_ACTIONS = ['trial-preset', 'trial-file', 'trial-clear', 'admin-add', 'admin-remove', 'claim-new', 'claim-guest', 'claim-bind', 'claim-reject', 'open-voting','close-voting','reset-match','new-match', 'edit-match', 'delete-match', 'new-player', 'edit-player', 'delete-player', 'fill-votes', 'provision', 'send-reset', 'matrix', 'export', 'csv', 'import', 'disconnect', 'initialize', 'download-rules', 'setup-guide', 'configured-html'];
 
 function canManage(state) {
@@ -1668,6 +1669,59 @@ function myRankCard(rows){
  const text=p.eligible?(above?`比前一名少 ${fmt(above.officialAverage-p.officialAverage)} 分`:'目前第一名'):p.member?`再打 ${Math.max(0,data.rules.minimumGames-p.games)} 場可列入排名`:'非社員不列入獎品排名';
  return `<button type="button" class="my-rank" data-route="me"><span class="my-rank-no num">${p.rank?'第 '+p.rank+' 名':'未列入'}</span><span class="my-rank-text"><b>你的成績</b><small>${p.games} 場 · ${text}</small></span><strong class="num">${p.eligible?fmt(p.officialAverage):'—'}</strong></button>`;
 }
+// 更新日誌的唯一資料來源。每次更新在最前面加一筆；專案文件「暗月聯賽更新日誌」也由這裡產生。
+const CHANGELOG=[
+ {version:'2.1',date:'2026-12-31',title:'手機版、三種主題、版型讀手冊',
+  added:[
+   '手機版：主選單固定在畫面底部，管理者少用的頁面收進「更多」',
+   '三種主題：深色、護眼灰、淺色，按右上角切換',
+   '總覽和排名會顯示自己的名次、分數，和前一名差幾分',
+   '「我的數據」多了各身分表現和名次變化，只顯示在自己的頁面',
+   '總覽多了各版型勝負；點版型或角色可以打開社團手冊',
+   '管理者可以用「計分試算」改數字看排名怎麼變，不會存檔，也不影響正式排名',
+   '更新日誌'],
+  changed:[
+   '選版型改成直接讀社團手冊，可以搜尋；以前的紀錄照樣認得',
+   '結束投票後，票數自動算進成績，不用再手動帶入',
+   '手機排名直接看得到有效平均，我的數據改成一場一張卡',
+   '手機投票的確認鈕固定在下方，會顯示已選幾位',
+   '計分規則頁會依當屆的規則自動更新'],
+  fixed:[
+   '手機編輯對局時，右半邊會被切掉',
+   '重新整理會跳回首頁，上一頁沒有作用；現在也可以把某一頁的網址傳給別人']},
+ {version:'2.0',date:'2026-12-31',title:'改用 Google 登入，只開放給核准的玩家',
+  added:[
+   '用 Google 登入；以前用 Email 的人可以連結 Google，還是原本的帳號',
+   '新玩家登入後填名字申請，由管理者審核，可以分成社員和同意的非社員',
+   '社長可以在網頁上加入或移除管理者',
+   '隱私權說明'],
+  changed:[
+   '完整排名和成績只有核准的玩家看得到，其他人只看公開摘要，名字用代號顯示',
+   'MVP 只有該場的場上玩家和上帝可以投',
+   '取消自行註冊'],
+  fixed:['搜尋玩家時，注音打到一半會被打亂']},
+ {version:'1.3',date:'2026-12-30',title:'隱藏玩家名字',
+  changed:['沒登入或還沒綁定玩家的人，看不到完整名字']},
+ {version:'1.2',date:'2026-11-18',title:'版型配置、上帝票、投票明細',
+  added:[
+   '登記對局時依版型列出角色和人數，選錯會提醒',
+   '記錄本場上帝，上帝可以投 1～3 票',
+   '投票時不能投自己，管理者可以看投票明細和還沒投票的人',
+   '重設對局',
+   '選玩家時可以輸入名字搜尋']},
+ {version:'1.1',date:'2026-11-16',title:'我的數據、玩家帳號',
+  added:[
+   '「我的數據」：看自己每一場的成績和統計',
+   '管理者可以替玩家預先建立帳號，也可以寄送重設密碼信',
+   'MVP 每人可以投 1～3 位，票數可以帶入成績'],
+  changed:['密碼連續輸入錯誤時，要等一段時間才能再試']},
+ {version:'1.0',date:'2026-11-15',title:'第一版',
+  added:['賽季總覽、積分排名、對局紀錄、玩家名單、計分規則、MVP 投票，資料存在雲端']}
+];
+const CHANGE_GROUPS=[['added','新增'],['changed','修改'],['fixed','修正']];
+function showChangelog(){
+ openDialog(dialogHeader('更新日誌')+`<div class="dialog-body changelog">${CHANGELOG.map((u,i)=>`<section><h3>${u.version}　${esc(u.title)}${i===0&&PRESET_LEAGUE==='darkmoon-test'?' '+badge('測試中','wolf'):''}</h3><p class="note">${u.date}</p>${CHANGE_GROUPS.filter(([k])=>u[k]).map(([k,label])=>`<h4>${label}</h4><ul>${u[k].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')}</section>`).join('')}</div>`,'detail');
+}
 function render(){
  // 組字中的輸入框還在畫面上才延後，避免組字被中斷後畫面不再更新
  if(composing&&document.activeElement?.matches?.('input,textarea')){renderLater=true;return;}
@@ -1678,7 +1732,7 @@ function render(){
  if(!navigating)writeHash();
  const nav=Object.entries(labels).filter(([key])=>allowedRoutes(roleState()).includes(key)).map(([key,label])=>`<button class="nav-btn ${route===key?'active':''}" data-route="${key}" ${route===key?'aria-current="page"':''}>${icon(key)}${label}${key==='requests'&&claims.length?` <b class="num">${claims.length}</b>`:''}</button>`).join('');
  const mine=myPlayer(),who=localAdmin?{name:'ntnuwsc',role:'本機管理者',initial:'管'}:cloudUser?{name:mine?mine.name:(cloudUser.email||'已登入帳號'),role:manager()?'管理者':isMember?standingName():claim?'申請審核中':'尚未核准',initial:(mine?mine.name:(cloudUser.email||'月')).slice(0,1).toUpperCase()}:{name:'尚未登入',role:'訪客',initial:'月'};
- $('#app').innerHTML=`<div class="layout"><aside class="sidebar"><div class="brand"><div class="moon-mark"></div><div><strong>暗月聯賽</strong><small>DARKMOON LEAGUE</small></div></div><div class="nav-label">${manager()?'聯賽管理':'聯賽資訊'}</div><nav aria-label="主要導覽">${nav}</nav><div class="sidebar-bottom"><div class="storage-card"><div class="storage-title">${icon('cloud')}${mode==='cloud'?'雲端資料已連接':'讓每一場，自動同步'}</div><p>${mode==='cloud'?'對局更新會同步至其他已登入的裝置。':'設定 Firebase，在不同裝置管理同一份聯賽紀錄。'}</p><button class="text-button" data-route="settings">${mode==='cloud'?'管理連線':'設定雲端同步'}　↗</button></div><div class="side-footer"><span class="initial">${esc(who.initial)}</span><div style="min-width:0;overflow-wrap:anywhere">${esc(who.name)}<br><small>${esc(who.role)}</small></div></div></div></aside><main class="main"><div class="topbar"><div class="breadcrumb">${manager()?'聯賽管理':'聯賽資訊'} <span>/</span><span>${labels[route]}</span></div><strong class="mobile-title"><i class="moon-mark" aria-hidden="true"></i>${route==='overview'?'暗月聯賽':labels[route]}</strong><div class="topbar-actions">${mode==='cloud'?`<span data-sync-status class="status">${statusText()}</span>`:''}<span class="role-badge">${esc((localAdmin?'本機管理者':manager()?'管理者':hasAccess()?standingName():'訪客')+(hasAccess()&&myPlayer()?' · '+myPlayer().name:''))}</span><button type="button" class="btn theme-btn" data-action="theme" aria-label="切換主題，目前是${THEMES[themeNow()]}">${THEMES[themeNow()]}</button>${button(cloudUser||localAdmin?'帳號':'登入','account',false,'','class="account-button"')}</div></div><div class="content">${PRESET_LEAGUE==='darkmoon-test'?'<div class="notice">這是測試版。聯賽資料和正式聯賽分開，登入帳號和管理者是共用的。</div>':''}${storageError?`<div class="notice error">${esc(storageError)}</div>`:''}${({overview:renderOverview,rank:renderRank,matches:renderMatches,players:renderPlayers,rules:renderRules,trial:renderTrial,settings:renderSettings,voting:renderVoting,me:renderMe,requests:renderRequests})[route]()}<footer class="footer"><span>暗月聯賽　DARKMOON LEAGUE</span><span>${mode==='cloud'?'以雲端對局紀錄即時計算':manager()?'本機資料 · 變更後請定期備份':'目前顯示公開摘要'}</span></footer></div></main>${mobileTabs()}</div>`;
+ $('#app').innerHTML=`<div class="layout"><aside class="sidebar"><div class="brand"><div class="moon-mark"></div><div><strong>暗月聯賽</strong><small>DARKMOON LEAGUE</small></div></div><div class="nav-label">${manager()?'聯賽管理':'聯賽資訊'}</div><nav aria-label="主要導覽">${nav}</nav><div class="sidebar-bottom"><div class="storage-card"><div class="storage-title">${icon('cloud')}${mode==='cloud'?'雲端資料已連接':'讓每一場，自動同步'}</div><p>${mode==='cloud'?'對局更新會同步至其他已登入的裝置。':'設定 Firebase，在不同裝置管理同一份聯賽紀錄。'}</p><button class="text-button" data-route="settings">${mode==='cloud'?'管理連線':'設定雲端同步'}　↗</button></div><div class="side-footer"><span class="initial">${esc(who.initial)}</span><div style="min-width:0;overflow-wrap:anywhere">${esc(who.name)}<br><small>${esc(who.role)}</small></div></div></div></aside><main class="main"><div class="topbar"><div class="breadcrumb">${manager()?'聯賽管理':'聯賽資訊'} <span>/</span><span>${labels[route]}</span></div><strong class="mobile-title"><i class="moon-mark" aria-hidden="true"></i>${route==='overview'?'暗月聯賽':labels[route]}</strong><div class="topbar-actions">${mode==='cloud'?`<span data-sync-status class="status">${statusText()}</span>`:''}<span class="role-badge">${esc((localAdmin?'本機管理者':manager()?'管理者':hasAccess()?standingName():'訪客')+(hasAccess()&&myPlayer()?' · '+myPlayer().name:''))}</span><button type="button" class="btn theme-btn" data-action="theme" aria-label="切換主題，目前是${THEMES[themeNow()]}">${THEMES[themeNow()]}</button>${button(cloudUser||localAdmin?'帳號':'登入','account',false,'','class="account-button"')}</div></div><div class="content">${PRESET_LEAGUE==='darkmoon-test'?'<div class="notice">這是測試版。聯賽資料和正式聯賽分開，登入帳號和管理者是共用的。</div>':''}${storageError?`<div class="notice error">${esc(storageError)}</div>`:''}${({overview:renderOverview,rank:renderRank,matches:renderMatches,players:renderPlayers,rules:renderRules,trial:renderTrial,settings:renderSettings,voting:renderVoting,me:renderMe,requests:renderRequests})[route]()}<footer class="footer"><span>暗月聯賽　DARKMOON LEAGUE　<button type="button" class="text-button" data-action="changelog">更新日誌 ${CHANGELOG[0].version}</button></span><span>${mode==='cloud'?'以雲端對局紀錄即時計算':manager()?'本機資料 · 變更後請定期備份':'目前顯示公開摘要'}</span></footer></div></main>${mobileTabs()}</div>`;
  if(!manager()){
   document.querySelectorAll('#app [data-route]').forEach(el=>{if(!allowedRoutes(roleState()).includes(el.dataset.route))el.remove();});
   document.querySelectorAll('#app [data-action]').forEach(el=>{if(!canRunAction(el.dataset.action,roleState())){if(['player-detail','edit-match'].includes(el.dataset.action)){const label=document.createElement('span');label.className='player-name';label.textContent=el.textContent;el.replaceWith(label);}else el.remove();}});
@@ -2196,6 +2250,7 @@ async function handleAction(action,id){
  if(action==='account')showAccount();
  if(action==='theme')nextTheme();
  if(action==='more')showMore();
+ if(action==='changelog')showChangelog();
  if(action==='trial-preset'){trial={...TRIAL_PRESETS[id].rules};render();}
  if(action==='trial-file')$('#trial-file').click();
  if(action==='trial-clear'){trialData=null;render();}
