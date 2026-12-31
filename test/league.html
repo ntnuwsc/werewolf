@@ -256,18 +256,26 @@ function isCompletedMatch(match) {
     FACTIONS.includes(match.winner) && match.entries.some(entry => present(entry.playerId));
 }
 
-// SVP：落敗陣營裡得票最高的人；同票時都算。沒有人得票就沒有 SVP。
-function isSvp(entry, match) {
-  if (!match.winner || entry.faction === match.winner || !(entry.mvpVotes > 0)) return false;
-  return match.entries.every((e) => !e.playerId || e.faction === match.winner || !(e.mvpVotes > entry.mvpVotes));
+// 票數換成分數。有分段時，每 size 票換下一個分數，最後一段的分數一直用到底（0 就等於票數上限）。
+function votePoints(votes, rules) {
+  const steps = rules.mvpVoteSteps;
+  if (!steps) return votes * rules.mvpVoteBonus;
+  return steps.values.reduce((sum, value, i) => {
+    const from = i * steps.size, to = i === steps.values.length - 1 ? Infinity : from + steps.size;
+    return sum + Math.max(0, Math.min(votes, to) - from) * value;
+  }, 0);
+}
+// MVP：獲勝陣營得票最高的人；SVP：落敗陣營得票最高的人。同票都算，沒有人得票就從缺。
+function isTop(entry, match, winners) {
+  const side = (e) => (e.faction === match.winner) === winners;
+  if (!match.winner || !side(entry) || !(entry.mvpVotes > 0)) return false;
+  return match.entries.every((e) => !e.playerId || !side(e) || !(e.mvpVotes > entry.mvpVotes));
 }
 function scoreEntry(entry, match, rules = DEFAULT_RULES) {
   const base = entry.baseScore ?? rules.baseScore;
   const votes = entry.mvpVotes ?? 0;
   const violation = entry.violation || '無';
   const penalty = rules.penalties[violation];
-  // 前幾票算全額，超過的部分改用另一個分數（0 就等於票數上限）。
-  const full = rules.mvpVoteFull ?? Infinity;
   // 沒有寫的規則就不作用，所以第一屆的資料算出來和原本相同。
   const winBonus = rules.winBonusBy?.[entry.faction] ?? rules.winBonus;
   const roleBonus = rules.roleBonus?.[entry.role] ?? 0;
@@ -275,8 +283,8 @@ function scoreEntry(entry, match, rules = DEFAULT_RULES) {
     throw new Error('計分欄位必須是有效數字，且違規程度必須有效。');
   }
   return base + roleBonus + (present(match.winner) && entry.faction === match.winner ? winBonus : 0) +
-    Math.min(votes, full) * rules.mvpVoteBonus + Math.max(0, votes - full) * (rules.mvpVoteRest ?? 0) +
-    (rules.svpBonus && isSvp(entry, match) ? rules.svpBonus : 0) - penalty;
+    votePoints(votes, rules) +
+    (rules.mvpBonus && isTop(entry, match, true) ? rules.mvpBonus : 0) + (rules.svpBonus && isTop(entry, match, false) ? rules.svpBonus : 0) - penalty;
 }
 
 function buildStandings(data) {
@@ -429,8 +437,12 @@ function validateData(data) {
   number(rules.dropHighest, '移除最高分場次', 0, rules.minimumGames - 1, true);
   assert(rules.ties === 'competition', '只支援同分並列的排名方式。');
   // 選填的規則：第一屆沒有這些欄位。
-  if (rules.mvpVoteFull !== undefined && rules.mvpVoteFull !== null) number(rules.mvpVoteFull, 'MVP 全額票數', 1, 99);
-  if (rules.mvpVoteRest !== undefined) number(rules.mvpVoteRest, '超過後每票加分', 0, 100);
+  if (rules.mvpVoteSteps) {
+    number(rules.mvpVoteSteps.size, '每段票數', 1, 99);
+    array(rules.mvpVoteSteps.values, '分段票值', 10).forEach((v) => number(v, '分段票值', 0, 100));
+    assert(rules.mvpVoteSteps.values.length > 0, '分段票值不可空白。');
+  }
+  if (rules.mvpBonus !== undefined) number(rules.mvpBonus, 'MVP 加分', 0, 100);
   if (rules.svpBonus !== undefined) number(rules.svpBonus, 'SVP 加分', 0, 100);
   for (const [key, label] of [['winBonusBy', '陣營勝利加分'], ['roleBonus', '身分加分']]) {
     if (rules[key] === undefined) continue;
@@ -1771,20 +1783,20 @@ function meStats(p){
  return p.games?`<section class="panel stack"><div class="panel-head"><h2>各身分表現</h2></div><div class="table-scroll"><table class="board-table"><thead><tr><th>身分</th><th class="center">場次</th><th class="center">勝場</th><th class="right">勝率</th><th class="right">平均票</th></tr></thead><tbody>${kinds.map(([k,g])=>`<tr><td>${k}</td>${winCell(g.length,g.filter(s=>s.won).length)}<td class="right num">${fmt(avg(g,s=>s.mvpVotes),1)}</td></tr>`).join('')}</tbody></table></div></section><section class="panel form-panel stack"><h2>名次變化</h2>${trendChart(rankTrend(p.playerId))}</section>`:'';
 }
 // 計分試算：只在這個畫面算給管理者看，不會存檔，也不影響正式排名。
-const TRIAL_BASE={good:1.5,wolf:1.5,civ:.5,vote:.25,full:'',rest:0,svp:0,high:0,low:'0',min:6};
+const TRIAL_BASE={good:2,wolf:2,civ:.5,vote:.25,step:'',vote2:'',vote3:'',mvp:0,svp:1,high:1,low:'bands',min:6},THREE={vote:.3,step:3,vote2:.25,vote3:.2};
 const TRIAL_PRESETS={
- first:{label:'第一屆',rules:{...TRIAL_BASE,good:1,wolf:1,civ:0,high:1,low:'bands'}},
- plan:{label:'建議：勝 +2、SVP +1',rules:{...TRIAL_BASE,good:2,wolf:2,svp:1}},
- chase:{label:'重追趕：勝 +1.5、SVP +1、票值遞減',rules:{...TRIAL_BASE,vote:.3,full:4,rest:.1,svp:1}},
- win2:{label:'勝 +2',rules:{...TRIAL_BASE,good:2,wolf:2}},
- win15:{label:'勝 +1.5',rules:{...TRIAL_BASE}},
- fade:{label:'勝 +1.5、票值遞減',rules:{...TRIAL_BASE,vote:.3,full:4,rest:.1}},
- cap:{label:'勝 +1.5、最多算 6 票',rules:{...TRIAL_BASE,full:6}}
+ first:{label:'第一屆',rules:{...TRIAL_BASE,good:1,wolf:1,civ:0,svp:0}},
+ plan:{label:'建議：勝 +2、SVP +1、票值三段',rules:{...TRIAL_BASE,...THREE}},
+ mvp:{label:'建議再加 MVP +0.5',rules:{...TRIAL_BASE,...THREE,mvp:.5}},
+ chase:{label:'勝改 +1.5（敗方更好追）',rules:{...TRIAL_BASE,...THREE,good:1.5,wolf:1.5}},
+ flat:{label:'每票固定 0.25',rules:{...TRIAL_BASE}},
+ keep:{label:'建議，但不刪分',rules:{...TRIAL_BASE,...THREE,high:0,low:'0'}},
+ nosvp:{label:'沒有 SVP 加分',rules:{...TRIAL_BASE,...THREE,svp:0}}
 };
 let trial={...TRIAL_PRESETS.plan.rules},trialData=null;
 function trialRules(t){
  const min=Math.max(1,Math.round(Number(t.min)||1)),base=data.rules,low=Number(t.low);
- return {...base,minimumGames:min,winBonus:Number(t.good),winBonusBy:{'好人':Number(t.good),'狼人':Number(t.wolf),'第三方':Number(t.good)},roleBonus:{'平民':Number(t.civ)},mvpVoteBonus:Number(t.vote),mvpVoteFull:Number(t.full)>0?Math.round(Number(t.full)):null,mvpVoteRest:Number(t.rest)||0,svpBonus:Number(t.svp)||0,dropHighest:Math.round(Number(t.high)||0),
+ return {...base,minimumGames:min,winBonus:Number(t.good),winBonusBy:{'好人':Number(t.good),'狼人':Number(t.wolf),'第三方':Number(t.good)},roleBonus:{'平民':Number(t.civ)},mvpVoteBonus:Number(t.vote),mvpVoteSteps:Number(t.step)>0?{size:Math.round(Number(t.step)),values:[t.vote,t.vote2===''?t.vote:t.vote2,t.vote3===''?(t.vote2===''?t.vote:t.vote2):t.vote3].map(Number)}:null,mvpBonus:Number(t.mvp)||0,svpBonus:Number(t.svp)||0,dropHighest:Math.round(Number(t.high)||0),
   dropLowestBands:t.low==='bands'?[[1,10,1],[11,15,2],[16,20,3],[21,null,4]].map(([a,b,count])=>({min:a,max:b,count})):[{min:1,max:null,count:low}]};
 }
 // 一種算法的重點數字：和勝率、票數的關聯，以及落敗陣營最高分贏過多少勝方
@@ -1811,7 +1823,7 @@ function renderTrial(){
   const compare=`<section class="panel stack"><div class="panel-head"><h2>各種算法比較 <small>點名稱就套用</small></h2></div><div class="table-scroll"><table class="trial-table"><thead><tr><th>算法</th><th class="right">勝率</th><th class="right">MVP 票</th><th class="right">敗方追趕</th></tr></thead><tbody>${Object.entries(TRIAL_PRESETS).map(([k,p])=>{const x=trialSummary(src,trialRules({...p.rules,min:trial.min}));return `<tr><td><button class="player-link" data-action="trial-preset" data-id="${k}">${p.label}</button></td><td class="right num">${show(x.win)}</td><td class="right num">${show(x.votes)}</td><td class="right num">${pct(x.chase)}</td></tr>`;}).join('')}</tbody></table></div></section>`;
   body=compare+`<section class="panel stack"><div class="panel-head"><h2>各身分的平均得分</h2></div><div class="table-scroll"><table class="trial-table six-table"><thead><tr><th>身分</th><th class="center">人次</th><th class="right">平均票</th><th class="right">現在</th><th class="right">試算</th></tr></thead><tbody>${six.map(([k,w,c])=>`<tr><td>${k} ${badge(w,w==='勝'?'good':'muted')}</td><td class="center num muted">${c.n}</td><td class="right num">${fmt(c.votes/c.n)}</td><td class="right num muted">${fmt(c.now/c.n)}</td><td class="right num score">${fmt(c.then/c.n)}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">還沒有已完成的對局。</td></tr>'}</tbody></table></div></section><section class="panel stack"><div class="panel-head"><h2>試算排名 <small>滿 ${rules.minimumGames} 場的社員，共 ${ranked.length} 人</small></h2></div><div class="aside-body">${row3(mine)}</div><div class="table-scroll"><table class="trial-table"><thead><tr><th>試算</th><th>玩家</th><th class="center">現在</th><th class="right">勝率</th><th class="right">平均票</th><th class="right">平均分</th></tr></thead><tbody>${ranked.map(p=>{const was=old.get(p.playerId)?.rank,d=was?was-p.rank:0;return `<tr><td class="rank num ${p.rank<=3?'top':''}">${p.rank}${d?` <small class="${d>0?'up':'down'}">${d>0?'▲':'▼'}${Math.abs(d)}</small>`:''}</td><td>${esc(p.name)}</td><td class="center num muted">${was||'—'}</td><td class="right num">${Math.round(p.wins/p.games*100)}%</td><td class="right num">${fmt(p.mvpVotes/p.games,1)}</td><td class="right num score">${fmt(p.officialAverage)}</td></tr>`;}).join('')||'<tr><td colspan="6" class="empty">還沒有人達到最低場次。</td></tr>'}</tbody></table></div></section>`;
  }
- return header('計分試算','改數字，馬上看到排名怎麼變。不會存檔，也不影響正式排名。',button(trialData?'換一個備份檔':'用備份檔試算','trial-file',false,'download'))+`<input id="trial-file" type="file" accept=".json,application/json" hidden>${trialData?`<div class="notice link-notice"><span>正在用備份檔試算：${trialData.matches.filter(completed).length} 場。檔案只在這個畫面使用，不會上傳。</span>${button('改回目前的聯賽','trial-clear')}</div>`:''}<section class="panel form-panel"><div class="trial-grid">${num('good','好人獲勝')}${num('wolf','狼人獲勝')}${num('civ','平民加分')}${num('vote','每張 MVP 票',.05)}${num('svp','SVP 加分')}${num('full','前幾票算全額（空白＝全部）',1)}${num('rest','超過後每票',.05)}${pick('high','刪最高分',[['0','不刪'],['1','1 場'],['2','2 場']])}${pick('low','刪最低分',[['0','不刪'],['1','1 場'],['2','2 場'],['bands','照第一屆 1～4 場']])}${num('min','最低場次',1,1,100)}</div></section>${body}`;
+ return header('計分試算','改數字，馬上看到排名怎麼變。不會存檔，也不影響正式排名。',button(trialData?'換一個備份檔':'用備份檔試算','trial-file',false,'download'))+`<input id="trial-file" type="file" accept=".json,application/json" hidden>${trialData?`<div class="notice link-notice"><span>正在用備份檔試算：${trialData.matches.filter(completed).length} 場。檔案只在這個畫面使用，不會上傳。</span>${button('改回目前的聯賽','trial-clear')}</div>`:''}<section class="panel form-panel"><div class="trial-grid">${num('good','好人獲勝')}${num('wolf','狼人獲勝')}${num('civ','平民加分')}${num('vote','每張 MVP 票',.05)}${num('step','每幾票降一次（空白＝不降）',1)}${num('vote2','第二段每票',.05)}${num('vote3','第三段起每票',.05)}${num('mvp','MVP 加分')}${num('svp','SVP 加分')}${pick('high','刪最高分',[['0','不刪'],['1','1 場'],['2','2 場']])}${pick('low','刪最低分',[['0','不刪'],['1','1 場'],['2','2 場'],['bands','照第一屆 1～4 場']])}${num('min','最低場次',1,1,100)}</div></section>${body}`;
 }
 document.addEventListener('input',event=>{
  const el=event.target;if(!el.matches?.('[data-trial]'))return;trial[el.dataset.trial]=el.value;const id=el.id;
@@ -1834,7 +1846,7 @@ function renderMe(){
  const rankText=p.eligible?`目前第 ${p.rank} 名`:p.member?`再打 ${Math.max(0,min-p.games)} 場可列入排名`:'非社員不列入獎品排名';
  const cards=[['參賽場次',p.games,'場',`${p.wins} 勝 ${p.games-p.wins} 敗`,'matches'],['原始總分',short(p.total),'分',p.games?`平均每場 ${fmt(p.rawAverage)} 分`:'尚無成績','rank'],['正式平均分',fmt(p.officialAverage),p.eligible?'分':'',rankText,'cup']];
  const lines=[['勝率',p.games?Math.round(p.wins/p.games*100)+'%':'—'],['累計 MVP 票',short(p.mvpVotes)+' 票'],['好人陣營',side('好人')],['狼人陣營',side('狼人')],...(p.scores.some(s=>s.faction==='第三方')?[['第三方陣營',side('第三方')]]:[]),['捨棄最高分',p.eligible?short(p.droppedHighTotal)+' 分':'—'],['捨棄最低分合計',p.eligible?short(p.droppedLowTotal)+' 分':'—'],['有效場次',p.eligible?p.effectiveGames+' 場':'—']];
- return header('我的數據',`${esc(me.name)} 的參賽紀錄與個人統計。`)+`<section class="stats">${cards.map(([title,value,unit,foot,ic])=>`<article class="stat"><div class="stat-head">${title}${icon(ic)}</div><div class="stat-value num">${value}<small>${unit}</small></div><div class="stat-foot">${esc(foot)}</div></article>`).join('')}</section><div class="grid-main"><section class="panel"><div class="panel-head"><h2>各場成績 <small>${p.eligible?(p.dropHigh||p.dropLow?'刪除線表示該場已從正式平均移除':'所有場次都計入平均'):'僅列出已完成的對局'}</small></h2></div><ul class="score-cards">${p.scores.map(s=>`<li><span class="num muted">第 ${s.number} 場</span><b>${boardLink(s.board)}</b><strong class="num ${s.dropped?'dropped':'accent'}">${short(s.score)}</strong><span>${badge(s.won?'勝':'敗',s.won?'good':'muted')}</span><span class="score-sub">${s.seat} 號 · ${roleLink(s.role,s.board)} · ${esc(s.faction)}${s.dropped?` · ${s.dropped==='high'?'移除最高分':'移除最低分'}`:''}</span><span class="num score-votes">${short(s.mvpVotes)} 票</span></li>`).join('')||'<li class="empty">還沒有參賽紀錄，打完第一場就會出現在這裡。</li>'}</ul><div class="table-scroll wide-only"><table><thead><tr><th>場次</th><th>版型</th><th class="center">座位</th><th>角色</th><th>陣營</th><th class="center">勝負</th><th class="center">MVP 票</th><th class="right">單場得分</th><th>計分狀態</th></tr></thead><tbody>${p.scores.map(s=>`<tr><td class="num">第 ${s.number} 場</td><td>${boardLink(s.board)}</td><td class="center num muted">${s.seat}</td><td>${roleLink(s.role,s.board)}</td><td>${esc(s.faction)}</td><td class="center">${badge(s.won?'勝':'敗',s.won?'good':'muted')}</td><td class="center num">${short(s.mvpVotes)}</td><td class="right num ${s.dropped?'dropped':'accent'}">${short(s.score)}</td><td>${s.dropped==='high'?'移除最高分':s.dropped==='low'?'移除最低分':p.eligible?'有效積分':'原始紀錄'}</td></tr>`).join('')||'<tr><td colspan="9" class="empty">還沒有參賽紀錄，打完第一場就會出現在這裡。</td></tr>'}</tbody></table></div><div class="table-foot"><span>單場得分＝基本分＋勝方加分＋MVP 票 × ${data.rules.mvpVoteBonus} − 違規扣分</span><span>共 ${p.games} 場</span></div></section><aside class="aside-stack"><section class="panel"><div class="panel-head"><h2>個人統計</h2>${icon('me')}</div><div class="aside-body">${lines.map(([k,v])=>`<div class="rule-line"><span>${k}</span><strong class="num">${v}</strong></div>`).join('')}<div class="note-block note">${p.eligible?`正式平均分＝移除最高 ${p.dropHigh} 場、最低 ${p.dropLow} 場後，以 ${p.effectiveGames} 場平均。`:`社員參賽滿 ${min} 場後，才會計算正式平均分並列入獎品排名。`}</div></div></section></aside></div>${meStats(p)}`;
+ return header('我的數據',`${esc(me.name)} 的參賽紀錄與個人統計。`)+`<section class="stats">${cards.map(([title,value,unit,foot,ic])=>`<article class="stat"><div class="stat-head">${title}${icon(ic)}</div><div class="stat-value num">${value}<small>${unit}</small></div><div class="stat-foot">${esc(foot)}</div></article>`).join('')}</section><div class="grid-main"><section class="panel"><div class="panel-head"><h2>各場成績 <small>${p.eligible?(p.dropHigh||p.dropLow?'刪除線表示該場已從正式平均移除':'所有場次都計入平均'):'僅列出已完成的對局'}</small></h2></div><ul class="score-cards">${p.scores.map(s=>`<li><span class="num muted">第 ${s.number} 場</span><b>${boardLink(s.board)}</b><strong class="num ${s.dropped?'dropped':'accent'}">${short(s.score)}</strong><span>${badge(s.won?'勝':'敗',s.won?'good':'muted')}</span><span class="score-sub">${s.seat} 號 · ${roleLink(s.role,s.board)} · ${esc(s.faction)}${s.dropped?` · ${s.dropped==='high'?'移除最高分':'移除最低分'}`:''}</span><span class="num score-votes">${short(s.mvpVotes)} 票</span></li>`).join('')||'<li class="empty">還沒有參賽紀錄，打完第一場就會出現在這裡。</li>'}</ul><div class="table-scroll wide-only"><table><thead><tr><th>場次</th><th>版型</th><th class="center">座位</th><th>角色</th><th>陣營</th><th class="center">勝負</th><th class="center">MVP 票</th><th class="right">單場得分</th><th>計分狀態</th></tr></thead><tbody>${p.scores.map(s=>`<tr><td class="num">第 ${s.number} 場</td><td>${boardLink(s.board)}</td><td class="center num muted">${s.seat}</td><td>${roleLink(s.role,s.board)}</td><td>${esc(s.faction)}</td><td class="center">${badge(s.won?'勝':'敗',s.won?'good':'muted')}</td><td class="center num">${short(s.mvpVotes)}</td><td class="right num ${s.dropped?'dropped':'accent'}">${short(s.score)}</td><td>${s.dropped==='high'?'移除最高分':s.dropped==='low'?'移除最低分':p.eligible?'有效積分':'原始紀錄'}</td></tr>`).join('')||'<tr><td colspan="9" class="empty">還沒有參賽紀錄，打完第一場就會出現在這裡。</td></tr>'}</tbody></table></div><div class="table-foot"><span>單場得分＝基本分＋勝方加分＋MVP 票${data.rules.mvpVoteSteps?'得分':` × ${data.rules.mvpVoteBonus}`} − 違規扣分</span><span>共 ${p.games} 場</span></div></section><aside class="aside-stack"><section class="panel"><div class="panel-head"><h2>個人統計</h2>${icon('me')}</div><div class="aside-body">${lines.map(([k,v])=>`<div class="rule-line"><span>${k}</span><strong class="num">${v}</strong></div>`).join('')}<div class="note-block note">${p.eligible?`正式平均分＝移除最高 ${p.dropHigh} 場、最低 ${p.dropLow} 場後，以 ${p.effectiveGames} 場平均。`:`社員參賽滿 ${min} 場後，才會計算正式平均分並列入獎品排名。`}</div></div></section></aside></div>${meStats(p)}`;
 }
 function renderRank(){return header('積分排名',`正式排名只計入社員且參賽滿 ${data.rules.minimumGames} 場的玩家。`,button('個人成績表','matrix',false,'rank'))+`${myRankCard(buildStandings(data))}<section class="panel">${standingsPanel(buildStandings(data))}</section>`;}
 function renderMatches(){
@@ -1847,11 +1859,11 @@ const dropText=r=>r.dropHighest||r.dropLowestBands.some(b=>b.count)?'排除最�
 // 這一屆的規則，換算成給社員看的條目。總覽、規則頁和試算都用這一份。
 function ruleLines(r){
  const wins=r.winBonusBy&&new Set(Object.values(r.winBonusBy)).size>1?Object.entries(r.winBonusBy).map(([f,v])=>[f+'獲勝',signed(v)]):[['獲勝陣營',signed(Object.values(r.winBonusBy||{})[0]??r.winBonus)]];
- return [['基本分',signed(r.baseScore)],...Object.entries(r.roleBonus||{}).filter(([,v])=>v).map(([k,v])=>[k+'加分',signed(v)]),...wins,['每張 MVP 票',signed(r.mvpVoteBonus)],...(r.mvpVoteFull?[[`第 ${r.mvpVoteFull+1} 票起，每票`,signed(r.mvpVoteRest||0)]]:[]),...(r.svpBonus?[['SVP（落敗陣營得票最高）',signed(r.svpBonus)]]:[])];
+ return [['基本分',signed(r.baseScore)],...Object.entries(r.roleBonus||{}).filter(([,v])=>v).map(([k,v])=>[k+'加分',signed(v)]),...wins,...(r.mvpVoteSteps?r.mvpVoteSteps.values.map((v,i,a)=>{const n=r.mvpVoteSteps.size;return [i===a.length-1?`第 ${i*n+1} 票起，每票`:`第 ${i*n+1}～${(i+1)*n} 票，每票`,signed(v)];}):[['每張 MVP 票',signed(r.mvpVoteBonus)]]),...(r.mvpBonus?[['MVP（獲勝陣營得票最高）',signed(r.mvpBonus)]]:[]),...(r.svpBonus?[['SVP（落敗陣營得票最高）',signed(r.svpBonus)]]:[])];
 }
 function renderRules(){
  const r=data.rules,row=([k,v])=>`<div class="rule-line"><span>${esc(k)}</span><strong>${esc(v)}</strong></div>`,drops=r.dropHighest||r.dropLowestBands.some(b=>b.count);
- return header('計分規則',`${esc(data.title)}的單場計分和排名方式。`)+`<div class="rules-grid"><section class="panel form-panel"><h2>單場積分</h2><div class="formula">基本分 ＋ 勝方加分<br>＋ MVP 票數 × ${r.mvpVoteBonus} − 違規扣分</div>${ruleLines(r).map(row).join('')}${Object.entries(r.penalties).filter(([,v])=>v).map(([k,v])=>row([k+'違規','−'+v+' 分'])).join('')}<h2 style="margin-top:24px">MVP 投票</h2>${row(['場上玩家','每人 1～3 票，不能投自己'])}${row(['上帝','1～3 票，不公開'])}<div class="note-block note">MVP 票數＝玩家票＋上帝票。</div></section><section class="panel form-panel"><h2>獎品排名</h2><p>須為社員，且完成至少 ${r.minimumGames} 場。${drops?'移除下列分數後，用剩下的分數平均排名。':'用所有場次的平均分排名，不移除任何一場。'}平均分相同時並列名次，例如 1、2、2、4。</p>${drops?`<table><thead><tr><th>參賽場次</th><th>移除最高</th><th>移除最低</th></tr></thead><tbody>${r.dropLowestBands.map(b=>`<tr><td>${b.max?b.min+'～'+b.max:b.min+' 場以上'}</td><td>${r.dropHighest} 場</td><td>${b.count} 場</td></tr>`).join('')}</tbody></table>`:''}<div class="note-block note">0 分和負分也算參賽。草稿不計分。還沒達到場數的玩家，可以在「全部玩家」看到。</div></section></div>`;
+ return header('計分規則',`${esc(data.title)}的單場計分和排名方式。`)+`<div class="rules-grid"><section class="panel form-panel"><h2>單場積分</h2><div class="formula">基本分 ＋ 勝方加分<br>＋ MVP 票${r.mvpVoteSteps?'得分':`數 × ${r.mvpVoteBonus}`} − 違規扣分</div>${ruleLines(r).map(row).join('')}${Object.entries(r.penalties).filter(([,v])=>v).map(([k,v])=>row([k+'違規','−'+v+' 分'])).join('')}<h2 style="margin-top:24px">MVP 投票</h2>${row(['場上玩家','每人 1～3 票，不能投自己'])}${row(['上帝','1～3 票，不公開'])}<div class="note-block note">MVP 票數＝玩家票＋上帝票。</div></section><section class="panel form-panel"><h2>獎品排名</h2><p>須為社員，且完成至少 ${r.minimumGames} 場。${drops?'移除下列分數後，用剩下的分數平均排名。':'用所有場次的平均分排名，不移除任何一場。'}平均分相同時並列名次，例如 1、2、2、4。</p>${drops?`<table><thead><tr><th>參賽場次</th><th>移除最高</th><th>移除最低</th></tr></thead><tbody>${r.dropLowestBands.map(b=>`<tr><td>${b.max?b.min+'～'+b.max:b.min+' 場以上'}</td><td>${r.dropHighest} 場</td><td>${b.count} 場</td></tr>`).join('')}</tbody></table>`:''}<div class="note-block note">0 分和負分也算參賽。草稿不計分。還沒達到場數的玩家，可以在「全部玩家」看到。</div></section></div>`;
 }
 const adminName=uid=>data.players.find(p=>p.accountUid===uid)?.name||(uid===cloudUser?.uid?cloudUser.email:'還沒綁定玩家的帳號');
 function adminPanel(){
