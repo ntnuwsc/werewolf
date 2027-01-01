@@ -236,6 +236,10 @@ tr.is-me td{background:var(--c-302b40)}
 .poll-card .top-line+.unvoted{margin-top:14px}.top-line{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0 0!important;color:var(--text)!important}.top-line span{display:inline-flex;align-items:center;gap:6px;overflow-wrap:anywhere}
 .top-tag{font-style:normal;font-size:11px;font-weight:600;padding:1px 7px;border-radius:6px;background:var(--accent);color:var(--bg)}.top-tag.svp{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
 .camp-title{font-size:13px;font-weight:500;color:var(--muted);margin:16px 0 8px}.vote-role{display:block;color:var(--muted);font-size:12px;margin-top:2px}.as-of{margin:0 0 14px}
+/* ===== 2.4 ===== */
+.history-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-bottom:22px;align-items:start}.history-grid>*{min-width:0}@media(max-width:900px){.history-grid{grid-template-columns:minmax(0,1fr)}}
+.log-row{border-bottom:1px solid var(--line);padding:10px 0;overflow-wrap:anywhere}.log-row summary{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;min-height:28px;align-items:center;cursor:pointer}.log-peek{flex-basis:100%;font-size:13px;color:var(--accent)}.log-row[open] .log-peek{display:none}.log-row p{margin:4px 0 0;color:var(--muted);font-size:13px;line-height:1.7}
+.backup-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding:12px 0;border-bottom:1px solid var(--line)}.backup-row>span:first-child{display:grid;gap:2px}.backup-row .actions{margin:0;flex-wrap:wrap}
 </style>
 <script id="embedded-config">window.DARKMOON_CONFIG={"config":{"apiKey":"AIzaSyDvkMdWOtgebqY2gllppb5KPz_F0KG5-z4","authDomain":"darkmoon-league.firebaseapp.com","projectId":"darkmoon-league","appId":"1:167854828693:web:03380e57d04e9c2f8eff9c","storageBucket":"darkmoon-league.firebasestorage.app","messagingSenderId":"167854828693","measurementId":"G-ECM3D1MEBY"},"leagueId":"darkmoon-test"};</script>
 </head>
@@ -956,6 +960,13 @@ async function connectFirebase(input, options = {}) {
   const honoursRef = dbSdk.doc(db, 'leagues', `${baseId}-seasons`, 'board', 'main');
   const homeRef = (uid) => dbSdk.doc(db, 'leagues', `${baseId}-seasons`, 'members', uid);
   const memberRef = (uid) => dbSdk.doc(db, 'leagues', leagueId, 'members', uid);
+  const logCol = dbSdk.collection(db, 'leagues', leagueId, 'log'), backupCol = dbSdk.collection(db, 'leagues', leagueId, 'backups');
+  const newId = () => Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
+  const logEntry = (entry, revision, uid) => ({ action: String(entry.action).slice(0, 40), text: String(entry.text || '').slice(0, 4000), matchId: entry.matchId || '', revision, createdAt: dbSdk.serverTimestamp(), createdBy: uid });
+  const backupEntry = (payload, revision, reason, uid) => ({ payload, revision, reason, createdAt: dbSdk.serverTimestamp(), createdBy: uid });
+  // 一份文件最多 1 MB，中文一個字算 3 bytes
+  const fitsBackup = (payload) => payload.length <= 800000 && new Blob([payload]).size <= 1000000;
+  let backupDay = '';
   const claimRef = (uid) => dbSdk.doc(db, 'leagues', leagueId, 'claims', uid);
   // 登入只確認身分；能不能看聯賽由 members（管理者核准）或 admins 決定。
   let isMember = false, memberKnown = false, adminKnown = false, claim = null, claimKnown = false;
@@ -1311,7 +1322,7 @@ async function connectFirebase(input, options = {}) {
     throw wrapped;
   }
 
-  async function write(data, expectedRevision, initialize) {
+  async function write(data, expectedRevision, initialize, history = null) {
     const uid = ensureWriter();
     const generation = epoch;
     if (!secretsLoaded) throw fail('not-initialized', '請等待雲端資料載入完成。');
@@ -1346,6 +1357,11 @@ async function connectFirebase(input, options = {}) {
           throw fail('conflict', '其他人已更新這份聯賽，這次變更未儲存。請重新查看最新資料後再編輯。');
         }
         const nextRevision = current + 1;
+        // 當天的備份用日期當名字，已經有了就不再存
+        const backup = history?.backup && fitsBackup(history.backup.payload) ? history.backup : null, dayRef = backup?.id && backup.id !== backupDay ? dbSdk.doc(backupCol, backup.id) : null;
+        const keep = backup && (backup.id ? dayRef && !(await transaction.get(dayRef)).exists() : true);
+        if (keep) transaction.set(dayRef || dbSdk.doc(backupCol, newId()), backupEntry(backup.payload, current, backup.reason, uid));
+        if (history?.log) transaction.set(dbSdk.doc(logCol, newId()), logEntry(history.log, nextRevision, uid));
         transaction.set(leagueRef, { payload, revision: nextRevision, updatedAt: dbSdk.serverTimestamp(), updatedBy: uid });
         transaction.set(summaryRef, record(next.summary, nextRevision, uid));
         writePublished(transaction, leagueId, next, published, nextRevision, uid);
@@ -1355,6 +1371,7 @@ async function connectFirebase(input, options = {}) {
         return nextRevision;
       });
       if (generation === epoch) published = next;
+      if (history?.backup?.id) backupDay = history.backup.id;
       if (!disposed && generation === epoch) emitStatus('online', '變更已儲存至 Firebase');
       return revision;
     } catch (error) {
@@ -1558,7 +1575,7 @@ async function connectFirebase(input, options = {}) {
     },
     refreshDerived: () => { syncDerived(); },
     // 更新賽季清單。create 有值時，同一次交易建立新賽季的資料和核准名單，不會只做一半。
-    async saveSeasons(seasons, create = null) {
+    async saveSeasons(seasons, create = null, log = null) {
       const uid = ensureWriter(), stamp = () => ({ updatedAt: dbSdk.serverTimestamp(), updatedBy: uid });
       const parts = create ? splitSecrets(create.data) : null, payload = create ? serializeLeague(parts.publicData) : '';
       try {
@@ -1573,12 +1590,43 @@ async function connectFirebase(input, options = {}) {
             transaction.set(dbSdk.doc(db, 'leagueSecrets', create.id), { payload: JSON.stringify(parts.secrets), revision: 1, ...stamp() });
             create.data.players.filter((p) => p.accountUid).slice(0, 200).forEach((p) => transaction.set(dbSdk.doc(db, 'leagues', create.id, 'members', p.accountUid), { playerId: p.id, updatedAt: dbSdk.serverTimestamp() }));
           }
+          if (log) transaction.set(dbSdk.doc(logCol, newId()), logEntry(log, 0, uid));
           transaction.set(seasonsRef, { payload: JSON.stringify({ schemaVersion: 1, seasons }), revision: revision + 1, ...stamp() });
         });
       } catch (error) { throw firebaseError(error); }
     },
     get voting() { if (!voting) throw fail('not-member', '請先登入已核准的帳號。'); return voting; },
-    save: (data, expectedRevision) => write(data, expectedRevision, false),
+    save: (data, expectedRevision, history) => write(data, expectedRevision, false, history),
+    // 修改紀錄和自動備份：只有管理者讀得到（安全規則）
+    async listLog(size) {
+      ensureWriter();
+      const list = await dbSdk.getDocs(dbSdk.query(logCol, dbSdk.orderBy('createdAt', 'desc'), dbSdk.limit(size)));
+      return list.docs.map((d) => ({ id: d.id, ...d.data() }));
+    },
+    async addLog(entry) {
+      const uid = ensureWriter();
+      await dbSdk.runTransaction(db, async (transaction) => { transaction.set(dbSdk.doc(logCol, newId()), logEntry(entry, 0, uid)); });
+    },
+    async listBackups(size) {
+      ensureWriter();
+      const list = await dbSdk.getDocs(dbSdk.query(backupCol, dbSdk.orderBy('createdAt', 'desc'), dbSdk.limit(size)));
+      return list.docs.map((d) => {
+        const { payload, reason, createdAt } = d.data(); let players = 0, games = 0;
+        try { const value = JSON.parse(payload); players = value.players.length; games = value.matches.filter(isCompletedMatch).length; } catch { /* 壞掉的備份還是列出來，還原時會擋下 */ }
+        return { id: d.id, payload, reason, createdAt, players, games };
+      });
+    },
+    async addBackup({ reason, payload, revision }) {
+      const uid = ensureWriter();
+      if (!fitsBackup(payload)) throw fail('data/too-large', '資料太大，存不進雲端備份。請改用「匯出 JSON」。');
+      try { await dbSdk.runTransaction(db, async (transaction) => { transaction.set(dbSdk.doc(backupCol, newId()), backupEntry(payload, revision, reason, uid)); }); }
+      catch (error) { throw firebaseError(error); }
+    },
+    async removeBackup(id) {
+      ensureWriter();
+      try { await dbSdk.runTransaction(db, async (transaction) => { transaction.delete(dbSdk.doc(backupCol, id)); }); }
+      catch (error) { throw firebaseError(error); }
+    },
     initialize: (data) => write(data, 0, true),
     getUser: () => user,
     getSecretsSupported: () => secretsSupported,
@@ -1621,7 +1669,7 @@ const VISITOR_ROUTES = ['overview', 'seasons', 'rules'];
 const PARTICIPANT_ROUTES = ['overview', 'rank', 'me', 'voting', 'matches', 'seasons', 'rules'];
 const MANAGER_ROUTES = ['overview', 'rank', 'me', 'voting', 'matches', 'players', 'requests', 'seasons', 'rules', 'trial', 'settings'];
 const ACCOUNT_ACTIONS = ['home-screen', 'season-menu', 'season-retry', 'changelog', 'theme', 'more', 'privacy', 'google-login', 'google-link', 'claim-withdraw', 'switch-email', 'account', 'logout', 'close-dialog', 'cast-vote', 'cast-god-vote', 'reset-password'];
-const MANAGEMENT_ACTIONS = ['player-detail', 'season-end', 'season-reopen', 'season-open', 'season-new', 'season-edit', 'season-fix', 'season-fix-backup', 'season-fix-start', 'season-fix-end', 'trial-preset', 'trial-file', 'trial-clear', 'admin-add', 'admin-remove', 'claim-new', 'claim-guest', 'claim-bind', 'claim-reject', 'open-voting','close-voting','reset-match','new-match', 'edit-match', 'delete-match', 'new-player', 'edit-player', 'delete-player', 'fill-votes', 'provision', 'send-reset', 'matrix', 'export', 'csv', 'import', 'disconnect', 'initialize', 'download-rules', 'setup-guide', 'configured-html'];
+const MANAGEMENT_ACTIONS = ['log-more', 'log-reload', 'backup-list', 'backup-more', 'backup-now', 'backup-restore', 'backup-download', 'backup-delete', 'player-detail', 'season-end', 'season-reopen', 'season-open', 'season-new', 'season-edit', 'season-fix', 'season-fix-backup', 'season-fix-start', 'season-fix-end', 'trial-preset', 'trial-file', 'trial-clear', 'admin-add', 'admin-remove', 'claim-new', 'claim-guest', 'claim-bind', 'claim-reject', 'open-voting','close-voting','reset-match','new-match', 'edit-match', 'delete-match', 'new-player', 'edit-player', 'delete-player', 'fill-votes', 'provision', 'send-reset', 'matrix', 'export', 'csv', 'import', 'disconnect', 'initialize', 'download-rules', 'setup-guide', 'configured-html'];
 
 function canManage(state) {
   return typeof state?.user?.uid === 'string' && state.user.uid.length > 0 && state.canEdit === true;
@@ -2122,11 +2170,11 @@ function mySeasons(){
 // ----- 管理賽季 -----
 const today=()=>dateTag();
 const changeSeason=(id,patch)=>seasons.map(s=>s.id===id?{...s,...patch}:s);
-async function saveSeasons(list,create=null){
+async function saveSeasons(list,create=null,text=''){
  if(!seasonsOn||!cloud?.saveSeasons||!manager())throw new Error('請先以管理者登入雲端聯賽。');
  if(busy||connecting)throw new Error('目前正在儲存，請稍候。');
  busy=true;document.body.classList.add('busy');
- try{await cloud.saveSeasons(list,create);}finally{busy=false;document.body.classList.remove('busy');render();}
+ try{await cloud.saveSeasons(list,create,text?{action:'賽季',text}:null);}finally{busy=false;document.body.classList.remove('busy');render();}
 }
 async function seasonAction(action,id){
  if(action==='season-fix-end'){await endFix();return;}
@@ -2139,17 +2187,17 @@ async function seasonAction(action,id){
   if(polls.some(p=>p.status==='open'))throw new Error('還有 MVP 投票沒結束。請先結束投票，再結束賽季。');
   const draft=liveData.matches.filter(m=>!completed(m)&&m.entries.some(e=>e.playerId)).length;
   if(!confirm(`確定結束${s.name}？\n\n結束後成績會鎖住，首頁改成顯示最終結果。${draft?`\n有 ${draft} 場還沒記錄完，不會計分。`:''}\n按錯了可以再「改回進行中」。`))return;
-  await saveSeasons(changeSeason(s.id,{status:'closed',end:s.end||today()}));toast(`${s.name}已結束`);
+  await saveSeasons(changeSeason(s.id,{status:'closed',end:s.end||today()}),null,`結束${s.name}`);toast(`${s.name}已結束`);
  }
  if(action==='season-reopen'){
   if(s.status!=='closed')throw new Error('只有最近結束、而且還沒開新賽季時，才能改回進行中。');
   if(!confirm(`把${s.name}改回進行中？改完後可以繼續記錄對局。`))return;
-  await saveSeasons(changeSeason(s.id,{status:'open',end:''}));toast(`${s.name}改回進行中`);
+  await saveSeasons(changeSeason(s.id,{status:'open',end:''}),null,`把${s.name}改回進行中`);toast(`${s.name}改回進行中`);
  }
  if(action==='season-open'){
   const p=plannedSeason();if(!p)throw new Error('目前沒有籌備中的賽季。');
   if(!confirm(`開始${p.name}？\n\n首頁會換成${p.name}，可以開始記錄對局。`))return;
-  await saveSeasons(changeSeason(p.id,{status:'open',start:p.start||today()}));toast(`${p.name}開始了`);
+  await saveSeasons(changeSeason(p.id,{status:'open',start:p.start||today()}),null,`開始${p.name}`);toast(`${p.name}開始了`);
  }
  if(action==='season-new'||action==='season-edit')showSeasonForm(action==='season-edit'?seasons.find(x=>x.id===id):null);
 }
@@ -2194,12 +2242,12 @@ async function submitSeason(form){
  if(id){
   const start=val('start'),end=val('end');if(start&&end&&start>end)throw new Error('結束日期不能比開始日期早。');
   const patch={name};for(const k of ['plan','start','end'])if($('#season-'+k))patch[k]=val(k);
-  await saveSeasons(changeSeason(id,patch));closeDialog(true);toast('已儲存');return;
+  await saveSeasons(changeSeason(id,patch),null,`修改${seasons.find(x=>x.id===id)?.name||'賽季'}的名稱或日期`);closeDialog(true);toast('已儲存');return;
  }
  if(liveSeason().status!=='closed'||!editable0())throw new Error('目前不能開新賽季，請重新整理後再試。');
  const season={id:`${leagueId}-${no}`,no,name,status:'planned',plan:val('plan'),start:'',end:''},next={schemaVersion:1,title:liveData.title,players:copy(liveData.players),matches:[],boards:copy(liveData.boards),rules:copy(liveData.rules)};
  if(liveData.accounts)next.accounts=copy(liveData.accounts);
- validateLeague(next);await saveSeasons([...seasons,season],{id:season.id,data:next});closeDialog(true);toast(`已建立${name}`);
+ validateLeague(next);await saveSeasons([...seasons,season],{id:season.id,data:next},`建立${name}`);closeDialog(true);toast(`已建立${name}`);
 }
 // 管理者換了賽季：所有開著的網頁都改連到新的那一屆
 function checkLive(){
@@ -2261,6 +2309,13 @@ function showHomeScreen(){
 }
 // 更新日誌的唯一資料來源。每次更新在最前面加一筆；專案文件「暗月聯賽更新日誌」也由這裡產生。
 const CHANGELOG=[
+ {version:'2.4',date:'2027-01-01',title:'修改紀錄和自動備份',
+  added:[
+   '修改紀錄：管理者改成績、玩家名單、投票或賽季時，自動記下誰在什麼時候改了什麼',
+   '自動備份：當天第一次修改前存一份到雲端，刪除、重設和還原前再各存一份',
+   '管理者可以在「雲端與備份」直接還原、下載或刪除雲端備份'],
+  changed:[
+   '還原備份時，玩家的登入帳號照現在的，不會跟著備份倒退']},
  {version:'2.3',date:'2027-01-01',title:'成績隱私、新的 MVP 投票、公布 MVP 和 SVP',
   added:[
    '結束投票後馬上公布 MVP（獲勝陣營得票最高）和 SVP（落敗陣營得票最高），同票都算',
@@ -2353,6 +2408,7 @@ function render(){
   $('#app .storage-card')?.remove();
  }
  updateStatus();
+ syncHistory();
 }
 function overviewActions(){return button('匯出備份','export',false,'download')+(matchesOpen()?button('新增對局','new-match',true,'plus',canEditMatch()?'':'disabled'):'');}
 // 沒登入或還沒核准的人看到的首頁：申請狀態＋公開摘要。
@@ -2576,6 +2632,109 @@ function adminPanel(){
  const free=data.players.filter(p=>p.accountUid&&!admins.some(a=>a.uid===p.accountUid)).sort((a,b)=>a.name.localeCompare(b.name,'zh-Hant'));
  return box(`<p class="note">管理者可以修改對局、玩家名單和審核申請。${PRESET_LEAGUE==='darkmoon-test'?'<b>測試版和正式聯賽共用管理者名單，在這裡加入或移除會真的生效。</b>':''}</p>${[...admins].sort((a,b)=>b.owner-a.owner).map(a=>`<div class="admin-row"><span>${esc(adminName(a.uid))} ${a.owner?badge('社長'):''}</span>${a.owner||a.uid===cloudUser?.uid?'':button('移除','admin-remove',false,'',`data-id="${esc(a.uid)}"`)}</div>`).join('')}<div class="field" style="margin-top:16px"><label for="admin-pick">加入管理者</label><select id="admin-pick">${option('',free.length?'選擇已核准的玩家':'沒有可以加入的玩家','')}${free.map(p=>option(p.accountUid,p.name,'')).join('')}</select><small class="muted">對方要先登入聯賽，並通過審核。</small></div><div class="actions">${button('設為管理者','admin-add',true,'',free.length?'':'disabled')}</div>`);
 }
+// ===== 修改紀錄和自動備份 =====
+// 每次存檔時比較前後差異，寫下改了什麼。紀錄和備份都和成績一起存，不會只存一半。只有管理者看得到。
+const LOG_MAX=3800,LOG_PAGE=30,BACKUP_PAGE=10;
+const matchName=m=>`第 ${m.number} 場`;
+function describeChange(old,next){
+ const lines=[],touched=new Set(),name=id=>(next.players.find(p=>p.id===id)||old.players.find(p=>p.id===id))?.name||'（空位）',to=(k,a,b)=>`${k}：${a||'（空白）'} → ${b||'（空白）'}`;
+ const was=new Map(old.players.map(p=>[p.id,p])),now=new Map(next.players.map(p=>[p.id,p]));
+ next.players.forEach(p=>{
+  const o=was.get(p.id);if(!o){lines.push(`新增玩家「${p.name}」（${p.member?'社員':'非社員'}${p.accountUid?'，已綁定帳號':''}）`);return;}
+  const c=[];if(o.name!==p.name)c.push(`改名，原本是「${o.name}」`);if(!!o.member!==!!p.member)c.push(p.member?'改為社員':'改為非社員');
+  if((o.accountUid||'')!==(p.accountUid||''))c.push(!p.accountUid?'解除帳號綁定':o.accountUid?'換綁另一個帳號':'綁定帳號');
+  if((o.publicName||'')!==(p.publicName||''))c.push(p.publicName?`公開暱稱改為「${p.publicName}」`:'拿掉公開暱稱');
+  if(c.length)lines.push(`玩家「${p.name}」：${c.join('，')}`);
+ });
+ old.players.forEach(p=>{if(!now.has(p.id))lines.push(`刪除玩家「${p.name}」`);});
+ const before=new Map(old.matches.map(m=>[m.id,m])),state=m=>m.status==='completed'?'已完成':'草稿';
+ next.matches.forEach(m=>{
+  const o=before.get(m.id);if(!o){touched.add(m.id);lines.push(`新增${matchName(m)}（${m.board||'還沒選版型'}，${m.winner?m.winner+'勝，':''}${state(m)}）`);return;}
+  const c=[];
+  if(o.number!==m.number)c.push(to('場次',o.number,m.number));if((o.board||'')!==(m.board||''))c.push(to('版型',o.board,m.board));
+  if((o.winner||'')!==(m.winner||''))c.push(to('勝方',o.winner,m.winner));if((o.date||'')!==(m.date||''))c.push(to('日期',o.date,m.date));
+  if((o.god||'')!==(m.god||''))c.push(to('上帝',o.god&&name(o.god),m.god&&name(m.god)));if(state(o)!==state(m))c.push(to('狀態',state(o),state(m)));
+  if((o.notes||'')!==(m.notes||''))c.push('改了備註');
+  const gods=x=>[...(x.godVotes||[])].sort().join();if(gods(o)!==gods(m))c.push(`上帝票：${(m.godVotes||[]).map(name).join('、')||'清空'}`);
+  for(let seat=1;seat<=12;seat++){
+   const a=o.entries.find(e=>e.seat===seat)||{},b=m.entries.find(e=>e.seat===seat)||{},d=[];
+   if((a.playerId||'')!==(b.playerId||''))d.push(to('玩家',a.playerId&&name(a.playerId),b.playerId&&name(b.playerId)));
+   for(const [k,label] of [['role','角色'],['faction','陣營']])if((a[k]||'')!==(b[k]||''))d.push(to(label,a[k],b[k]));
+   if((a.violation||'無')!==(b.violation||'無'))d.push(to('違規',a.violation||'無',b.violation||'無'));
+   if((a.mvpVotes||0)!==(b.mvpVotes||0))d.push(to('MVP 票',String(a.mvpVotes||0),String(b.mvpVotes||0)));
+   if(a.baseScore!==undefined&&b.baseScore!==undefined&&a.baseScore!==b.baseScore)d.push(to('基本分',String(a.baseScore),String(b.baseScore)));
+   if(d.length)c.push(`${seat} 號${b.playerId||a.playerId?' '+name(b.playerId||a.playerId):''}：${d.join('，')}`);
+  }
+  if(c.length){touched.add(m.id);lines.push(matchName(m),...c.map(x=>'・'+x));}
+ });
+ old.matches.forEach(m=>{if(!next.matches.some(x=>x.id===m.id)){touched.add(m.id);lines.push(`刪除${matchName(m)}（${m.board||'還沒選版型'}，${state(m)}）`);}});
+ if(JSON.stringify(old.rules)!==JSON.stringify(next.rules))lines.push('改了計分規則');
+ if(JSON.stringify(old.accounts||{})!==JSON.stringify(next.accounts||{}))lines.push('改了登入帳號的設定');
+ if(!lines.length)return null;
+ return {action:touched.size?'修改對局':lines.some(x=>/玩家/.test(x))?'修改玩家名單':'修改設定',text:cutLines(lines),matchId:touched.size===1?[...touched][0]:''};
+}
+function cutLines(lines){let text='';for(let i=0;i<lines.length;i++){if(text.length+lines[i].length>LOG_MAX)return text+`\n…另外還有 ${lines.length-i} 項`;text+=(text?'\n':'')+lines[i];}return text;}
+// 存檔時一起寫的紀錄和備份。before 有值時，不管今天有沒有備份過都再存一份。
+function historyFor(old,next,meta={}){
+ const d=describeChange(old,next);if(!d&&!meta.action)return null;
+ const plain=copy(old);delete plain.accounts;
+ return {log:{...(d||{text:'內容沒有變',matchId:''}),...(meta.action?{action:meta.action}:{})},backup:{id:meta.before?'':today(),reason:meta.before||'當天第一次修改前',payload:JSON.stringify(plain)}};
+}
+// 不經過存檔的動作（投票、管理者名單）另外記。記不進去不影響原本的動作。
+async function note(action,text,matchId=''){try{await cloud?.addLog?.({action,text,matchId});}catch(error){console.warn('修改紀錄沒有寫入',error?.code||error);}if(route==='settings')loadHistory();}
+const emptyHistory=()=>({of:null,version:-1,logs:null,more:false,logError:false,backups:null,moreBackups:false,backupError:false,loading:false,loadingBackups:false});
+let history_=emptyHistory();
+const historyOn=()=>mode==='cloud'&&manager()&&!!cloud?.listLog&&cloudReady;
+async function loadHistory(size=Math.max(LOG_PAGE,history_.logs?.length||0)){
+ if(!historyOn()||history_.loading)return;
+ const session=cloud,h=history_;h.loading=true;h.version=version();
+ try{const list=await session.listLog(size+1);h.more=list.length>size;h.logs=list.slice(0,size);h.logError=false;}catch(error){h.logError=true;console.warn('修改紀錄讀取失敗',error?.code||error);}
+ h.loading=false;if(session===cloud&&h===history_)paintHistory();
+}
+async function loadBackups(size=BACKUP_PAGE){
+ if(!historyOn()||history_.loadingBackups)return;
+ const session=cloud,h=history_;h.loadingBackups=true;h.backupError=false;paintHistory();
+ try{const list=await session.listBackups(size+1);h.moreBackups=list.length>size;h.backups=list.slice(0,size);}catch(error){h.backupError=true;console.warn('自動備份讀取失敗',error?.code||error);}
+ h.loadingBackups=false;if(session===cloud&&h===history_)paintHistory();
+}
+const whoDid=uid=>data.players.find(p=>p.accountUid===uid)?.name||(uid===cloudUser?.uid?'你（'+cloudUser.email+'）':'其他管理者');
+function historyPanel(){
+ const h=history_;
+ const logs=h.logError?`<p class="note">讀不到修改紀錄，請確認網路後再按「重新整理」。</p>`:!h.logs?'<p class="note">正在讀取…</p>':!h.logs.length?'<p class="note">還沒有紀錄。從 2.4 版開始，每次存檔都會記在這裡。</p>':h.logs.map(l=>{const lines=l.text.split('\n');return `<details class="log-row" ${lines.length<4?'open':''}><summary><b>${esc(l.action)}</b><span class="muted small">${voteTime(l.createdAt)} · ${esc(whoDid(l.createdBy))}</span>${lines.length<4?'':`<span class="log-peek">${esc(lines[0].slice(0,40))}，看全部 ${lines.length} 行</span>`}</summary><p>${lines.map(esc).join('<br>')}</p></details>`;}).join('');
+ const backups=h.loadingBackups?'<p class="note">正在讀取…</p>':h.backupError?'<p class="note">讀不到自動備份，請確認網路後再試一次。</p>':!h.backups?`<div class="actions">${button('看有哪些備份','backup-list')}${button('現在備份一份','backup-now')}</div>`:(h.backups.length?h.backups.map(b=>`<div class="backup-row"><span><b>${voteTime(b.createdAt)}</b><span class="muted small">${esc(b.reason||'')} · ${b.players} 位玩家、${b.games} 場</span></span><span class="actions">${button('還原','backup-restore',false,'',`data-id="${esc(b.id)}" ${editable()?'':'disabled'}`)}${button('下載','backup-download',false,'',`data-id="${esc(b.id)}"`)}${button('刪除','backup-delete',false,'',`data-id="${esc(b.id)}"`)}</span></div>`).join(''):'<p class="note">還沒有自動備份。下一次修改成績時會自動存第一份。</p>')+`<div class="actions" style="margin-top:14px">${h.moreBackups?button('看更早的','backup-more'):''}${button('現在備份一份','backup-now')}</div>`;
+ return `<div class="history-grid" id="history"><section class="panel form-panel"><h2>修改紀錄</h2><p class="note">${esc(liveSeason().name)}的成績、玩家名單、投票和賽季，誰在什麼時候改了什麼。只有管理者看得到。</p>${logs}<div class="actions" style="margin-top:14px">${h.more?button('看更早的','log-more'):''}${button('重新整理','log-reload')}</div></section><section class="panel form-panel"><h2>自動備份</h2><p class="note">當天第一次修改前，會自動存一份到雲端；刪除對局、重設對局、刪除玩家和還原備份之前，也會各存一份。不含 Email 和預設密碼。</p>${backups}</section></div>`;
+}
+function paintHistory(){const box=$('#history');if(!box||!historyOn())return;const open=new Set([...box.querySelectorAll('.log-row')].map((x,i)=>x.open?i:-1)),same=box.dataset.first===(history_.logs?.[0]?.id||'');box.outerHTML=historyPanel();const next=$('#history');next.dataset.first=history_.logs?.[0]?.id||'';if(same)next.querySelectorAll('.log-row').forEach((x,i)=>{if(i<open.size)x.open=open.has(i);});}
+// 換帳號、換賽季就清掉；資料有新版本時重新讀
+function syncHistory(){
+ const key=cloud&&cloudUser?cloudUser.uid+'|'+liveId:'';if(history_.of!==key)history_={...emptyHistory(),of:key};
+ if(route==='settings'&&historyOn()&&!history_.loading&&(!history_.logs&&!history_.logError||history_.version!==version()))loadHistory();
+}
+async function historyAction(action,id){
+ if(action==='log-reload'){await loadHistory();return;}
+ if(action==='log-more'){await loadHistory((history_.logs?.length||0)+LOG_PAGE);return;}
+ if(action==='backup-list'){await loadBackups();return;}
+ if(action==='backup-more'){await loadBackups((history_.backups?.length||0)+BACKUP_PAGE);return;}
+ if(!historyOn())throw new Error('請先以管理者登入雲端聯賽。');
+ if(action==='backup-now'){const plain=copy(liveData);delete plain.accounts;await cloud.addBackup({reason:'手動備份',payload:JSON.stringify(plain),revision});toast('已備份到雲端');await loadBackups();return;}
+ const b=history_.backups?.find(x=>x.id===id);if(!b)throw new Error('找不到這份備份，請重新讀取。');
+ const when=voteTime(b.createdAt);
+ if(action==='backup-download'){saveBackup(JSON.parse(b.payload),`${liveSeason().name}-雲端備份`);toast('已下載備份。檔案裡有玩家名字，請不要公開。');}
+ if(action==='backup-delete'){if(!confirm(`刪除 ${when} 的備份？刪除後不能復原，不影響目前的成績。`))return;await cloud.removeBackup(id);await note('刪除備份',`刪除 ${when} 的備份`);toast('已刪除這份備份');await loadBackups();}
+ if(action==='backup-restore'){const next=JSON.parse(b.payload);if(await restoreData(next,version(),`還原成 ${when} 的備份`))await loadBackups();}
+}
+// 還原：上傳的檔案和雲端的備份都走這裡。帳號設定留用現在的。
+async function restoreData(next,expected,title){
+ needOpenSeason();if(polls.some(p=>p.status==='open'))throw new Error('還有 MVP 投票沒結束。請先結束投票，再還原備份。');
+ delete next.accounts;validateLeague(next);
+ if(data.accounts){const ids=new Set(next.players.map(p=>p.id));next.accounts=Object.fromEntries(Object.entries(copy(data.accounts)).filter(([id])=>ids.has(id)));}
+ // 備份之後才綁定或解除的帳號，照現在的，不然核准名單會跟著倒退
+ const bound=new Map(data.players.map(p=>[p.id,p.accountUid||''])),used=new Set([...bound.values()].filter(Boolean));
+ next.players.forEach(p=>{const uid=bound.has(p.id)?bound.get(p.id):used.has(p.accountUid)?'':p.accountUid;if(uid)p.accountUid=uid;else delete p.accountUid;});
+ const lost=data.players.filter(p=>p.accountUid&&!next.players.some(x=>x.id===p.id));
+ if(!confirm(`還原後會取代目前${mode==='cloud'?'雲端':'本機'}的${liveSeason().name}：${next.players.length} 位玩家、${next.matches.length} 場紀錄（現在是 ${data.players.length} 位、${data.matches.length} 場）。${mode==='cloud'?'\n\n還原前會先自動備份現在的資料。':''}${lost.length?`\n\n這些玩家不在備份裡，還原後要重新申請：${lost.map(p=>p.name).join('、')}`:''}\n\n確定繼續？`))return false;
+ await commit(next,expected,{action:title,before:'還原備份前'});toast('備份已還原');return true;
+}
 function showPrivacy(){
  openDialog(dialogHeader('隱私權說明')+`<div class="dialog-body privacy-body"><p>師大狼人殺社的暗月聯賽會保存下面這些資料，存在 Google 的 Firebase。</p>
  <h3>登入</h3><p>Google 提供的信箱、名字和大頭貼網址，存在 Firebase 的登入系統。聯賽網頁只會用到信箱。密碼不會給我們看到，除非是管理者替你設的預設密碼。</p>
@@ -2583,18 +2742,19 @@ function showPrivacy(){
  <h3>聯賽成績</h3><p>名字、是不是社員，以及每一場的座位、身分、輸贏、扣分和 MVP 票數。你自己的每一場成績，只有你和管理者看得到。其他核准的玩家只看得到你的名字、名次、場次、平均分，還有你拿到 MVP、SVP 或榮譽榜項目的紀錄。沒核准的人只看得到用代號的摘要，你同意時才會顯示暱稱。</p>
  <p>開新賽季時，玩家名單會帶到下一屆；以前每一屆的成績會繼續保留在「歷屆紀錄」。</p>
  <h3>MVP 投票</h3><p>你投給誰、投票時間和登入的信箱。投票明細和票數只有管理者看得到，你可以看到自己投給誰、自己拿到幾票。投票頁會寫出那一場的座位、角色和陣營，只有那一場的玩家、上帝和管理者看得到。</p>
- <h3>查詢、修改或刪除</h3><p>想看、改或刪除自己的資料，直接跟社長或幹部說。刪除帳號後不能再登入；已經打完的對局，名字會改成代號，成績紀錄仍會保留，才不會影響其他人的積分。</p></div>`,'account');
+ <h3>修改紀錄和自動備份</h3><p>管理者改成績、玩家名單或投票時，會記下是誰、什麼時候、改了什麼。修改前也會自動備份一份聯賽資料，裡面有玩家名字和每場成績，不含信箱和密碼。這兩樣只有管理者看得到。</p>
+ <h3>查詢、修改或刪除</h3><p>想看、改或刪除自己的資料，直接跟社長或幹部說。刪除帳號後不能再登入；已經打完的對局，名字會改成代號，成績紀錄仍會保留，才不會影響其他人的積分。修改紀錄和舊備份裡的名字，也可以請社長刪除。</p></div>`,'account');
 }
 function renderSettings(){
- return header('雲端與備份','先在本機記錄，準備好後再連接 Firebase。')+(mode==='cloud'&&manager()?adminPanel():'')+`<div class="settings-grid"><div><section class="panel form-panel"><h2>Firebase 連線設定</h2><p>貼上 Firebase 網頁應用程式的公開設定。資料使用 Cloud Firestore，管理員透過 Email／密碼登入。</p><form id="config-form"><div class="field"><label for="firebase-config">firebaseConfig（JSON 或 Firebase 提供的設定物件）</label><textarea id="firebase-config" class="code-input" placeholder='{\n  "apiKey": "你的 API key",\n  "authDomain": "your-project.firebaseapp.com",\n  "projectId": "your-project",\n  "appId": "你的 App ID"\n}' required>${esc(configValue)}</textarea></div><div class="field"><label for="league-id">聯賽代號</label><input id="league-id" value="${esc(leagueId)}" pattern="[A-Za-z0-9_\\-]{1,60}" maxlength="60" required><small class="muted">同一份資料請使用相同代號，例如 darkmoon。</small></div><div class="actions"><button class="btn primary" type="submit" ${busy?'disabled':''}>${icon('cloud')}儲存並連接</button>${cloud?button('切回本機','disconnect'):''}</div><p class="note" style="margin:13px 0 0" id="connection-status">${esc(cloudStatus.message)}</p><div class="form-error" id="config-error" role="alert"></div></form></section><section class="panel form-panel settings-section"><h2>登入管理</h2>${cloudUser?`<p>目前帳號：${esc(cloudUser.email)}<br>${canEdit?'管理員 · 可編輯對局與名單':'檢視帳號 · 需要 admins 權限才可編輯'}</p><div class="actions">${button('登出','logout')}${canEdit&&cloudReady&&!cloudExists?button('將本機資料匯入雲端','initialize',true,'cloud'):''}</div>`:`<p>請先連接 Firebase，再使用 Console 建立的帳號登入。</p><form id="login-form"><div class="field"><label for="login-email">Email</label><input id="login-email" type="email" autocomplete="username" required ${cloud?'':'disabled'}></div><div class="field"><label for="login-password">密碼</label><input id="login-password" type="password" autocomplete="current-password" required ${cloud?'':'disabled'}></div><button class="btn primary" type="submit" ${cloud?'':'disabled'}>登入</button><div class="form-error" id="login-error" role="alert"></div></form>`}</section></div><div><section class="panel form-panel"><h2>第一次設定</h2><ol class="steps"><li>在 <a href="https://console.firebase.google.com/" target="_blank" rel="noopener">Firebase Console ↗</a> 建立專案，新增「網頁應用程式」。</li><li>建立 Cloud Firestore 資料庫，套用下載的安全規則。</li><li>在 Authentication 啟用 Email／密碼，新增管理員帳號。</li><li>在 Firestore 建立 <code>admins／你的 UID</code>，新增布林欄位 <code>enabled: true</code>。</li><li>貼上設定並登入，選擇「將本機資料匯入雲端」。已有雲端資料時直接載入。</li></ol><div class="actions">${button('下載安全規則','download-rules')}${button('完整設定說明','setup-guide')}</div><div class="note-block note">設定值會儲存在此瀏覽器。要讓其他裝置共用設定，可下載「已套用設定的 HTML」。密碼不會寫入設定或備份。</div>${button('下載已套用設定的 HTML','configured-html',false,'download','style="margin-top:15px"')}</section><section class="panel form-panel settings-section"><h2>資料備份</h2><p>JSON 備份保留玩家、對局與規則，可還原繼續使用。CSV 適合在試算表查看排名。</p><div class="actions">${button('匯出 JSON','export',false,'download')}${button('匯出排名 CSV','csv')}</div><div class="actions" style="margin-top:12px">${button('還原 JSON 備份','import',false,'',editable()?'':'disabled')}</div><input id="import-file" type="file" accept=".json,application/json" hidden><div class="note-block note">本機資料僅存在目前瀏覽器，清除網站資料可能使其消失。雲端還原會取代目前聯賽資料，操作前請先匯出備份。</div></section></div></div>`;
+ return header('雲端與備份','先在本機記錄，準備好後再連接 Firebase。')+(mode==='cloud'&&manager()?adminPanel()+(historyOn()?historyPanel():''):'')+`<div class="settings-grid"><div><section class="panel form-panel"><h2>Firebase 連線設定</h2><p>貼上 Firebase 網頁應用程式的公開設定。資料使用 Cloud Firestore，管理員透過 Email／密碼登入。</p><form id="config-form"><div class="field"><label for="firebase-config">firebaseConfig（JSON 或 Firebase 提供的設定物件）</label><textarea id="firebase-config" class="code-input" placeholder='{\n  "apiKey": "你的 API key",\n  "authDomain": "your-project.firebaseapp.com",\n  "projectId": "your-project",\n  "appId": "你的 App ID"\n}' required>${esc(configValue)}</textarea></div><div class="field"><label for="league-id">聯賽代號</label><input id="league-id" value="${esc(leagueId)}" pattern="[A-Za-z0-9_\\-]{1,60}" maxlength="60" required><small class="muted">同一份資料請使用相同代號，例如 darkmoon。</small></div><div class="actions"><button class="btn primary" type="submit" ${busy?'disabled':''}>${icon('cloud')}儲存並連接</button>${cloud?button('切回本機','disconnect'):''}</div><p class="note" style="margin:13px 0 0" id="connection-status">${esc(cloudStatus.message)}</p><div class="form-error" id="config-error" role="alert"></div></form></section><section class="panel form-panel settings-section"><h2>登入管理</h2>${cloudUser?`<p>目前帳號：${esc(cloudUser.email)}<br>${canEdit?'管理員 · 可編輯對局與名單':'檢視帳號 · 需要 admins 權限才可編輯'}</p><div class="actions">${button('登出','logout')}${canEdit&&cloudReady&&!cloudExists?button('將本機資料匯入雲端','initialize',true,'cloud'):''}</div>`:`<p>請先連接 Firebase，再使用 Console 建立的帳號登入。</p><form id="login-form"><div class="field"><label for="login-email">Email</label><input id="login-email" type="email" autocomplete="username" required ${cloud?'':'disabled'}></div><div class="field"><label for="login-password">密碼</label><input id="login-password" type="password" autocomplete="current-password" required ${cloud?'':'disabled'}></div><button class="btn primary" type="submit" ${cloud?'':'disabled'}>登入</button><div class="form-error" id="login-error" role="alert"></div></form>`}</section></div><div><section class="panel form-panel"><h2>第一次設定</h2><ol class="steps"><li>在 <a href="https://console.firebase.google.com/" target="_blank" rel="noopener">Firebase Console ↗</a> 建立專案，新增「網頁應用程式」。</li><li>建立 Cloud Firestore 資料庫，套用下載的安全規則。</li><li>在 Authentication 啟用 Email／密碼，新增管理員帳號。</li><li>在 Firestore 建立 <code>admins／你的 UID</code>，新增布林欄位 <code>enabled: true</code>。</li><li>貼上設定並登入，選擇「將本機資料匯入雲端」。已有雲端資料時直接載入。</li></ol><div class="actions">${button('下載安全規則','download-rules')}${button('完整設定說明','setup-guide')}</div><div class="note-block note">設定值會儲存在此瀏覽器。要讓其他裝置共用設定，可下載「已套用設定的 HTML」。密碼不會寫入設定或備份。</div>${button('下載已套用設定的 HTML','configured-html',false,'download','style="margin-top:15px"')}</section><section class="panel form-panel settings-section"><h2>資料備份</h2><p>JSON 備份保留玩家、對局與規則，可還原繼續使用。CSV 適合在試算表查看排名。</p><div class="actions">${button('匯出 JSON','export',false,'download')}${button('匯出排名 CSV','csv')}</div><div class="actions" style="margin-top:12px">${button('還原 JSON 備份','import',false,'',editable()?'':'disabled')}</div><input id="import-file" type="file" accept=".json,application/json" hidden><div class="note-block note">本機資料僅存在目前瀏覽器，清除網站資料可能使其消失。雲端還原會取代目前這一屆的資料，還原前會自動備份一份。</div></section></div></div>`;
 }
 
-async function commit(next,expected){
+async function commit(next,expected,meta){
  if(!editable())throw new Error(mode==='cloud'?'目前無雲端寫入權限，或尚未恢復連線。':'目前正在儲存，請稍候。');
  if(expected!==version())throw new Error('資料已在其他視窗或裝置更新。請關閉後重新開啟，再套用這次修改。');
  validateLeague(next);busy=true;document.body.classList.add('busy');
  try{
-  if(mode==='cloud'){const session=cloud;const r=await session.save(next,revision);if(cloud===session&&mode==='cloud'&&revision<=r){liveData=data=next;revision=r;}}
+  if(mode==='cloud'){const session=cloud;const r=await session.save(next,revision,historyFor(liveData,next,meta));if(cloud===session&&mode==='cloud'&&revision<=r){liveData=data=next;revision=r;}}
   else{const existing=JSON.parse(localStorage.getItem(KEY)||'null');if(existing&&existing.revision!==localRevision)throw new Error('另一個視窗已更新資料，請重新整理後再試。');const nextRevision=localRevision+1;localStorage.setItem(KEY,JSON.stringify({revision:nextRevision,data:next}));localRevision=nextRevision;localData=next;liveData=data=next;storageError='';}
  }finally{busy=false;document.body.classList.remove('busy');}
  render();
@@ -2831,7 +2991,7 @@ async function importVotes(id){
  m.entries.forEach(e=>{if(e.playerId)e.mvpVotes=(Number(t.counts[e.playerId])||0)+(gods.includes(e.playerId)?1:0);});
  if(gods.length)m.godVotes=gods;else delete m.godVotes;
  if(m.winner&&m.board&&m.entries.length===12&&m.entries.every(e=>e.playerId&&e.role&&e.faction))m.status='completed';
- await commit(next,version());return {god:gods.length,done:completed(m),mvp:completed(m)?topNames(m,true):'',svp:completed(m)?topNames(m,false):''};
+ await commit(next,version(),{action:'結束投票，帶入票數'});return {god:gods.length,done:completed(m),mvp:completed(m)?topNames(m,true):'',svp:completed(m)?topNames(m,false):''};
 }
 function updateScores(){const m=readMatch();document.querySelectorAll('#match-form [data-seat]').forEach(row=>{const e=m.entries.find(e=>e.seat===Number(row.dataset.seat));let score='—';try{if(e&&e.faction&&m.winner&&Number.isFinite(e.baseScore)&&Number.isFinite(e.mvpVotes))score=short(scoreEntry(e,m,data.rules));}catch{}$('.entry-score',row).textContent=score;});}
 function editPlayer(id){
@@ -2923,15 +3083,16 @@ async function handleAction(action,id){
    else{wantLink=false;await cloud.loginGoogle();closeDialog(true);toast('已登入，正在確認資格');}
   }catch(error){const box=$('#account-google-error');if(box){box.textContent=error.message;return;}throw error;}
  }
+ if(action.startsWith('log-')||action.startsWith('backup-')){await historyAction(action,id);return;}
  if(action==='privacy')showPrivacy();
- if(action==='admin-add'){const p=data.players.find(x=>x.accountUid&&x.accountUid===$('#admin-pick')?.value);if(!p)throw new Error('請先選擇玩家。');if(!confirm(`把「${p.name}」設為管理者？對方可以修改對局、玩家名單和審核申請。`))return;await cloud.setAdmin(p.accountUid,true);toast(`已把「${p.name}」設為管理者`);}
- if(action==='admin-remove'){const name=adminName(id);if(!confirm(`移除「${name}」的管理者資格？對方的玩家資料和成績不受影響。`))return;await cloud.setAdmin(id,false);toast(`已移除「${name}」的管理者資格`);}
+ if(action==='admin-add'){const p=data.players.find(x=>x.accountUid&&x.accountUid===$('#admin-pick')?.value);if(!p)throw new Error('請先選擇玩家。');if(!confirm(`把「${p.name}」設為管理者？對方可以修改對局、玩家名單和審核申請。`))return;await cloud.setAdmin(p.accountUid,true);note('管理者',`把「${p.name}」設為管理者`);toast(`已把「${p.name}」設為管理者`);}
+ if(action==='admin-remove'){const name=adminName(id);if(!confirm(`移除「${name}」的管理者資格？對方的玩家資料和成績不受影響。`))return;await cloud.setAdmin(id,false);note('管理者',`移除「${name}」的管理者資格`);toast(`已移除「${name}」的管理者資格`);}
  if(action==='claim-withdraw'){if(!confirm('確定撤回申請？'))return;await cloud.removeClaim(cloudUser.uid);toast('已撤回申請');}
  if(action==='switch-email'){if(!confirm('接下來請用原本的 Email 登入，再連結這個 Google 帳號。要繼續嗎？'))return;await cloud.discardNewAccount();wantLink=true;render();showAccount();}
  if(action==='claim-new')await approveClaim(id,'');
  if(action==='claim-guest')await approveClaim(id,'',false);
  if(action==='claim-bind'){const sel=$('#claim-player-'+CSS.escape(id));if(!sel?.value)throw new Error('請先選擇名單上的玩家。');await approveClaim(id,sel.value);}
- if(action==='claim-reject'){const c=claims.find(x=>x.uid===id);if(!c||!confirm(`拒絕「${c.name}」的申請？對方可以再次申請。`))return;await cloud.removeClaim(id);claimPick.delete(id);toast('已拒絕申請');}
+ if(action==='claim-reject'){const c=claims.find(x=>x.uid===id);if(!c||!confirm(`拒絕「${c.name}」的申請？對方可以再次申請。`))return;await cloud.removeClaim(id);claimPick.delete(id);note('拒絕申請',`「${c.name}」的申請`);toast('已拒絕申請');}
  if(action==='provision')showProvision();
  if(action==='send-reset'){const email=data.accounts?.[editingPlayerId]?.email;if(!cloud||!email)throw new Error('這位玩家還沒有儲存 Email。');await cloud.resetPassword(email);toast(`已寄出重設密碼信到 ${email}`);}
  if(action==='reset-password'){const out=$('#account-login-error');try{if(!cloud)throw new Error('尚未連接 Firebase，無法寄送重設密碼信。');await cloud.resetPassword($('#account-email')?.value||'');if(out)out.textContent='';toast('若這個 Email 已註冊，重設密碼信已寄出，請檢查信箱（含垃圾信匣）。');}catch(error){if(out){out.textContent=error.message;return;}throw error;}}
@@ -2941,9 +3102,9 @@ async function handleAction(action,id){
   const god=rows.filter(row=>$('[data-god]',row).checked&&$('[data-field=playerId]',row).value).length;
   editorDirty=true;updateScores();const godText=g?`，上帝票 ${god} 票（由上帝投票帶入）`:god?`，上帝票 ${god} 票（手動勾選）`:'；上帝尚未投票，也可以直接在「上帝票」欄勾選';toast(poll.status==='open'?`已帶入目前的玩家票共 ${total} 票${godText}。投票尚未結束，票數可能再變動。`:`已帶入玩家票共 ${total} 票${godText}。確認後請按「儲存對局」。`,poll.status==='open');}
  if(['new-match','open-voting','reset-match','delete-match','import'].includes(action))needOpenSeason();
- if(action==='open-voting'){if(mode!=='cloud')throw new Error('請先將聯賽匯入 Firebase。');const m=data.matches.find(x=>x.id===id);const god=pollGod(m),seats=m.entries.filter(e=>e.playerId);const missing=seats.filter(e=>!data.players.find(p=>p.id===e.playerId)?.accountUid),unbound=missing.length;if(!m.winner)throw new Error('請先填獲勝陣營並儲存。遊戲結束、公開身分後才開放投票。');if(!confirm(`開放後，這一場的玩家和上帝會看到座位、角色和陣營，並開始投票。陣營登記錯的話，要重設才能改，請先確認都正確。${unbound?`\n\n有 ${unbound} 位場上玩家還沒綁定帳號，綁定前不能投票：${missing.map(e=>`${e.seat} 號 ${e.playerName}`).join('、')}\n`:''}${god.name?(god.uid?`\n本場上帝「${god.name}」登入後可投不公開的上帝票。`:`\n本場上帝「${god.name}」尚未綁定帳號，上帝票需由管理者在投票頁代投。`):'\n尚未指定本場上帝，上帝票由管理者在投票頁代投。'}\n確定開放？`))return;await cloud.voting.open(m,{godUid:god.uid,seatUids:pollSeatUids(seats.map(e=>e.playerId))});toast('已開放投票，場上玩家和上帝登入後會直接看到');}
+ if(action==='open-voting'){if(mode!=='cloud')throw new Error('請先將聯賽匯入 Firebase。');const m=data.matches.find(x=>x.id===id);const god=pollGod(m),seats=m.entries.filter(e=>e.playerId);const missing=seats.filter(e=>!data.players.find(p=>p.id===e.playerId)?.accountUid),unbound=missing.length;if(!m.winner)throw new Error('請先填獲勝陣營並儲存。遊戲結束、公開身分後才開放投票。');if(!confirm(`開放後，這一場的玩家和上帝會看到座位、角色和陣營，並開始投票。陣營登記錯的話，要重設才能改，請先確認都正確。${unbound?`\n\n有 ${unbound} 位場上玩家還沒綁定帳號，綁定前不能投票：${missing.map(e=>`${e.seat} 號 ${e.playerName}`).join('、')}\n`:''}${god.name?(god.uid?`\n本場上帝「${god.name}」登入後可投不公開的上帝票。`:`\n本場上帝「${god.name}」尚未綁定帳號，上帝票需由管理者在投票頁代投。`):'\n尚未指定本場上帝，上帝票由管理者在投票頁代投。'}\n確定開放？`))return;await cloud.voting.open(m,{godUid:god.uid,seatUids:pollSeatUids(seats.map(e=>e.playerId))});note('開放投票',matchName(m),id);toast('已開放投票，場上玩家和上帝登入後會直接看到');}
  if(action==='close-voting'){{const p=polls.find(x=>x.id===id),left=p?Object.keys(p.seatUids||{}).filter(u=>u!==p.godUid&&!p.ballots.some(b=>b.uid===u)).length:0,noGod=p&&!godBallotOf(p);if(!confirm(`確定結束本場投票？${left||noGod?`\n\n還沒投票：${[left?left+' 位場上玩家':'',noGod?'上帝':''].filter(Boolean).join('、')}。`:''}\n\n結束後不能再投。票數會自動帶入成績，並公布 MVP 和 SVP 的名字。`))return;}await cloud.voting.close(id);try{const r=await importVotes(id);toast(`投票已結束${r.done?'，已計入成績':'，票數已帶入，但這場還是草稿'}${r.mvp?'。MVP：'+r.mvp:''}${r.svp?'，SVP：'+r.svp:''}${r.god?'':'（沒有上帝票）'}`);}catch(error){toast(`投票已結束，但票數沒有帶入成績（${error.message}）。請到對局紀錄打開這場，按「帶入投票票數」。`,true);}}
- if(action==='cast-god-vote'){if(!cloudUser){showAccount();return;}const choices=[...document.querySelectorAll('[name=god-'+CSS.escape(id)+']:checked')].map(el=>el.value);if(choices.length<1)throw new Error('上帝票請至少選擇 1 位玩家。');if(choices.length>3)throw new Error('上帝最多只能選 3 位玩家。');{const need=voteNeed(polls.find(p=>p.id===id),choices);if(need)throw new Error('還不能送出：'+need+'。');}if(!confirm(`確定以上帝身分投給這 ${choices.length} 位玩家？送出後不能更改。`))return;try{await cloud.voting.voteGod(id,choices);}catch(error){if(/permission/i.test(error?.code||''))throw new Error('上帝票被拒絕：請管理者先到 Firebase 發布新版安全規則（支援不公開的上帝投票）。');throw error;}godDraft.delete(id);toast(`上帝票已送出，共 ${choices.length} 票（不公開）`);}
+ if(action==='cast-god-vote'){if(!cloudUser){showAccount();return;}const choices=[...document.querySelectorAll('[name=god-'+CSS.escape(id)+']:checked')].map(el=>el.value);if(choices.length<1)throw new Error('上帝票請至少選擇 1 位玩家。');if(choices.length>3)throw new Error('上帝最多只能選 3 位玩家。');{const need=voteNeed(polls.find(p=>p.id===id),choices);if(need)throw new Error('還不能送出：'+need+'。');}if(!confirm(`確定以上帝身分投給這 ${choices.length} 位玩家？送出後不能更改。`))return;try{await cloud.voting.voteGod(id,choices);{const p=polls.find(x=>x.id===id);if(manager()&&p?.godUid!==cloudUser.uid)note('代投上帝票',matchName(p),id);}}catch(error){if(/permission/i.test(error?.code||''))throw new Error('上帝票被拒絕：請管理者先到 Firebase 發布新版安全規則（支援不公開的上帝投票）。');throw error;}godDraft.delete(id);toast(`上帝票已送出，共 ${choices.length} 票（不公開）`);}
  if(action==='cast-vote'){if(!cloudUser){showAccount();return;}const choices=[...document.querySelectorAll('[name=vote-'+CSS.escape(id)+']:checked')].map(el=>el.value);if(choices.length<1)throw new Error('請至少選擇 1 位 MVP。');if(choices.length>3)throw new Error('最多只能選 3 位 MVP。');{const need=voteNeed(polls.find(p=>p.id===id),choices);if(need)throw new Error('還不能送出：'+need+'。');}const me=myPlayer();if(me&&choices.includes(me.id))throw new Error('不能投給自己。');if(!confirm(`確定投給這 ${choices.length} 位玩家？送出後不能更改。`))return;try{await cloud.voting.vote(id,choices,me?.id||'');}catch(error){if(/permission/i.test(error?.code||''))throw new Error('投票被拒絕：請管理者先到 Firebase 發布新版安全規則（2.3 版的新投票規則）。');throw error;}voteDraft.delete(id);toast(`投票成功，已投出 ${choices.length} 票`);}
  if(action==='new-match')editMatch();if(action==='edit-match')editMatch(id);if(action==='new-player')editPlayer();if(action==='edit-player')editPlayer(id);if(action==='player-detail')playerDetail(id);if(action==='matrix')matrix();if(action==='close-dialog')closeDialog();if(action==='export')exportData();if(action==='csv')exportCsv();
  if(action==='import')$('#import-file').click();
@@ -2951,8 +3112,8 @@ async function handleAction(action,id){
  if(action==='logout'){if(busy||connecting)throw new Error('請等待目前操作完成。');await cloud?.logout();localAdmin=false;closeDialog(true);if(!cloud){mode='local';liveData=data=localData;}if(fixId){fixId=null;checkLive();}render();toast('已登出，回到參與者畫面');}
  if(action==='initialize'){if(busy||connecting||!cloudReady||!canEdit)throw new Error('請等待雲端資料及管理員權限確認。');if(!confirm(`將目前 ${localData.players.length} 位玩家、${localData.matches.filter(completed).length} 場成績匯入「${leagueId}」？只會建立空白聯賽，不覆蓋既有資料。`))return;busy=true;try{await cloud.initialize(localData);toast('本機資料已匯入 Firebase');}finally{busy=false;render();}}
  if(action==='reset-match'){const fromEditor=$('#editor').open&&!!$('#match-form');if(fromEditor&&editorDirty&&!confirm('編輯中的修改尚未儲存，重設會放棄這些修改。要繼續嗎？'))return;if(!editable())throw new Error('目前無法編輯這場對局。');showReset(id,fromEditor);}
- if(action==='delete-match'){if(!confirm('確定刪除此對局？積分將重新計算。'))return;if(polls.some(p=>p.id===editingMatch.id))throw new Error('已開放投票的對局不可刪除。');const next=copy(data);next.matches=next.matches.filter(m=>m.id!==editingMatch.id);await commit(next,editingVersion);closeDialog(true);toast('已刪除對局');}
- if(action==='delete-player'){if(data.matches.some(m=>m.entries.some(e=>e.playerId===editingPlayerId)))throw new Error('此玩家仍有對局紀錄，請先在對局中移除該玩家。');if(data.matches.some(m=>m.god===editingPlayerId))throw new Error('此玩家擔任過某場的上帝，請先在該場對局改掉上帝。');if(!confirm('確定刪除此玩家？'))return;const next=copy(data);next.players=next.players.filter(p=>p.id!==editingPlayerId);if(next.accounts)delete next.accounts[editingPlayerId];await commit(next,editingVersion);closeDialog(true);toast('已刪除玩家');}
+ if(action==='delete-match'){if(!confirm('確定刪除此對局？積分將重新計算。'))return;if(polls.some(p=>p.id===editingMatch.id))throw new Error('已開放投票的對局不可刪除。');const next=copy(data);next.matches=next.matches.filter(m=>m.id!==editingMatch.id);await commit(next,editingVersion,{before:`刪除第 ${editingMatch.number} 場前`});closeDialog(true);toast('已刪除對局');}
+ if(action==='delete-player'){if(data.matches.some(m=>m.entries.some(e=>e.playerId===editingPlayerId)))throw new Error('此玩家仍有對局紀錄，請先在對局中移除該玩家。');if(data.matches.some(m=>m.god===editingPlayerId))throw new Error('此玩家擔任過某場的上帝，請先在該場對局改掉上帝。');if(!confirm('確定刪除此玩家？'))return;const next=copy(data);next.players=next.players.filter(p=>p.id!==editingPlayerId);if(next.accounts)delete next.accounts[editingPlayerId];await commit(next,editingVersion,{before:'刪除玩家前'});closeDialog(true);toast('已刪除玩家');}
  if(action==='download-rules'){download('firestore.rules',window.DARKMOON_RULES||await fetch('./firestore.rules').then(r=>r.text()),'text/plain');}
  if(action==='setup-guide'){const text=window.DARKMOON_GUIDE||await fetch('./setup-guide.md').then(r=>r.text());download('Firebase設定說明.md',text,'text/markdown;charset=utf-8');}
  if(action==='configured-html')await configuredHtml();
@@ -3023,7 +3184,7 @@ document.addEventListener('submit',async event=>{
     voteDraft.delete(id);ballotLogOpen.delete(id);
    }
    const next=copy(data);const i=next.matches.findIndex(x=>x.id===id);next.matches[i]=resetMatchData(next.matches[i],clearSeats);
-   await commit(next,editingVersion);closeDialog(true);toast(hadPoll?'已重設對局並刪除投票，設定好後可再按「開放投票」':'已重設對局，回到草稿');
+   await commit(next,editingVersion,{action:hadPoll?'重設對局，刪除投票':'重設對局',before:`重設第 ${next.matches[i].number} 場前`});closeDialog(true);toast(hadPoll?'已重設對局並刪除投票，設定好後可再按「開放投票」':'已重設對局，回到草稿');
   }
   if(form.id==='match-form'){
    $('#match-error').textContent='';const m=readMatch(),poll=polls.find(p=>p.id===m.id);let pollPatch=null;
@@ -3078,7 +3239,7 @@ document.addEventListener('change',event=>{const box=event.target;if(!box.matche
 document.addEventListener('change',event=>{const sel=event.target;if(!sel.matches?.('[data-claim-player]'))return;claimPick.set(sel.dataset.claimPlayer,sel.value);render();});
 document.addEventListener('input',event=>{if(event.target.id==='claim-name')claimDraft=event.target.value;});
 document.addEventListener('toggle',event=>{const box=event.target;if(box.matches?.('[data-ballot-log]'))ballotLogOpen.set(box.dataset.ballotLog,box.open);},true);
-document.addEventListener('change',async event=>{if(event.target.id!=='import-file')return;const file=event.target.files[0];if(!file)return;const expected=version();try{if(!manager())throw new Error('還原備份僅限管理者使用。');if(file.size>800000)throw new Error('備份檔案過大，上限為 800 KB。');const next=JSON.parse(await file.text());delete next.accounts;validateLeague(next);if(data.accounts){const ids=new Set(next.players.map(p=>p.id));next.accounts=Object.fromEntries(Object.entries(copy(data.accounts)).filter(([id])=>ids.has(id)));}if(!confirm(`還原後會取代目前${mode==='cloud'?'雲端':'本機'}資料：${next.players.length} 位玩家、${next.matches.length} 場紀錄。確定繼續？`))return;await commit(next,expected);toast('備份已還原');}catch(error){toast(error.message,true);}event.target.value='';});
+document.addEventListener('change',async event=>{if(event.target.id!=='import-file')return;const file=event.target.files[0];if(!file)return;const expected=version();try{if(!manager())throw new Error('還原備份僅限管理者使用。');if(file.size>800000)throw new Error('備份檔案過大，上限為 800 KB。');await restoreData(JSON.parse(await file.text()),expected,`用檔案還原備份（${file.name.slice(0,60)}）`);}catch(error){toast(error.message,true);}event.target.value='';});
 window.addEventListener('storage',event=>{if(event.key!==KEY)return;try{const saved=JSON.parse(event.newValue||'null');if(!saved)return;validateLeague(saved.data);localData=saved.data;localRevision=saved.revision;if(mode==='local'){liveData=data=localData;render();toast('已載入另一個視窗的最新資料');}}catch{toast('另一個視窗的資料無法讀取，請先備份。',true);}});
 window.addEventListener('beforeunload',event=>{if(editorDirty||busy){event.preventDefault();event.returnValue='';}});
 wanted=readHash();render();loadHandbook();
