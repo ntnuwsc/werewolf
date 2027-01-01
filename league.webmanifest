@@ -1,0 +1,37 @@
+{
+  "id": "/werewolf/league.html",
+  "name": "暗月聯賽",
+  "short_name": "暗月聯賽",
+  "lang": "zh-Hant",
+  "start_url": "league.html",
+  "scope": "league.html",
+  "display": "browser",
+  "background_color": "#14142a",
+  "theme_color": "#14142a",
+  "icons": [
+    {
+      "src": "league-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "league-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "league-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "league-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
