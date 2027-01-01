@@ -6,6 +6,9 @@
   <meta name="description" content="暗月聯賽的對局紀錄、玩家積分與即時排行榜。">
   <title>暗月聯賽（測試版）</title>
   <meta name="robots" content="noindex">
+  <link rel="manifest" href="league.webmanifest">
+  <link rel="apple-touch-icon" href="league-180.png">
+  <meta name="apple-mobile-web-app-title" content="暗月聯賽">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23101714'/%3E%3Cpath d='M28 8a14 14 0 1 0 4 23A14 14 0 0 1 28 8' fill='%23c7ed9b'/%3E%3C/svg%3E">
   <script>(function(){var t='';try{t=localStorage.getItem('darkmoon-theme')||localStorage.getItem('ww-theme')||'';}catch(e){}if(t==='light'||t==='gray')document.documentElement.classList.add('theme-'+t);})();</script>
   <style>@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
@@ -221,6 +224,13 @@ tr.is-me td{background:var(--c-302b40)}
  .season-line{margin-bottom:14px}.season-grid{gap:12px}
  .honour{grid-template-columns:minmax(0,1fr) auto}.honour span{grid-column:1/-1;font-size:12px}
 }
+
+/* ===== 2.2 ===== */
+.season-strip.is-fixing{position:sticky;top:0;z-index:3;flex-wrap:wrap}.season-strip.is-fixing span{flex:1;min-width:12em}
+.season-card li.award{align-items:baseline}.season-card li.award span{min-width:4.6em}.season-card li small{margin-left:auto;color:var(--muted);font-size:12px;white-space:nowrap}
+.match-check{margin:16px 0 0;font-size:14px;line-height:1.7}.match-check ul{margin:4px 0 8px;padding-left:20px}.match-check p{margin:0}
+.home-screen h3{font-size:15px;margin:20px 0 6px}.home-screen p{margin:0 0 12px}.phone-only{display:none}
+@media(max-width:800px){.phone-only{display:inline}.season-strip.is-fixing{top:calc(54px + env(safe-area-inset-top))}}
 </style>
 <script id="embedded-config">window.DARKMOON_CONFIG={"config":{"apiKey":"AIzaSyDvkMdWOtgebqY2gllppb5KPz_F0KG5-z4","authDomain":"darkmoon-league.firebaseapp.com","projectId":"darkmoon-league","appId":"1:167854828693:web:03380e57d04e9c2f8eff9c","storageBucket":"darkmoon-league.firebasestorage.app","messagingSenderId":"167854828693","measurementId":"G-ECM3D1MEBY"},"leagueId":"darkmoon-test"};</script>
 </head>
@@ -1469,8 +1479,8 @@ const accessModule=(()=>{
 const VISITOR_ROUTES = ['overview', 'seasons', 'rules'];
 const PARTICIPANT_ROUTES = ['overview', 'rank', 'me', 'voting', 'seasons', 'rules'];
 const MANAGER_ROUTES = ['overview', 'rank', 'me', 'voting', 'matches', 'players', 'requests', 'seasons', 'rules', 'trial', 'settings'];
-const ACCOUNT_ACTIONS = ['season-menu', 'season-retry', 'changelog', 'theme', 'more', 'privacy', 'google-login', 'google-link', 'claim-withdraw', 'switch-email', 'account', 'logout', 'close-dialog', 'cast-vote', 'cast-god-vote', 'reset-password', 'player-detail'];
-const MANAGEMENT_ACTIONS = ['season-end', 'season-reopen', 'season-open', 'season-new', 'season-edit', 'trial-preset', 'trial-file', 'trial-clear', 'admin-add', 'admin-remove', 'claim-new', 'claim-guest', 'claim-bind', 'claim-reject', 'open-voting','close-voting','reset-match','new-match', 'edit-match', 'delete-match', 'new-player', 'edit-player', 'delete-player', 'fill-votes', 'provision', 'send-reset', 'matrix', 'export', 'csv', 'import', 'disconnect', 'initialize', 'download-rules', 'setup-guide', 'configured-html'];
+const ACCOUNT_ACTIONS = ['home-screen', 'season-menu', 'season-retry', 'changelog', 'theme', 'more', 'privacy', 'google-login', 'google-link', 'claim-withdraw', 'switch-email', 'account', 'logout', 'close-dialog', 'cast-vote', 'cast-god-vote', 'reset-password', 'player-detail'];
+const MANAGEMENT_ACTIONS = ['season-end', 'season-reopen', 'season-open', 'season-new', 'season-edit', 'season-fix', 'season-fix-backup', 'season-fix-start', 'season-fix-end', 'trial-preset', 'trial-file', 'trial-clear', 'admin-add', 'admin-remove', 'claim-new', 'claim-guest', 'claim-bind', 'claim-reject', 'open-voting','close-voting','reset-match','new-match', 'edit-match', 'delete-match', 'new-player', 'edit-player', 'delete-player', 'fill-votes', 'provision', 'send-reset', 'matrix', 'export', 'csv', 'import', 'disconnect', 'initialize', 'download-rules', 'setup-guide', 'configured-html'];
 
 function canManage(state) {
   return typeof state?.user?.uid === 'string' && state.user.uid.length > 0 && state.canEdit === true;
@@ -1747,18 +1757,19 @@ function renderVoting(){
 // 排名、對局、規則這些頁面看「選擇的那一屆」；投票、審核、名單一律是目前連線的那一屆。
 const SEASON_ROUTES=['overview','rank','me','matches','rules','trial'];
 const WIN_RATE_MIN=3; // 榮譽榜「各身分勝率最高」：同一種身分至少打幾場（社長 2026-12-31 決定）
-let seasons=SEASONS.only(PRESET_LEAGUE),seasonsReady=false,seasonsOn=false,liveId=PRESET_LEAGUE,viewNo=null,viewState='live',lastConfig=null;
+let seasons=SEASONS.only(PRESET_LEAGUE),seasonsReady=false,seasonsOn=false,liveId=PRESET_LEAGUE,viewNo=null,viewState='live',lastConfig=null,fixId=null; // fixId：正在更正的賽季
 const archives=new Map(); // 舊賽季的資料，點開才讀，只留在這次開啟的網頁裡
 const archiveLoading=new Set();
 const liveSeason=()=>seasons.find(s=>s.id===liveId)||SEASONS.live(seasons);
 const homeSeason=()=>SEASONS.home(seasons);
 const plannedSeason=()=>seasons.find(s=>s.status==='planned');
-const viewSeason=()=>SEASON_ROUTES.includes(route)?seasons.find(s=>s.no===viewNo)||homeSeason():liveSeason();
-const viewingOther=()=>SEASON_ROUTES.includes(route)&&viewSeason().id!==homeSeason().id;
-const canEditMatch=()=>editable()&&viewSeason().status==='open';
+const viewSeason=()=>fixId?liveSeason():SEASON_ROUTES.includes(route)?seasons.find(s=>s.no===viewNo)||homeSeason():liveSeason();
+const viewingOther=()=>!fixId&&SEASON_ROUTES.includes(route)&&viewSeason().id!==homeSeason().id;
+const matchesOpen=()=>viewSeason().status==='open'||!!fixId&&fixId===liveId;
+const canEditMatch=()=>editable()&&matchesOpen();
 function needOpenSeason(){
- const s=viewSeason();if(s.status==='open')return;
- throw new Error(s.status==='closed'?`${s.name}已經結束，成績已鎖住。要修改的話，先到「歷屆紀錄」按「改回進行中」。`:`${s.name}還沒開始。先到「歷屆紀錄」按「開始賽季」。`);
+ const s=viewSeason();if(matchesOpen())return;
+ throw new Error(s.status==='closed'?`${s.name}已經結束，成績已鎖住。要修改的話，到「歷屆紀錄」按「更正這一屆」。`:`${s.name}還沒開始。先到「歷屆紀錄」按「開始賽季」。`);
 }
 // 每次畫面更新前，把 data 換成要看的那一屆
 function syncView(){
@@ -1784,10 +1795,11 @@ function seasonDates(s){
 }
 const statusBadge=s=>badge(SEASONS.STATUS[s.status],{open:'good',closed:'muted',planned:''}[s.status]);
 function seasonChip(){
- if(!SEASON_ROUTES.includes(route))return '';const s=viewSeason();
+ if(!SEASON_ROUTES.includes(route)||fixId)return '';const s=viewSeason();
  return `<button type="button" class="btn season-chip" data-action="season-menu" aria-label="切換賽季，目前是${esc(s.name)}"><span>${esc(s.name)}</span><i aria-hidden="true">▾</i></button>`;
 }
 function seasonStrip(){
+ if(fixId)return manager()?`<div class="notice season-strip is-fixing" role="status"><span>正在更正${esc(liveSeason().name)}。存檔後馬上生效，改好後請按右邊的按鈕。</span>${button('完成更正','season-fix-end',true)}</div>`:'';
  if(!viewingOther())return '';const s=viewSeason();
  return `<div class="notice season-strip" role="status"><span>你在看${esc(s.name)}（${SEASONS.STATUS[s.status]}）</span><button type="button" class="btn" data-season="">回到${esc(homeSeason().name)}</button></div>`;
 }
@@ -1831,12 +1843,27 @@ function loadAll(){for(const s of seasons)if(s.id!==liveId&&!archives.has(s.id))
 // 每位玩家在各屆累計的 MVP、SVP、場次和各身分勝負。跨屆只累計次數和勝率，不碰分數。
 function careerOf(list){
  const all=new Map();
- for(const s of list){const d=seasonData(s);if(!d)continue;const names=new Map(d.players.map(p=>[p.id,p.name]));
+ for(const s of list){const d=seasonData(s);if(!d)continue;const names=new Map(d.players.map(p=>[p.id,p.name])),streaks=bestStreak(d);
   for(const m of d.matches.filter(completed))for(const e of m.entries){if(!e.playerId)continue;
-   const r=all.get(e.playerId)||{id:e.playerId,name:'',games:0,wins:0,mvp:0,svp:0,kinds:{}};all.set(e.playerId,r);r.name=names.get(e.playerId)||r.name;
+   const r=all.get(e.playerId)||{id:e.playerId,name:'',games:0,wins:0,mvp:0,svp:0,streak:0,kinds:{}};all.set(e.playerId,r);r.name=names.get(e.playerId)||r.name;
    const won=e.faction===m.winner,k=roleKind(e.role,e.faction,m.board),c=r.kinds[k]||=[0,0];
-   r.games+=1;c[0]+=1;if(won){r.wins+=1;c[1]+=1;}if(isTop(e,m,true))r.mvp+=1;if(isTop(e,m,false))r.svp+=1;}}
+   r.streak=Math.max(r.streak,streaks.get(e.playerId)||0);r.games+=1;c[0]+=1;if(won){r.wins+=1;c[1]+=1;}if(isTop(e,m,true))r.mvp+=1;if(isTop(e,m,false))r.svp+=1;}}
  return [...all.values()];
+}
+// 單一賽季內，依自己參賽的場次，最長連續贏幾場
+function bestStreak(d){
+ const run=new Map(),best=new Map();
+ for(const m of d.matches.filter(completed).sort((a,b)=>a.number-b.number))for(const e of m.entries){if(!e.playerId)continue;const n=e.faction===m.winner?(run.get(e.playerId)||0)+1:0;run.set(e.playerId,n);best.set(e.playerId,Math.max(n,best.get(e.playerId)||0));}
+ return best;
+}
+// 這一屆的最佳新人和進步最多。要和以前的賽季比，所以第一屆沒有；讀不到以前的資料時不顯示，避免算錯。
+function seasonAwards(s){
+ const d=seasonData(s),before=seasons.filter(x=>x.status==='closed'&&x.no<s.no),past=before.map(seasonData);
+ if(!d||!before.length||past.some(x=>!x))return [];
+ const old=new Set(past.flatMap(x=>x.matches.filter(completed).flatMap(m=>m.entries.map(e=>e.playerId)))),ranked=buildStandings(d).filter(p=>p.rank);
+ const fresh=ranked.filter(p=>!old.has(p.playerId)),top=Math.min(...fresh.map(p=>p.rank)),last=new Map(buildStandings(past.at(-1)).filter(p=>p.rank).map(p=>[p.playerId,p.rank]));
+ const up=ranked.filter(p=>last.has(p.playerId)).map(p=>({name:p.name,up:last.get(p.playerId)-p.rank})).filter(p=>p.up>0),most=Math.max(0,...up.map(p=>p.up));
+ return [['最佳新人',fresh.length?nameList(fresh.filter(p=>p.rank===top)):'從缺',fresh.length?`第 ${top} 名`:''],['進步最多',most?nameList(up.filter(p=>p.up===most)):'從缺',most?`上升 ${most} 名`:'']];
 }
 const nameList=rows=>rows.slice(0,3).map(r=>esc(r.name)).join('、')+(rows.length>3?` 等 ${rows.length} 人`:'');
 function honourPanel(){
@@ -1849,15 +1876,15 @@ function honourPanel(){
  if(!closed.length)return `<section class="panel form-panel"><h2>榮譽榜</h2><p class="note" style="margin:0">賽季結束後才會計算。</p></section>`;
  if(!hasAccess())return '';
  const waiting=closed.filter(s=>!seasonData(s)&&!archives.has(s.id)).length,partial=closed.filter(s=>!seasonData(s)&&archives.has(s.id));
- return `<section class="panel form-panel honours"><h2>榮譽榜 <small>累計已結束的賽季</small></h2>${waiting?'<p class="note">正在計算…</p>':`${most('MVP 最多次','mvp',' 次')}${most('SVP 最多次','svp',' 次')}${most('參賽最多場','games',' 場')}${['狼人','神職','平民'].map(rate).join('')}<div class="note-block note">MVP 是獲勝陣營得票最高的人，SVP 是落敗陣營得票最高的人，同票都算。勝率要在同一種身分打滿 ${WIN_RATE_MIN} 場才列入，勝率相同時場數多的優先。${partial.length?`沒有算進${partial.map(s=>esc(s.name)).join('、')}，因為讀不到完整資料。`:''}</div>`}</section>`;
+ return `<section class="panel form-panel honours"><h2>榮譽榜 <small>累計已結束的賽季</small></h2>${waiting?'<p class="note">正在計算…</p>':`${most('MVP 最多次','mvp',' 次')}${most('SVP 最多次','svp',' 次')}${most('參賽最多場','games',' 場')}${most('最長連勝','streak',' 連勝')}${['狼人','神職','平民'].map(rate).join('')}<div class="note-block note">MVP 是獲勝陣營得票最高的人，SVP 是落敗陣營得票最高的人，同票都算。勝率要在同一種身分打滿 ${WIN_RATE_MIN} 場才列入，勝率相同時場數多的優先。連勝看自己參賽的場次，不跨賽季。${partial.length?`沒有算進${partial.map(s=>esc(s.name)).join('、')}，因為讀不到完整資料。`:''}</div>`}</section>`;
 }
 function seasonCard(s){
  const d=seasonData(s),sum=s.id===liveId?summary:archives.get(s.id)?.summary,waiting=s.id!==liveId&&!archives.has(s.id);
  const games=d?d.matches.filter(completed).length:sum?.games,top=d?buildStandings(d).filter(p=>p.rank&&p.rank<=3).map(p=>[p.rank,p.name]):(sum?.top||[]).filter(p=>p.rank<=3).map(p=>[p.rank,p.name]);
- return `<article class="panel season-card"><div class="season-card-head"><h3>${esc(s.name)}</h3>${statusBadge(s)}</div><p class="muted">${[seasonDates(s),s.status!=='planned'&&games!=null?games+' 場':''].filter(Boolean).map(esc).join(' · ')||'　'}</p>${s.status==='closed'?`<ol>${top.map(([rank,name])=>`<li><span>${['冠軍','亞軍','季軍'][rank-1]}</span><b>${esc(name)}</b></li>`).join('')||`<li class="muted">${waiting?'正在載入…':'沒有前三名的資料'}</li>`}</ol>`:s.status==='open'?`<p class="note">成績還在變動，結束後會列出冠亞季軍。</p>`:'<p class="note">還沒開打。</p>'}<div class="actions"><button type="button" class="btn" data-season="${s.no}">看${esc(s.name)}</button>${seasonsOn?button('改名稱和日期','season-edit',false,'',`data-id="${esc(s.id)}"`):''}</div></article>`;
+ return `<article class="panel season-card"><div class="season-card-head"><h3>${esc(s.name)}</h3>${statusBadge(s)}</div><p class="muted">${[seasonDates(s),s.status!=='planned'&&games!=null?games+' 場':''].filter(Boolean).map(esc).join(' · ')||'　'}</p>${s.status==='closed'?`<ol>${top.map(([rank,name])=>`<li><span>${['冠軍','亞軍','季軍'][rank-1]}</span><b>${esc(name)}</b></li>`).join('')||`<li class="muted">${waiting?'正在載入…':'沒有前三名的資料'}</li>`}${seasonAwards(s).map(([k,who,v])=>`<li class="award"><span>${k}</span><b>${who}</b>${v?`<small class="num">${v}</small>`:''}</li>`).join('')}</ol>`:s.status==='open'?`<p class="note">成績還在變動，結束後會列出冠亞季軍。</p>`:'<p class="note">還沒開打。</p>'}<div class="actions"><button type="button" class="btn" data-season="${s.no}">看${esc(s.name)}</button>${seasonsOn&&!fixId?button('改名稱和日期','season-edit',false,'',`data-id="${esc(s.id)}"`)+(s.status==='closed'?button('更正這一屆','season-fix',false,'',`data-id="${esc(s.id)}"`):''):''}</div></article>`;
 }
 function seasonAdmin(){
- if(!manager()||mode!=='cloud'&&!cloudExists||!seasonsOn)return '';
+ if(!manager()||mode!=='cloud'&&!cloudExists||!seasonsOn||fixId)return '';
  const s=liveSeason(),off=editable0()?'':'disabled',next=SEASONS.defaultName(Math.max(...seasons.map(x=>x.no))+1);
  const [text,actions]=s.status==='open'?[`${s.name}正在進行。結束後成績會鎖住，首頁改成顯示最終結果。`,button('結束這一屆','season-end',false,'',off)]
   :s.status==='planned'?[`${s.name}正在籌備，可以先收新的加入申請。按「開始賽季」後才能記錄對局。`,button('開始賽季','season-open',true,'',off)]
@@ -1890,6 +1917,10 @@ async function saveSeasons(list,create=null){
  try{await cloud.saveSeasons(list,create);}finally{busy=false;document.body.classList.remove('busy');render();}
 }
 async function seasonAction(action,id){
+ if(action==='season-fix-end'){await endFix();return;}
+ if(fixId)throw new Error(`正在更正${liveSeason().name}，請先按「完成更正」。`);
+ if(action==='season-fix'){showFix(seasons.find(x=>x.id===id));return;}
+ if(action==='season-fix-backup'||action==='season-fix-start'){await startFix(seasons.find(x=>x.id===id),action==='season-fix-backup');return;}
  const s=liveSeason();
  if(action==='season-end'){
   if(s.status!=='open')throw new Error('目前沒有進行中的賽季。');
@@ -1910,6 +1941,35 @@ async function seasonAction(action,id){
  }
  if(action==='season-new'||action==='season-edit')showSeasonForm(action==='season-edit'?seasons.find(x=>x.id===id):null);
 }
+function showFix(s){
+ if(!s||s.status!=='closed')throw new Error('只有已結束的賽季需要更正。');
+ openDialog(dialogHeader(`更正${s.name}`)+`<div class="dialog-body account-body"><ul class="reset-list"><li>可以修改或補登${esc(s.name)}的對局，排名和榮譽榜會<b>馬上重算</b>。</li><li>賽季狀態還是「已結束」，其他人的畫面不會變成進行中。</li><li>改好後按「完成更正」，成績就重新鎖住。</li></ul><p class="note">開始前會先下載一份${esc(s.name)}的備份到這台裝置，改錯時可以還原。檔案裡有玩家名字，請不要公開。</p><div class="actions" style="flex-wrap:wrap">${button('下載備份並開始更正','season-fix-backup',true,'download',`data-id="${esc(s.id)}"`)}${button('已經有備份，直接開始','season-fix-start',false,'',`data-id="${esc(s.id)}"`)}</div><div class="form-error" id="fix-error" role="alert"></div></div>`,'management');
+}
+async function startFix(s,backup){
+ if(!s||s.status!=='closed'||!manager()||!seasonsOn)throw new Error('目前不能更正這一屆，請重新整理後再試。');
+ if(busy||connecting)throw new Error('請等待目前的操作完成。');
+ if(backup){
+  const d=s.id===liveId?liveData:seasonData(s)||(await cloud.loadSeason(s.id)).data;
+  if(!d){const box=$('#fix-error');if(box){box.textContent=`讀不到${s.name}的資料，還沒有開始更正。請確認網路後再試一次。`;return;}}
+  saveBackup(d,s.name);
+ }
+ closeDialog(true);fixId=s.id;route='matches';matchFilter='all';viewNo=null;
+ if(s.id===liveId)render();else{
+  try{await connect(lastConfig,leagueId);}catch(error){fixId=null;checkLive();throw error;}
+  // 重新連線時會先回到總覽，等確認管理資格後再打開對局紀錄
+  wanted={route:'matches',show:'',q:'',season:null};render();
+ }
+ window.scrollTo(0,0);toast(`正在更正${s.name}`);
+}
+async function endFix(){
+ if(!fixId)return;if(busy||connecting)throw new Error('請等待目前的操作完成。');
+ if(polls.some(p=>p.status==='open'))throw new Error('還有 MVP 投票沒結束，請先結束投票。');
+ const name=liveSeason().name;fixId=null;route='seasons';archives.clear();
+ if(expectedLive()!==liveId){await connect(lastConfig,leagueId);wanted={route:'seasons',show:'',q:'',season:null};}
+ render();toast(`更正完成，${name}已重新鎖住`);
+}
+// 應該連到哪一屆：更正中連那一屆，其他時候照賽季清單
+const expectedLive=()=>fixId&&seasons.some(s=>s.id===fixId&&s.status==='closed')?fixId:SEASONS.live(seasons).id;
 function showSeasonForm(s){
  const no=s?s.no:Math.max(...seasons.map(x=>x.no))+1,bound=liveData.players.filter(p=>p.accountUid).length;
  if(!s&&liveSeason().status!=='closed')throw new Error('要先結束目前這一屆，才能開新賽季。');
@@ -1931,7 +1991,7 @@ async function submitSeason(form){
 }
 // 管理者換了賽季：所有開著的網頁都改連到新的那一屆
 function checkLive(){
- if(!seasonsOn||!cloud||!lastConfig||SEASONS.live(seasons).id===liveId)return;
+ if(!seasonsOn||!cloud||!lastConfig)return;if(fixId&&expectedLive()!==fixId)fixId=null;if(expectedLive()===liveId)return;
  if(busy||connecting){setTimeout(checkLive,400);return;}
  if($('#editor').open)closeDialog(true);
  connect(lastConfig,leagueId).then(()=>toast(`已切換到${liveSeason().name}`)).catch(error=>toast(error.message,true));
@@ -1982,8 +2042,19 @@ function myRankCard(rows){
  const text=p.eligible?(above?`比前一名少 ${fmt(above.officialAverage-p.officialAverage)} 分`:viewSeason().status==='closed'?'冠軍':'目前第一名'):p.member?viewSeason().status==='closed'?`沒有打滿 ${data.rules.minimumGames} 場`:`再打 ${Math.max(0,data.rules.minimumGames-p.games)} 場可列入排名`:'非社員不列入獎品排名';
  return `<button type="button" class="my-rank" data-route="me"><span class="my-rank-no num">${p.rank?'第 '+p.rank+' 名':'未列入'}</span><span class="my-rank-text"><b>${viewSeason().status==='closed'?'你的'+esc(viewSeason().name):'你的成績'}</b><small>${p.games} 場 · ${text}</small></span><strong class="num">${p.eligible?fmt(p.officialAverage):'—'}</strong></button>`;
 }
+function showHomeScreen(){
+ const ios=/iPhone|iPad|iPod/.test(navigator.userAgent),steps=(title,list)=>`<section><h3>${title}</h3><ol class="steps">${list.map(x=>`<li>${x}</li>`).join('')}</ol></section>`;
+ const a=steps('iPhone（用 Safari 打開）',['按下方或網址列旁的「分享」','往下滑，選「加入主畫面」','如果看到「網頁 App」的開關，請<b>關掉</b>，才能正常用 Google 登入','按「加入」']),b=steps('Android（用 Chrome 打開）',['按右上角的「⋮」','選「加到主畫面」','按「新增」']);
+ openDialog(dialogHeader('加到手機主畫面')+`<div class="dialog-body home-screen"><p>加好後，手機桌面會有暗月聯賽的圖示，點一下就能打開，登入會保留。</p>${inAppBrowser()?'<div class="notice">你現在是在 LINE 或其他程式裡打開的，請先改用 Safari 或 Chrome 打開這個網頁。</div>':''}${ios?a+b:b+a}</div>`,'detail');
+}
 // 更新日誌的唯一資料來源。每次更新在最前面加一筆；專案文件「暗月聯賽更新日誌」也由這裡產生。
 const CHANGELOG=[
+ {version:'2.2',date:'2027-01-01',title:'更正舊賽季、登記前檢查、更多榮譽榜',
+  added:[
+   '管理者可以更正已結束的賽季：先下載備份再修改，改完重新鎖住，排名和榮譽榜自動重算',
+   '儲存對局前會檢查：重複的玩家、漏填的勝方、上帝、日期，還有不合理的票數',
+   '歷屆紀錄多了最佳新人、進步最多和最長連勝',
+   '可以把暗月聯賽加到手機主畫面，按頁尾的「加到手機主畫面」看步驟']},
  {version:'2.1',date:'2026-12-31',title:'手機版、多個賽季、三種主題、版型讀手冊',
   added:[
    '可以有很多屆：每一頁右上角選要看哪一屆，舊賽季只能看，不能改',
@@ -2052,7 +2123,7 @@ function render(){
  if(!navigating)writeHash();
  const nav=Object.entries(labels).filter(([key])=>allowedRoutes(roleState()).includes(key)).map(([key,label])=>`<button class="nav-btn ${route===key?'active':''}" data-route="${key}" ${route===key?'aria-current="page"':''}>${icon(key)}${label}${key==='requests'&&claims.length?` <b class="num">${claims.length}</b>`:''}</button>`).join('');
  const mine=livePlayer(),who=localAdmin?{name:'ntnuwsc',role:'本機管理者',initial:'管'}:cloudUser?{name:mine?mine.name:(cloudUser.email||'已登入帳號'),role:manager()?'管理者':isMember?standingName():claim?'申請審核中':'尚未核准',initial:(mine?mine.name:(cloudUser.email||'月')).slice(0,1).toUpperCase()}:{name:'尚未登入',role:'訪客',initial:'月'};
- $('#app').innerHTML=`<div class="layout"><aside class="sidebar"><div class="brand"><div class="moon-mark"></div><div><strong>暗月聯賽</strong><small>DARKMOON LEAGUE</small></div></div><div class="nav-label">${manager()?'聯賽管理':'聯賽資訊'}</div><nav aria-label="主要導覽">${nav}</nav><div class="sidebar-bottom"><div class="storage-card"><div class="storage-title">${icon('cloud')}${mode==='cloud'?'雲端資料已連接':'讓每一場，自動同步'}</div><p>${mode==='cloud'?'對局更新會同步至其他已登入的裝置。':'設定 Firebase，在不同裝置管理同一份聯賽紀錄。'}</p><button class="text-button" data-route="settings">${mode==='cloud'?'管理連線':'設定雲端同步'}　↗</button></div><div class="side-footer"><span class="initial">${esc(who.initial)}</span><div style="min-width:0;overflow-wrap:anywhere">${esc(who.name)}<br><small>${esc(who.role)}</small></div></div></div></aside><main class="main"><div class="topbar"><div class="breadcrumb">${manager()?'聯賽管理':'聯賽資訊'} <span>/</span><span>${labels[route]}</span></div><strong class="mobile-title"><i class="moon-mark" aria-hidden="true"></i>${route==='overview'?'暗月聯賽':labels[route]}</strong><div class="topbar-actions">${mode==='cloud'?`<span data-sync-status class="status">${statusText()}</span>`:''}<span class="role-badge">${esc((localAdmin?'本機管理者':manager()?'管理者':hasAccess()?standingName():'訪客')+(hasAccess()&&mine?' · '+mine.name:''))}</span>${seasonChip()}<button type="button" class="btn theme-btn" data-action="theme" aria-label="切換主題，目前是${THEMES[themeNow()]}">${icon('moon')}<span class="theme-word">${THEMES[themeNow()]}</span></button>${button(cloudUser||localAdmin?'帳號':'登入','account',false,'','class="account-button"')}</div></div><div class="content">${PRESET_LEAGUE==='darkmoon-test'?'<div class="notice">這是測試版。聯賽資料和正式聯賽分開，登入帳號和管理者是共用的。</div>':''}${storageError?`<div class="notice error">${esc(storageError)}</div>`:''}${seasonStrip()}${(['loading','failed','summary'].includes(viewState)&&hasAccess()?{[route]:seasonFallback}:{seasons:renderSeasons,overview:renderOverview,rank:renderRank,matches:renderMatches,players:renderPlayers,rules:renderRules,trial:renderTrial,settings:renderSettings,voting:renderVoting,me:renderMe,requests:renderRequests})[route]()}<footer class="footer"><span>暗月聯賽　DARKMOON LEAGUE　<button type="button" class="text-button" data-action="changelog">更新日誌 ${CHANGELOG[0].version}</button></span><span>${mode==='cloud'?'以雲端對局紀錄即時計算':manager()?'本機資料 · 變更後請定期備份':'目前顯示公開摘要'}</span></footer></div></main>${mobileTabs()}</div>`;
+ $('#app').innerHTML=`<div class="layout"><aside class="sidebar"><div class="brand"><div class="moon-mark"></div><div><strong>暗月聯賽</strong><small>DARKMOON LEAGUE</small></div></div><div class="nav-label">${manager()?'聯賽管理':'聯賽資訊'}</div><nav aria-label="主要導覽">${nav}</nav><div class="sidebar-bottom"><div class="storage-card"><div class="storage-title">${icon('cloud')}${mode==='cloud'?'雲端資料已連接':'讓每一場，自動同步'}</div><p>${mode==='cloud'?'對局更新會同步至其他已登入的裝置。':'設定 Firebase，在不同裝置管理同一份聯賽紀錄。'}</p><button class="text-button" data-route="settings">${mode==='cloud'?'管理連線':'設定雲端同步'}　↗</button></div><div class="side-footer"><span class="initial">${esc(who.initial)}</span><div style="min-width:0;overflow-wrap:anywhere">${esc(who.name)}<br><small>${esc(who.role)}</small></div></div></div></aside><main class="main"><div class="topbar"><div class="breadcrumb">${manager()?'聯賽管理':'聯賽資訊'} <span>/</span><span>${labels[route]}</span></div><strong class="mobile-title"><i class="moon-mark" aria-hidden="true"></i>${route==='overview'?'暗月聯賽':labels[route]}</strong><div class="topbar-actions">${mode==='cloud'?`<span data-sync-status class="status">${statusText()}</span>`:''}<span class="role-badge">${esc((localAdmin?'本機管理者':manager()?'管理者':hasAccess()?standingName():'訪客')+(hasAccess()&&mine?' · '+mine.name:''))}</span>${seasonChip()}<button type="button" class="btn theme-btn" data-action="theme" aria-label="切換主題，目前是${THEMES[themeNow()]}">${icon('moon')}<span class="theme-word">${THEMES[themeNow()]}</span></button>${button(cloudUser||localAdmin?'帳號':'登入','account',false,'','class="account-button"')}</div></div><div class="content">${PRESET_LEAGUE==='darkmoon-test'?'<div class="notice">這是測試版。聯賽資料和正式聯賽分開，登入帳號和管理者是共用的。</div>':''}${storageError?`<div class="notice error">${esc(storageError)}</div>`:''}${seasonStrip()}${(['loading','failed','summary'].includes(viewState)&&hasAccess()?{[route]:seasonFallback}:{seasons:renderSeasons,overview:renderOverview,rank:renderRank,matches:renderMatches,players:renderPlayers,rules:renderRules,trial:renderTrial,settings:renderSettings,voting:renderVoting,me:renderMe,requests:renderRequests})[route]()}<footer class="footer"><span>暗月聯賽　DARKMOON LEAGUE　<button type="button" class="text-button" data-action="changelog">更新日誌 ${CHANGELOG[0].version}</button>　<button type="button" class="text-button phone-only" data-action="home-screen">加到手機主畫面</button></span><span>${mode==='cloud'?'以雲端對局紀錄即時計算':manager()?'本機資料 · 變更後請定期備份':'目前顯示公開摘要'}</span></footer></div></main>${mobileTabs()}</div>`;
  if(!manager()){
   document.querySelectorAll('#app [data-route]').forEach(el=>{if(!allowedRoutes(roleState()).includes(el.dataset.route))el.remove();});
   document.querySelectorAll('#app [data-action]').forEach(el=>{if(!canRunAction(el.dataset.action,roleState())){if(['player-detail','edit-match'].includes(el.dataset.action)){const label=document.createElement('span');label.className='player-name';label.textContent=el.textContent;el.replaceWith(label);}else el.remove();}});
@@ -2060,7 +2131,7 @@ function render(){
  }
  updateStatus();
 }
-function overviewActions(){return button('匯出備份','export',false,'download')+(viewSeason().status==='open'?button('新增對局','new-match',true,'plus',canEditMatch()?'':'disabled'):'');}
+function overviewActions(){return button('匯出備份','export',false,'download')+(matchesOpen()?button('新增對局','new-match',true,'plus',canEditMatch()?'':'disabled'):'');}
 // 沒登入或還沒核准的人看到的首頁：申請狀態＋公開摘要。
 function accessPanel(){
  const box=(title,body)=>`<section class="panel form-panel access-panel"><h2>${title}</h2>${body}</section>`;
@@ -2256,7 +2327,7 @@ function renderMe(){
 function renderRank(){return header('積分排名',`正式排名只計入社員且參賽滿 ${data.rules.minimumGames} 場的玩家。`,`<button type="button" class="btn" data-route="rules">${icon('rules')}計分規則</button>`+button('個人成績表','matrix',false,'rank'))+`${myRankCard(buildStandings(data))}<section class="panel">${standingsPanel(buildStandings(data))}</section>`;}
 function renderMatches(){
  const list=data.matches.filter(m=>matchFilter==='all'||(matchFilter==='completed'?completed(m):!completed(m)));
- return header('對局紀錄','新增或編輯一場對局，積分與排名即時重新計算。',viewSeason().status==='open'?button('新增對局','new-match',true,'plus',canEditMatch()?'':'disabled'):'')+(viewSeason().status==='open'?'':`<div class="notice">${esc(viewSeason().name)}${viewSeason().status==='closed'?'已經結束，對局只能看，不能改。':'還沒開始，開始後才能記錄對局。'}</div>`)+(mode==='cloud'&&cloud&&manager()&&!cloud.getSecretsSupported()?'<div class="notice error">Firebase 尚未發布新版安全規則：進行中對局的角色與陣營目前仍存在公開資料裡。發布新版 firestore.rules 後重新整理，身分才會隱藏。</div>':'')+`<div class="toolbar"><div class="tabs" role="group" aria-label="對局篩選">${[['all','全部對局'],['completed','已完成'],['draft','待記錄']].map(([k,v])=>`<button data-match-filter="${k}" class="${matchFilter===k?'active':''}">${v}</button>`).join('')}</div><span class="muted small">共 ${list.length} 場</span></div><div class="match-grid">${list.map(m=>`<article class="match-card"><div class="match-card-head"><span class="num">MATCH ${String(m.number).padStart(2,'0')}</span>${badge(completed(m)?'已完成':'待記錄',completed(m)?'':'muted')}</div><h3>${m.board?boardLink(m.board):'尚未設定版型'}</h3><p>${completed(m)?esc(m.winner)+'陣營獲勝':m.status==='draft'&&m.entries.some(e=>e.playerId)?'草稿尚未列入積分':'等待這一場精彩對決'}</p><p>${m.entries.filter(e=>e.playerId).length} 位玩家${m.god&&data.players.find(p=>p.id===m.god)?' · 上帝 '+esc(data.players.find(p=>p.id===m.god).name):''}${m.date?' · '+esc(m.date):''}</p><div class="actions">${button(canEditMatch()?(completed(m)?'查看／編輯':'記錄對局'):'查看紀錄','edit-match',false,'arrow',`data-id="${esc(m.id)}"`)}${viewSeason().status==='open'&&!polls.some(p=>p.id===m.id)?button('開啟比賽','open-voting',true,'',`data-id="${esc(m.id)}" ${canEditMatch()?'':'disabled'}`):''}</div></article>`).join('')||'<div class="empty">目前沒有對局紀錄。</div>'}</div>`;
+ return header('對局紀錄','新增或編輯一場對局，積分與排名即時重新計算。',matchesOpen()?button('新增對局','new-match',true,'plus',canEditMatch()?'':'disabled'):'')+(matchesOpen()?'':`<div class="notice">${esc(viewSeason().name)}${viewSeason().status==='closed'?'已經結束，對局只能看。要修改的話，到「歷屆紀錄」按「更正這一屆」。':'還沒開始，開始後才能記錄對局。'}</div>`)+(mode==='cloud'&&cloud&&manager()&&!cloud.getSecretsSupported()?'<div class="notice error">Firebase 尚未發布新版安全規則：進行中對局的角色與陣營目前仍存在公開資料裡。發布新版 firestore.rules 後重新整理，身分才會隱藏。</div>':'')+`<div class="toolbar"><div class="tabs" role="group" aria-label="對局篩選">${[['all','全部對局'],['completed','已完成'],['draft','待記錄']].map(([k,v])=>`<button data-match-filter="${k}" class="${matchFilter===k?'active':''}">${v}</button>`).join('')}</div><span class="muted small">共 ${list.length} 場</span></div><div class="match-grid">${list.map(m=>`<article class="match-card"><div class="match-card-head"><span class="num">MATCH ${String(m.number).padStart(2,'0')}</span>${badge(completed(m)?'已完成':'待記錄',completed(m)?'':'muted')}</div><h3>${m.board?boardLink(m.board):'尚未設定版型'}</h3><p>${completed(m)?esc(m.winner)+'陣營獲勝':m.status==='draft'&&m.entries.some(e=>e.playerId)?'草稿尚未列入積分':'等待這一場精彩對決'}</p><p>${m.entries.filter(e=>e.playerId).length} 位玩家${m.god&&data.players.find(p=>p.id===m.god)?' · 上帝 '+esc(data.players.find(p=>p.id===m.god).name):''}${m.date?' · '+esc(m.date):''}</p><div class="actions">${button(canEditMatch()?(completed(m)?'查看／編輯':'記錄對局'):'查看紀錄','edit-match',false,'arrow',`data-id="${esc(m.id)}"`)}${matchesOpen()&&!polls.some(p=>p.id===m.id)?button('開啟比賽','open-voting',true,'',`data-id="${esc(m.id)}" ${canEditMatch()?'':'disabled'}`):''}</div></article>`).join('')||'<div class="empty">目前沒有對局紀錄。</div>'}</div>`;
 }
 function renderPlayers(){const rows=buildStandings(data);return header('玩家名單','管理社員資格，查看每位玩家的累積戰績。',button('預設帳號','provision',false,'',editable()&&mode==='cloud'?'':'disabled title="需以 Firebase 管理者登入雲端聯賽"')+button('新增玩家','new-player',true,'plus',editable()?'':'disabled'))+`<div class="toolbar"><span class="muted small">${data.players.length} 位玩家 · ${data.players.filter(p=>p.accountUid).length} 位已綁定帳號 · ${data.players.filter(p=>p.member).length} 位社員</span><div class="search">${icon('search')}<input data-search aria-label="搜尋玩家" placeholder="搜尋玩家…" value="${esc(query)}"></div></div><div class="player-grid">${rows.filter(p=>p.name.toLowerCase().includes(query.toLowerCase())).map(p=>`<article class="player-card"><span class="avatar">${esc(p.name.slice(0,1))}</span><h3><button class="player-link" data-action="player-detail" data-id="${esc(p.playerId)}">${esc(p.name)}</button></h3>${badge(p.member?'社員':'非社員',p.member?'':'muted')}${data.players.find(x=>x.id===p.playerId)?.accountUid?' '+badge('已綁定帳號','good'):''}<div class="metrics"><span><span class="muted">場次 </span><b class="num">${p.games}</b></span><span><span class="muted">總分 </span><b class="num">${short(p.total)}</b></span></div><div class="actions" style="margin-top:16px">${button('編輯資料','edit-player',false,'',`data-id="${esc(p.playerId)}" ${editable()?'':'disabled'}`)}</div></article>`).join('')||'<div class="empty">找不到這位玩家。</div>'}</div>`;}
 const signed=v=>(v<0?'−':'+')+Math.abs(v);
@@ -2348,7 +2419,7 @@ function editMatch(id){
  const roles=[...new Set([...BOARD_PRESETS.flatMap(b=>boardSlots(b).map(s=>s.role)),...data.matches.flatMap(x=>x.entries.map(e=>e.role)).filter(Boolean)])];
  const godSet=new Set(m.godVotes||[]);
  const lockNote=poll?`<div class="notice">本場已開啟投票：座位與玩家已鎖定；版型、角色、陣營、本場上帝與上帝票仍可修改，儲存後投票頁會同步更新。</div>`:'';
- openDialog(dialogHeader(`第 ${String(m.number).padStart(2,'0')} 場 · ${readOnly?'對局紀錄':'編輯對局'}`)+`<form id="match-form"><div class="dialog-body"><fieldset ${readOnly?'disabled':''} style="border:0;padding:0;margin:0">${lockNote}<div class="field-row"><div class="field"><label for="match-board">比賽版型</label><select id="match-board">${option('','選擇版型',m.board)}${BOARD_PRESETS.map(b=>option(b.name,b.name+(b.no?'（第一屆）':''),m.board)).join('')}${m.board&&!board?option(m.board,`${m.board}（舊版型，無固定配置）`,m.board):''}</select></div><div class="field"><label for="match-god">本場上帝</label><select id="match-god">${option('','未指定',m.god||'')}${data.players.map(p=>option(p.id,p.name+(mode==='cloud'&&!p.accountUid?'（未綁定帳號）':''),m.god||'')).join('')}</select></div></div><div id="board-config" class="board-config" aria-live="polite"></div><div class="field-row three"><div class="field"><label for="match-winner">獲勝陣營</label><select id="match-winner">${option('','尚未決定',m.winner)}${['好人','狼人','第三方'].map(v=>option(v,v,m.winner)).join('')}</select></div><div class="field"><label for="match-status">紀錄狀態</label><select id="match-status">${option('draft','草稿 · 不計入排名',completed(m)?'completed':'draft')}${option('completed','已完成 · 計入排名',completed(m)?'completed':'draft')}</select></div><div class="field"><label for="match-date">比賽日期（選填）</label><input id="match-date" type="date" value="${esc(m.date||'')}"></div></div><p class="note" style="margin-bottom:15px">每位玩家一席；未參賽的席位留白。選好版型後，角色只能從該版型的固定配置挑選，陣營自動帶入（混血兒依榜樣自行選擇）。上帝不坐座位。上帝在投票頁投的 1～3 票不公開，按「帶入投票票數」會勾到「上帝票」欄並加進 MVP 票；也可以直接在這欄勾選。</p><datalist id="role-options">${roles.map(r=>option(r,r)).join('')}</datalist><div class="table-scroll"><table class="editor-table"><thead><tr><th>座位</th><th>玩家</th><th>角色</th><th>陣營</th><th>玩家票</th><th class="center">上帝票</th><th>違規</th><th>基本分</th><th class="right">得分</th></tr></thead><tbody>${entries.map(e=>`<tr data-seat="${e.seat}"><td class="num">${String(e.seat).padStart(2,'0')}</td><td class="seat-player"><select data-field="playerId" aria-label="${e.seat}號玩家" ${poll?'disabled':''}>${option('','未參賽',e.playerId)}${data.players.map(p=>option(p.id,p.name,e.playerId)).join('')}</select></td><td class="seat-role">${roleCell(e,board)}</td><td class="seat-faction seat-side">${factionCell(e,board)}</td><td class="seat-num"><input data-field="mvpVotes" type="number" min="0" max="99" step="any" aria-label="${e.seat}號玩家票數" value="${godSet.has(e.playerId)?Math.max(0,e.mvpVotes-1):e.mvpVotes}"></td><td class="seat-god center"><input type="checkbox" data-god aria-label="${e.seat}號上帝票" ${godSet.has(e.playerId)?'checked':''}></td><td class="seat-faction"><select data-field="violation" aria-label="${e.seat}號違規">${['無','輕度','中度','重度'].map(v=>option(v,v,e.violation)).join('')}</select></td><td class="seat-num"><input data-field="baseScore" type="number" min="-100" max="100" step="any" aria-label="${e.seat}號基本分" value="${e.baseScore}"></td><td class="entry-score num accent right">—</td></tr>`).join('')}</tbody></table></div><div class="field" style="margin-top:18px"><label for="match-notes">對局備註（選填）</label><textarea id="match-notes" rows="2" maxlength="2000">${esc(m.notes||'')}</textarea></div></fieldset><div class="form-error" id="match-error" role="alert"></div></div><div class="dialog-foot"><div class="actions">${data.matches.some(x=>x.id===m.id)&&!readOnly?button('刪除此對局','delete-match',false,'','class="danger"')+button('重設對局','reset-match',false,'',`data-id="${esc(m.id)}"`):''}${!readOnly&&poll?button('帶入投票票數','fill-votes',false,'check'):''}</div><div class="actions">${button('關閉','close-dialog')}${!readOnly?'<button class="btn primary" type="submit">儲存對局</button>':''}</div></div></form>`);enhancePickers($('#editor'));refreshBoard();updateScores();
+ openDialog(dialogHeader(`第 ${String(m.number).padStart(2,'0')} 場 · ${readOnly?'對局紀錄':'編輯對局'}`)+`<form id="match-form"><div class="dialog-body"><fieldset ${readOnly?'disabled':''} style="border:0;padding:0;margin:0">${lockNote}<div class="field-row"><div class="field"><label for="match-board">比賽版型</label><select id="match-board">${option('','選擇版型',m.board)}${BOARD_PRESETS.map(b=>option(b.name,b.name+(b.no?'（第一屆）':''),m.board)).join('')}${m.board&&!board?option(m.board,`${m.board}（舊版型，無固定配置）`,m.board):''}</select></div><div class="field"><label for="match-god">本場上帝</label><select id="match-god">${option('','未指定',m.god||'')}${data.players.map(p=>option(p.id,p.name+(mode==='cloud'&&!p.accountUid?'（未綁定帳號）':''),m.god||'')).join('')}</select></div></div><div id="board-config" class="board-config" aria-live="polite"></div><div class="field-row three"><div class="field"><label for="match-winner">獲勝陣營</label><select id="match-winner">${option('','尚未決定',m.winner)}${['好人','狼人','第三方'].map(v=>option(v,v,m.winner)).join('')}</select></div><div class="field"><label for="match-status">紀錄狀態</label><select id="match-status">${option('draft','草稿 · 不計入排名',completed(m)?'completed':'draft')}${option('completed','已完成 · 計入排名',completed(m)?'completed':'draft')}</select></div><div class="field"><label for="match-date">比賽日期（選填）</label><input id="match-date" type="date" value="${esc(m.date||'')}"></div></div><p class="note" style="margin-bottom:15px">每位玩家一席；未參賽的席位留白。選好版型後，角色只能從該版型的固定配置挑選，陣營自動帶入（混血兒依榜樣自行選擇）。上帝不坐座位。上帝在投票頁投的 1～3 票不公開，按「帶入投票票數」會勾到「上帝票」欄並加進 MVP 票；也可以直接在這欄勾選。</p><datalist id="role-options">${roles.map(r=>option(r,r)).join('')}</datalist><div class="table-scroll"><table class="editor-table"><thead><tr><th>座位</th><th>玩家</th><th>角色</th><th>陣營</th><th>玩家票</th><th class="center">上帝票</th><th>違規</th><th>基本分</th><th class="right">得分</th></tr></thead><tbody>${entries.map(e=>`<tr data-seat="${e.seat}"><td class="num">${String(e.seat).padStart(2,'0')}</td><td class="seat-player"><select data-field="playerId" aria-label="${e.seat}號玩家" ${poll?'disabled':''}>${option('','未參賽',e.playerId)}${data.players.map(p=>option(p.id,p.name,e.playerId)).join('')}</select></td><td class="seat-role">${roleCell(e,board)}</td><td class="seat-faction seat-side">${factionCell(e,board)}</td><td class="seat-num"><input data-field="mvpVotes" type="number" min="0" max="99" step="any" aria-label="${e.seat}號玩家票數" value="${godSet.has(e.playerId)?Math.max(0,e.mvpVotes-1):e.mvpVotes}"></td><td class="seat-god center"><input type="checkbox" data-god aria-label="${e.seat}號上帝票" ${godSet.has(e.playerId)?'checked':''}></td><td class="seat-faction"><select data-field="violation" aria-label="${e.seat}號違規">${['無','輕度','中度','重度'].map(v=>option(v,v,e.violation)).join('')}</select></td><td class="seat-num"><input data-field="baseScore" type="number" min="-100" max="100" step="any" aria-label="${e.seat}號基本分" value="${e.baseScore}"></td><td class="entry-score num accent right">—</td></tr>`).join('')}</tbody></table></div><div class="field" style="margin-top:18px"><label for="match-notes">對局備註（選填）</label><textarea id="match-notes" rows="2" maxlength="2000">${esc(m.notes||'')}</textarea></div></fieldset><div id="match-check" role="alert"></div><div class="form-error" id="match-error" role="alert"></div></div><div class="dialog-foot"><div class="actions">${data.matches.some(x=>x.id===m.id)&&!readOnly?button('刪除此對局','delete-match',false,'','class="danger"')+button('重設對局','reset-match',false,'',`data-id="${esc(m.id)}"`):''}${!readOnly&&poll?button('帶入投票票數','fill-votes',false,'check'):''}</div><div class="actions">${button('關閉','close-dialog')}${!readOnly?'<button class="btn primary" type="submit">儲存對局</button>':''}</div></div></form>`);enhancePickers($('#editor'));refreshBoard();updateScores();
 }
 // 可搜尋的玩家選單：原本的 <select> 留著存值（隱藏），改用按鈕＋搜尋清單操作。
 // 點開或在按鈕上直接打字就能搜尋；↑↓ 選擇、Enter 確定並跳到下一席、Esc 關閉。
@@ -2480,6 +2551,37 @@ function checkBoardRoles(m){
   if(slot.faction&&e.faction!==slot.faction)throw new Error(`${e.seat} 號${e.role}的陣營應為${slot.faction}。`);
  }
 }
+// 儲存前的檢查。stop：一定要改；ask：提醒一次，確認後仍可儲存。
+function matchIssues(m,rows=[],live=false){
+ const stop=[],ask=[],done=m.status==='completed',n=m.entries.length,seatOfName=new Map();
+ for(const e of m.entries)seatOfName.set(e.playerId,[...(seatOfName.get(e.playerId)||[]),e]);
+ for(const list of seatOfName.values())if(list.length>1)stop.push(`${list.map(e=>e.seat+' 號').join('和 ')}都是${list[0].playerName||'同一位玩家'}`);
+ if(m.god&&m.entries.some(e=>e.playerId===m.god))stop.push(`${m.entries.find(e=>e.playerId===m.god).playerName}是本場上帝，不能同時坐在座位上`);
+ const lost=rows.filter(r=>!r.playerId&&r.role).map(r=>r.seat);if(lost.length)ask.push(`${lost.join('、')} 號有角色但沒有選玩家，儲存後這幾個角色會清掉`);
+ if(!done){if(!live&&n===12&&m.winner&&m.entries.every(e=>e.role&&e.faction)&&m.entries.some(e=>e.mvpVotes>0))ask.push('資料都填好了，但紀錄狀態還是「草稿」，不會計分');return {stop,ask};}
+ if(!m.board)stop.push('還沒選版型');if(!m.winner)stop.push('還沒選獲勝陣營');if(!n)stop.push('還沒填玩家');
+ const noRole=m.entries.filter(e=>!e.role||!e.faction).map(e=>e.seat);if(noRole.length)stop.push(`${noRole.join('、')} 號還沒選角色或陣營`);
+ if(live)ask.push('這場的 MVP 投票還沒結束，票數可能會再變');
+ if(n&&n<12)ask.push(`只填了 ${n} 位玩家，還差 ${12-n} 位`);
+ if(!m.god)ask.push('沒有填本場上帝');if(!m.date)ask.push('沒有填比賽日期');
+ const votes=m.entries.reduce((s,e)=>s+(e.mvpVotes||0),0);if(n&&!votes)ask.push('每個人的 MVP 票都是 0');else if(votes>n*3+3)ask.push(`MVP 票共 ${votes} 票，超過最多的 ${n*3+3} 票`);
+ const over=m.entries.filter(e=>e.mvpVotes>n);if(over.length)ask.push(`${over.map(e=>`${e.seat} 號 ${e.mvpVotes} 票`).join('、')}，超過一個人最多的 ${n} 票`);
+ if(m.winner&&n&&!m.entries.some(e=>e.faction===m.winner))ask.push(`獲勝的是${m.winner}，但場上沒有${m.winner}陣營的玩家`);
+ const key=x=>x.board+'|'+x.entries.map(e=>e.playerId).sort().join(),same=data.matches.find(x=>x.id!==m.id&&completed(x)&&n&&key(x)===key(m));
+ if(same)ask.push(`和第 ${same.number} 場的版型、玩家完全相同，是不是重複登記了？`);
+ return {stop,ask};
+}
+// 回傳 true 表示可以存。修改舊紀錄時，原本就有的問題不再提醒。
+function passCheck(form,m,poll){
+ const rows=[...document.querySelectorAll('#match-form [data-seat]')].map(r=>({seat:Number(r.dataset.seat),playerId:$('[data-field=playerId]',r).value,role:$('[data-field=role]',r).value}));
+ const old=data.matches.find(x=>x.id===m.id),known=new Set(old&&completed(old)?matchIssues({...old,status:'completed'}).ask:[]),{stop,ask:all}=matchIssues(m,rows,poll?.status==='open'),ask=all.filter(x=>!known.has(x)),key=JSON.stringify(ask),box=$('#match-check');
+ if(!stop.length&&(!ask.length||form.dataset.checked===key)){box.innerHTML='';return true;}
+ const list=(title,items)=>items.length?`<b>${title}</b><ul>${items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
+ box.innerHTML=`<div class="notice match-check ${stop.length?'error':''}">${list('這些要先改好才能儲存：',stop)}${list(stop.length?'另外請看一下：':'儲存前請看一下：',ask)}${stop.length?'':'<p>確定沒錯的話，再按一次「仍要儲存」。</p>'}</div>`;
+ if(!stop.length){form.dataset.checked=key;form.querySelector('[type=submit]').textContent='仍要儲存';}
+ box.scrollIntoView({block:'nearest'});return false;
+}
+document.addEventListener('input',event=>{const form=event.target.closest?.('#match-form');if(!form||!form.dataset.checked&&!$('#match-check')?.firstChild)return;delete form.dataset.checked;$('#match-check').innerHTML='';form.querySelector('[type=submit]').textContent='儲存對局';});
 function pollGod(m){const g=m.god?data.players.find(p=>p.id===m.god):null;return {name:g?.name||'',uid:g?.accountUid||''};}
 // 座位玩家的帳號對照（帳號 UID → 玩家），讓安全規則擋下「投給自己」。
 function pollSeatUids(playerIds){const out={};playerIds.forEach(id=>{const uid=data.players.find(p=>p.id===id)?.accountUid;if(uid)out[uid]=id;});return out;}
@@ -2556,7 +2658,8 @@ function playerDetail(id){const p=buildStandings(data).find(p=>p.playerId===id);
 function matrix(){const rows=buildStandings(data),matches=data.matches.filter(completed);openDialog(dialogHeader('個人成績表')+`<div class="dialog-body"><p class="note" style="margin-bottom:15px">每場原始成績；空白表示未參賽。</p><div class="table-scroll"><table><thead><tr><th>玩家</th>${matches.map(m=>`<th>第 ${m.number} 場</th>`).join('')}<th>總分</th></tr></thead><tbody>${rows.map(p=>`<tr><td>${esc(p.name)}</td>${matches.map(m=>{const s=p.scores.find(s=>s.matchId===m.id);return `<td class="num">${s?short(s.score):'—'}</td>`;}).join('')}<td class="num accent">${short(p.total)}</td></tr>`).join('')}</tbody></table></div></div>`);}
 function download(name,content,type='application/json'){const url=URL.createObjectURL(new Blob([content],{type}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 const dateTag=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei'}).format(new Date());
-function exportData(){const out=copy(data);delete out.accounts;download(`暗月聯賽備份-${viewSeason().name}-${dateTag()}.json`,JSON.stringify(out,null,2));toast(data.accounts?'已匯出備份（不含帳號 Email 與預設密碼）':'已匯出完整備份');}
+function saveBackup(d,name){const out=copy(d);delete out.accounts;download(`暗月聯賽備份-${name}-${dateTag()}.json`,JSON.stringify(out,null,2));}
+function exportData(){saveBackup(data,viewSeason().name);toast(data.accounts?'已匯出備份（不含帳號 Email 與預設密碼）':'已匯出完整備份');}
 function exportCsv(){const safe=v=>'"'+(typeof v==='number'?String(v):String(v??'').replace(/^[=+@\t\r-]/,"'$&")).replace(/"/g,'""')+'"';const rows=[['排名','玩家','身分','場次','原始總分','原始平均','有效平均','獎品資格'],...buildStandings(data).map(p=>[p.rank,p.name,p.member?'社員':'非社員',p.games,p.total,p.rawAverage,p.officialAverage,p.eligible?'已達標':'未達標'])];download(`暗月聯賽排名-${viewSeason().name}-${dateTag()}.csv`,'\ufeff'+rows.map(r=>r.map(safe).join(',')).join('\r\n'),'text/csv;charset=utf-8');}
 function parseConfig(text){let value=text.trim().replace(/^(?:const|let|var)\s+firebaseConfig\s*=\s*/,'').replace(/;\s*$/,'');try{return validateFirebaseConfig(JSON.parse(value));}catch(first){if(!value.startsWith('{'))throw first;value=value.replace(/([{,]\s*)([A-Za-z_$][\w$]*)(\s*:)/g,'$1"$2"$3').replace(/,\s*}/g,'}');return validateFirebaseConfig(JSON.parse(value));}}
 async function connect(config,id){
@@ -2565,7 +2668,7 @@ async function connect(config,id){
  try{
   if(cloud){await cloud.disconnect();cloud=null;}
   mode='local';liveData=data=localData;revision=0;cloudUser=null;canEdit=false;cloudExists=false;leagueId=id;cloudStatus={kind:'connecting',message:'正在連接 Firebase…'};updateStatus();
-  cloud=await connectFirebase(config,{leagueId:id,resolveLeague:seasonsOn?value=>{seasons=SEASONS.normalize(value,id);seasonsReady=true;return liveId=SEASONS.live(seasons).id;}:null,onSeasons:value=>{if(epoch!==connectionEpoch)return;const before=JSON.stringify(seasons);seasons=SEASONS.normalize(value,id);seasonsReady=true;if(before!==JSON.stringify(seasons)){render();checkLive();}},onPolls:(items,error)=>{if(epoch!==connectionEpoch)return;polls=items;pollError=error?'投票資料讀取失敗，請檢查新版 Firestore 規則。':'';autoVoteRoute();render();},onStatus:s=>{if(epoch!==connectionEpoch)return;const before=editable();cloudStatus=s;updateStatus();if(before!==editable()&&route!=='settings')render();},onSummary:(value,failed)=>{if(epoch!==connectionEpoch)return;summary=value;summaryState=failed?'error':value?'ready':'empty';if(!hasAccess())render();},onUser:({user,canEdit:allowed,isMember:approved,claim:mine,claims:waiting,ready,isOwner:owns,admins:staff})=>{if(epoch!==connectionEpoch)return;const hadAccess=hasAccess(),level=()=>`${cloudUser?.uid||''}|${hasAccess()}|${manager()}`,levelBefore=level(),standing=()=>`${isMember}|${!!claim}`,before=standing();isMember=approved;claim=mine;claims=waiting;accessReady=ready;isOwner=owns;admins=staff;const wasManager=manager(),previousUid=cloudUser?.uid;cloudUser=user;canEdit=allowed;if(levelBefore!==level()){archives.clear();archiveLoading.clear();}autoVoteRoute();if($('#editor').open&&$('#editor').dataset.kind==='account'&&(previousUid!==user?.uid||wasManager!==manager()||before!==standing()))showAccount();if(wasManager&&!manager()){if($('#editor').open&&$('#editor').dataset.kind==='management')closeDialog(true);route=allowedRoutes(roleState()).includes(route)?route:'overview';}if(!user||hadAccess&&!hasAccess()){mode='local';liveData=data=localData;cloudExists=false;cloudReady=false;revision=0;if($('#editor').open&&!['account','management'].includes($('#editor').dataset.kind))closeDialog(true);}if(!allowedRoutes(roleState()).includes(route))route='overview';render();},onData:packet=>{if(epoch!==connectionEpoch)return;if(packet.exists){try{validateLeague(packet.data);}catch(error){error.code='data/invalid';throw error;}liveData=data=packet.data;revision=packet.revision;selfCheck();mode='cloud';cloudExists=true;autoVoteRoute();}else{cloudExists=false;mode='local';liveData=data=localData;revision=0;}cloudReady=true;render();}});
+  cloud=await connectFirebase(config,{leagueId:id,resolveLeague:seasonsOn?value=>{seasons=SEASONS.normalize(value,id);seasonsReady=true;return liveId=expectedLive();}:null,onSeasons:value=>{if(epoch!==connectionEpoch)return;const before=JSON.stringify(seasons);seasons=SEASONS.normalize(value,id);seasonsReady=true;if(before!==JSON.stringify(seasons)){render();checkLive();}},onPolls:(items,error)=>{if(epoch!==connectionEpoch)return;polls=items;pollError=error?'投票資料讀取失敗，請檢查新版 Firestore 規則。':'';autoVoteRoute();render();},onStatus:s=>{if(epoch!==connectionEpoch)return;const before=editable();cloudStatus=s;updateStatus();if(before!==editable()&&route!=='settings')render();},onSummary:(value,failed)=>{if(epoch!==connectionEpoch)return;summary=value;summaryState=failed?'error':value?'ready':'empty';if(!hasAccess())render();},onUser:({user,canEdit:allowed,isMember:approved,claim:mine,claims:waiting,ready,isOwner:owns,admins:staff})=>{if(epoch!==connectionEpoch)return;const hadAccess=hasAccess(),level=()=>`${cloudUser?.uid||''}|${hasAccess()}|${manager()}`,levelBefore=level(),standing=()=>`${isMember}|${!!claim}`,before=standing();isMember=approved;claim=mine;claims=waiting;accessReady=ready;isOwner=owns;admins=staff;const wasManager=manager(),previousUid=cloudUser?.uid;cloudUser=user;canEdit=allowed;if(levelBefore!==level()){archives.clear();archiveLoading.clear();}autoVoteRoute();if($('#editor').open&&$('#editor').dataset.kind==='account'&&(previousUid!==user?.uid||wasManager!==manager()||before!==standing()))showAccount();if(wasManager&&!manager()){if(fixId){fixId=null;setTimeout(checkLive,0);}if($('#editor').open&&$('#editor').dataset.kind==='management')closeDialog(true);route=allowedRoutes(roleState()).includes(route)?route:'overview';}if(!user||hadAccess&&!hasAccess()){mode='local';liveData=data=localData;cloudExists=false;cloudReady=false;revision=0;if($('#editor').open&&!['account','management'].includes($('#editor').dataset.kind))closeDialog(true);}if(!allowedRoutes(roleState()).includes(route))route='overview';render();},onData:packet=>{if(epoch!==connectionEpoch)return;if(packet.exists){try{validateLeague(packet.data);}catch(error){error.code='data/invalid';throw error;}liveData=data=packet.data;revision=packet.revision;selfCheck();mode='cloud';cloudExists=true;autoVoteRoute();}else{cloudExists=false;mode='local';liveData=data=localData;revision=0;}cloudReady=true;render();}});
  }finally{connecting=false;seasonsReady=true;render();checkLive();}
 }
 async function configuredHtml(){
@@ -2581,9 +2684,10 @@ async function handleAction(action,id){
  if(action==='theme')nextTheme();
  if(action==='season-menu')showSeasonMenu();
  if(action==='season-retry'){archives.delete(id);render();}
- if(['season-end','season-reopen','season-open','season-new','season-edit'].includes(action))await seasonAction(action,id);
+ if(['season-end','season-reopen','season-open','season-new','season-edit','season-fix','season-fix-backup','season-fix-start','season-fix-end'].includes(action))await seasonAction(action,id);
  if(action==='more')showMore();
  if(action==='changelog')showChangelog();
+ if(action==='home-screen')showHomeScreen();
  if(action==='trial-preset'){trial={...TRIAL_PRESETS[id].rules};render();}
  if(action==='trial-file')$('#trial-file').click();
  if(action==='trial-clear'){trialData=null;render();}
@@ -2620,7 +2724,7 @@ async function handleAction(action,id){
  if(action==='new-match')editMatch();if(action==='edit-match')editMatch(id);if(action==='new-player')editPlayer();if(action==='edit-player')editPlayer(id);if(action==='player-detail')playerDetail(id);if(action==='matrix')matrix();if(action==='close-dialog')closeDialog();if(action==='export')exportData();if(action==='csv')exportCsv();
  if(action==='import')$('#import-file').click();
  if(action==='disconnect'){if(busy||connecting)throw new Error('請等待目前操作完成。');++connectionEpoch;polls=[];autoVoteKey='';await cloud?.disconnect();cloud=null;cloudUser=null;canEdit=false;cloudExists=false;cloudReady=false;mode='local';liveData=data=localData;cloudStatus={kind:'offline',message:'已切回本機模式'};try{const saved=JSON.parse(localStorage.getItem(CONFIG)||'null');if(saved)localStorage.setItem(CONFIG,JSON.stringify({...saved,autoConnect:false}));}catch{}render();toast('已切回原本的本機資料');}
- if(action==='logout'){if(busy||connecting)throw new Error('請等待目前操作完成。');await cloud?.logout();localAdmin=false;closeDialog(true);if(!cloud){mode='local';liveData=data=localData;}render();toast('已登出，回到參與者畫面');}
+ if(action==='logout'){if(busy||connecting)throw new Error('請等待目前操作完成。');await cloud?.logout();localAdmin=false;closeDialog(true);if(!cloud){mode='local';liveData=data=localData;}if(fixId){fixId=null;checkLive();}render();toast('已登出，回到參與者畫面');}
  if(action==='initialize'){if(busy||connecting||!cloudReady||!canEdit)throw new Error('請等待雲端資料及管理員權限確認。');if(!confirm(`將目前 ${localData.players.length} 位玩家、${localData.matches.filter(completed).length} 場成績匯入「${leagueId}」？只會建立空白聯賽，不覆蓋既有資料。`))return;busy=true;try{await cloud.initialize(localData);toast('本機資料已匯入 Firebase');}finally{busy=false;render();}}
  if(action==='reset-match'){const fromEditor=$('#editor').open&&!!$('#match-form');if(fromEditor&&editorDirty&&!confirm('編輯中的修改尚未儲存，重設會放棄這些修改。要繼續嗎？'))return;if(!editable())throw new Error('目前無法編輯這場對局。');showReset(id,fromEditor);}
  if(action==='delete-match'){if(!confirm('確定刪除此對局？積分將重新計算。'))return;if(polls.some(p=>p.id===editingMatch.id))throw new Error('已開放投票的對局不可刪除。');const next=copy(data);next.matches=next.matches.filter(m=>m.id!==editingMatch.id);await commit(next,editingVersion);closeDialog(true);toast('已刪除對局');}
@@ -2698,9 +2802,9 @@ document.addEventListener('submit',async event=>{
    await commit(next,editingVersion);closeDialog(true);toast(hadPoll?'已重設對局並刪除投票，設定好後可再按「開啟比賽」':'已重設對局，回到草稿');
   }
   if(form.id==='match-form'){
-   const m=readMatch();checkBoardRoles(m);
-   if(m.god&&m.entries.some(e=>e.playerId===m.god))throw new Error('本場上帝不能同時坐在座位上，請換一位上帝或調整座位。');
-   const poll=polls.find(p=>p.id===m.id);let pollPatch=null;
+   $('#match-error').textContent='';const m=readMatch(),poll=polls.find(p=>p.id===m.id);let pollPatch=null;
+   if(!passCheck(form,m,poll))return;
+   checkBoardRoles(m);
    if(poll){
     // 投票名單（座位與玩家）開賽後固定；版型、身分與上帝可以改。
     const before=data.matches.find(x=>x.id===m.id),roster=x=>JSON.stringify(x.entries.filter(e=>e.playerId).map(e=>[e.seat,e.playerId]).sort((a,b)=>a[0]-b[0]));
